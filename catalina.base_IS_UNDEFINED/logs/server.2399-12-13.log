@@ -1,0 +1,12 @@
+08:49:37.976 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.6 on LAPTOP-KL52E6RN with PID 55880 (D:\旅游网项目\travel\target\classes started by yang in D:\旅游网项目\travel)
+08:49:37.981 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+08:49:41.223 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 80 (http)
+08:49:41.282 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-80"]
+08:49:41.288 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+08:49:41.289 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+08:49:42.004 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+08:49:42.005 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3958 ms
+08:49:44.701 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@5a51336a, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@4d8056bf, org.springframework.security.web.context.SecurityContextPersistenceFilter@4ad1a276, org.springframework.security.web.header.HeaderWriterFilter@7019d619, org.springframework.web.filter.CorsFilter@42211e04, org.springframework.security.web.authentication.logout.LogoutFilter@7ff6804a, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@12aa519b, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@1e29a81a, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@305aaedf, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@6233c6c2, org.springframework.security.web.session.SessionManagementFilter@ff1f465, org.springframework.security.web.access.ExceptionTranslationFilter@54defd69, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@15f861ee]
+08:49:44.776 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-80"]
+08:49:44.796 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 80 (http) with context path ''
+08:49:44.812 [main] INFO  com.FZGS.Relic.TravelApplication - Started TravelApplication in 7.4 seconds (JVM running for 10.131)

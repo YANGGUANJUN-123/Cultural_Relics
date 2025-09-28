@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.FZGS.Relic.mapper.RepairRecordMapper">
+
+    <!-- 基础结果映射：修复记录 + 关联文物信息 -->
+    <resultMap id="BaseResultMap" type="com.FZGS.Relic.pojo.RepairRecord">
+        <id column="id" property="id" jdbcType="INTEGER"/>
+        <result column="rid" property="rid" jdbcType="INTEGER"/>
+        <result column="repairer" property="repairer" jdbcType="VARCHAR"/>
+        <result column="repair_date" property="repairDate" jdbcType="DATE"/>
+        <result column="content" property="content" jdbcType="VARCHAR"/>
+        <result column="before_photo" property="beforePhoto" jdbcType="VARCHAR"/>
+        <result column="after_photo" property="afterPhoto" jdbcType="VARCHAR"/>
+
+        <!-- 关联文物名称（通过子对象 relics 的 name 属性接收） -->
+        <association property="relics" javaType="com.FZGS.Relic.pojo.Relics">
+            <result column="relics_name" property="relicsName" jdbcType="VARCHAR"/>
+        </association>
+    </resultMap>
+
+    <!-- 插入修复记录 -->
+    <insert id="insert" parameterType="com.FZGS.Relic.pojo.RepairRecord"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO repair_record (rid, repairer, repair_date, content, before_photo, after_photo)
+        VALUES (#{rid}, #{repairer}, #{repairDate}, #{content}, #{beforePhoto}, #{afterPhoto})
+    </insert>
+
+    <!-- 根据文物ID查询修复记录 -->
+    <select id="selectByRid" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+        SELECT rr.*, r.name AS relics_name
+        FROM repair_record rr
+                 LEFT JOIN relics r ON rr.rid = r.id
+        WHERE rr.rid = #{rid}
+    </select>
+
+    <!-- 查询所有修复记录（不分页） -->
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT rr.*, r.name AS relics_name
+        FROM repair_record rr
+                 LEFT JOIN relics r ON rr.rid = r.id
+    </select>
+
+    <!-- 分页查询当前页数据 -->
+    <select id="selectByPage" resultMap="BaseResultMap">
+        SELECT rr.*, r.relicsName AS relics_name
+        FROM repair_record rr
+                 LEFT JOIN relics r ON rr.rid = r.rid
+        LIMIT #{startIndex}, #{pageSize}
+    </select>
+    <!-- 查询总记录数 -->
+    <select id="countTotal" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM repair_record
+    </select>
+</mapper>

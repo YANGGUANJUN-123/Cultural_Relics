@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>文物修复记录列表</title>
+    <th:block th:replace="/backstage/common_resources::common_css"/>
+    <th:block th:replace="/backstage/common_resources::common_js"/>
+    <style>
+        .img-preview {
+            max-width: 100px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .img-preview:hover {
+            transform: scale(2);
+        }
+    </style>
+</head>
+<body class="hold-transition skin-purple sidebar-mini">
+<div class="wrapper">
+    <header th:replace="~{/backstage/common_header::header}"></header>
+    <aside th:replace="~{/backstage/common_aside::aside}"></aside>
+
+    <div class="content-wrapper">
+        <section class="content-header">
+            <h1>文物修复记录</h1>
+            <ol class="breadcrumb">
+                <li><a href="@{/backstage/index}"><i class="fa fa-dashboard"></i> 首页</a></li>
+                <li class="active">修复记录列表</li>
+            </ol>
+        </section>
+
+        <section class="content">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <div class="pull-left">
+                        <h3 class="box-title">修复记录列表</h3>
+                    </div>
+                    <div class="pull-right">
+                        <a th:href="@{/backstage/repair/addPage}" class="btn btn-sm btn-primary">
+                            <i class="fa fa-plus"></i> 新增修复记录
+                        </a>
+                    </div>
+                </div>
+
+                <div class="box-body">
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                        <tr>
+                            <th>序号</th>
+                            <th>文物名称</th>
+                            <th>修复人员</th>
+                            <th>修复日期</th>
+                            <th>修复前照片</th>
+                            <th>修复后照片</th>
+                            <th>修复内容</th>
+                            <th>操作</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="record,stat : ${pageData.records}">
+                            <td th:text="${stat.count + (pageData.pageNum - 1) * pageData.pageSize}"></td>
+                            <td th:text="${record.relics?.relicsName ?: '未知文物'}"></td>
+                            <td th:text="${record.repairer ?: '未记录'}"></td>
+                            <td th:text="${record.repairDate != null ? #dates.format(record.repairDate, 'yyyy-MM-dd') : '未记录'}"></td>
+                            <td>
+                                <img th:if="${record.beforePhoto}" th:src="${record.beforePhoto}"
+                                     class="img-preview img-thumbnail" th:alt="修复前">
+                                <span th:unless="${record.beforePhoto}">无</span>
+                            </td>
+                            <td>
+                                <img th:if="${record.afterPhoto}" th:src="${record.afterPhoto}"
+                                     class="img-preview img-thumbnail" th:alt="修复后">
+                                <span th:unless="${record.afterPhoto}">无</span>
+                            </td>
+                            <td th:text="${record.content ?: '无'}"></td>
+                            <td>
+                                <!-- 去掉“查看详情”和“编辑”按钮，只保留删除按钮 -->
+<!--                                <button class="btn btn-danger btn-xs"-->
+<!--                                        th:onclick="deleteRecord([[${record.id}]])">删除</button>-->
+                                <!-- 正确写法：用 Thymeleaf 表达式直接生成完整 URL -->
+<!--                                <button class="btn btn-danger btn-xs"-->
+<!--                                        th:onclick="deleteRecord([[${record.id}]]@{/backstage/repair/delete/{id}(id=${record.id})})">-->
+<!--                                    删除-->
+<!--                                </button>-->
+                            <td>
+                                <!-- 仅传递 record.id，URL 在 JS 中拼接 -->
+                                <button class="btn btn-danger btn-xs"
+                                        th:onclick="deleteRecord([[${record.id}]])">
+                                    删除
+                                </button>
+                            </td>
+
+                            </td>
+                        </tr>
+                        <tr th:if="${pageData.total == 0}">
+                            <td colspan="8" class="text-center">暂无修复记录</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="box-footer">
+                    <div class="pull-left">
+                        总共 <span th:text="${pageData.totalPages}"></span> 页，共 <span th:text="${pageData.total}"></span> 条记录
+                    </div>
+                    <div class="box-tools pull-right">
+                        <ul class="pagination">
+                            <li th:if="${pageData.pageNum > 1}">
+                                <a th:href="@{/backstage/repair/list(pageNum=1)}" aria-label="First">
+                                    <span aria-hidden="true">首页</span>
+                                </a>
+                            </li>
+                            <li th:if="${pageData.pageNum > 1}">
+                                <a th:href="@{/backstage/repair/list(pageNum=${pageData.pageNum - 1})}" aria-label="Previous">
+                                    <span aria-hidden="true">上一页</span>
+                                </a>
+                            </li>
+                            <li th:each="i : ${#numbers.sequence(
+                                pageData.pageNum > 3 ? pageData.pageNum - 2 : 1,
+                                pageData.pageNum + 2 < pageData.totalPages ? pageData.pageNum + 2 : pageData.totalPages
+                            )}" th:classappend="${i == pageData.pageNum} ? 'active'">
+                                <a th:href="@{/backstage/repair/list(pageNum=${i})}" th:text="${i}"></a>
+                            </li>
+                            <li th:if="${pageData.pageNum < pageData.totalPages}">
+                                <a th:href="@{/backstage/repair/list(pageNum=${pageData.pageNum + 1})}" aria-label="Next">
+                                    <span aria-hidden="true">下一页</span>
+                                </a>
+                            </li>
+                            <li th:if="${pageData.pageNum < pageData.totalPages}">
+                                <a th:href="@{/backstage/repair/list(pageNum=${pageData.totalPages})}" aria-label="Last">
+                                    <span aria-hidden="true">末页</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer th:replace="~{/backstage/common_footer::footer}"></footer>
+</div>
+
+<div class="modal fade" id="imgModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <img id="modalImg" src="" class="img-responsive" alt="图片预览">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    $(function() {
+        $('.img-preview').click(function() {
+            var src = $(this).attr('src');
+            $('#modalImg').attr('src', src);
+            $('#imgModal').modal('show');
+        });
+    });
+
+    // 修复路径问题的删除函数
+    // 正确的函数定义（参数和括号均闭合）
+    // 简化的删除函数：直接拼接 URL，无需依赖 Thymeleaf 生成
+    function deleteRecord(id) {
+        if (confirm("确定要删除这条修复记录吗？删除后不可恢复！")) {
+            // 手动拼接正确的删除 URL（确保前缀与后端一致）
+            var deleteUrl = "/backstage/repair/delete/" + id;
+            $.ajax({
+                url: deleteUrl,
+                type: "POST",
+                success: function(result) {
+                    if (result.flag) {
+                        alert("删除成功！");
+                        window.location.reload();
+                    } else {
+                        alert("删除失败：" + result.message);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.log("请求URL：", deleteUrl); // 此时 URL 应为 http://localhost:8008/backstage/repair/delete/1
+                    console.log("状态码：", xhr.status);
+                    console.log("响应内容：", xhr.responseText);
+                    alert("网络错误（状态码：" + xhr.status + "），请检查控制台日志");
+                }
+            });
+        }
+
+    }
+</script>
+</body>
+</html>

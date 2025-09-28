@@ -1,0 +1,16 @@
+10:35:30.827 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 24772 (C:\Users\96548\Desktop\论文\21100410223_杨冠君\项目源代码\项目源代码\travel\target\classes started by 96548 in C:\Users\96548\Desktop\论文\21100410223_杨冠君\项目源代码\项目源代码\travel)
+10:35:30.829 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+10:35:32.684 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 80 (http)
+10:35:32.695 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-80"]
+10:35:32.696 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+10:35:32.696 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+10:35:32.780 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+10:35:32.781 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1895 ms
+10:35:34.594 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@3f3c5ecd, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@1179fc8c, org.springframework.security.web.context.SecurityContextPersistenceFilter@4540c7, org.springframework.security.web.header.HeaderWriterFilter@5464b97c, org.springframework.web.filter.CorsFilter@a03529c, org.springframework.security.web.authentication.logout.LogoutFilter@1d1cfe4, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@ba562e0, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@ac4e690, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@2830315f, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@1760e594, org.springframework.security.web.session.SessionManagementFilter@2f07930a, org.springframework.security.web.access.ExceptionTranslationFilter@75dc1c1c, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@369ad7da]
+10:35:34.656 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-80"]
+10:35:34.671 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 80 (http) with context path ''
+10:35:34.683 [main] INFO  com.FZGS.Relic.TravelApplication - Started TravelApplication in 4.39 seconds (JVM running for 5.568)
+10:36:09.925 [http-nio-80-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+10:36:09.927 [http-nio-80-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+10:36:09.928 [http-nio-80-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+10:40:55.421 [http-nio-80-exec-1] WARN  org.apache.catalina.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [420] milliseconds.

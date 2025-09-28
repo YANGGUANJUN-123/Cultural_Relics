@@ -1,0 +1,67 @@
+09:59:30.586 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.6 on LAPTOP-KL52E6RN with PID 39668 (D:\旅游网项目\travel\target\classes started by yang in D:\旅游网项目\travel)
+09:59:30.590 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+09:59:32.091 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 80 (http)
+09:59:32.104 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-80"]
+09:59:32.105 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+09:59:32.105 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+09:59:32.233 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+09:59:32.233 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1589 ms
+09:59:35.473 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@580c17a0, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@29d2fa84, org.springframework.security.web.context.SecurityContextPersistenceFilter@70f85235, org.springframework.security.web.header.HeaderWriterFilter@44aed6a4, org.springframework.web.filter.CorsFilter@4540c7, org.springframework.security.web.authentication.logout.LogoutFilter@2a5c6b76, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@ff1f465, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@75cacb3e, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@37e55819, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@13c90c06, org.springframework.security.web.session.SessionManagementFilter@5ca22e19, org.springframework.security.web.access.ExceptionTranslationFilter@2d9de284, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@105dc04d]
+09:59:35.560 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-80"]
+09:59:35.601 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 80 (http) with context path ''
+09:59:35.615 [main] INFO  com.FZGS.Relic.TravelApplication - Started TravelApplication in 5.901 seconds (JVM running for 8.606)
+09:59:41.920 [http-nio-80-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+09:59:41.921 [http-nio-80-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+09:59:41.923 [http-nio-80-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+10:00:03.935 [http-nio-80-exec-9] WARN  org.apache.catalina.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [238] milliseconds.
+10:00:34.942 [http-nio-80-exec-3] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+10:00:35.307 [http-nio-80-exec-3] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+10:02:37.666 [http-nio-80-exec-6] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/admin/all, visitTime=Mon Dec 11 10:02:37 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=62, exceptionMessage=null)
+10:04:09.967 [http-nio-80-exec-8] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/role/all, visitTime=Mon Dec 11 10:04:09 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=24, exceptionMessage=null)
+10:05:56.490 [http-nio-80-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/permission/all, visitTime=Mon Dec 11 10:05:56 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=18, exceptionMessage=null)
+10:06:54.880 [http-nio-80-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/category/all, visitTime=Mon Dec 11 10:06:54 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=21, exceptionMessage=null)
+10:08:06.513 [http-nio-80-exec-3] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/product/all, visitTime=Mon Dec 11 10:08:06 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=30, exceptionMessage=null)
+11:27:01.970 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+11:27:02.034 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+16:13:01.429 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.6 on LAPTOP-KL52E6RN with PID 45728 (D:\旅游网项目\travel\target\classes started by yang in D:\旅游网项目\travel)
+16:13:01.431 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+16:13:02.867 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 80 (http)
+16:13:02.878 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-80"]
+16:13:02.878 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+16:13:02.878 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+16:13:03.001 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+16:13:03.001 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1533 ms
+16:13:05.116 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@5db9f51f, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@534762ed, org.springframework.security.web.context.SecurityContextPersistenceFilter@17d76ebb, org.springframework.security.web.header.HeaderWriterFilter@6ac756b, org.springframework.web.filter.CorsFilter@6c421123, org.springframework.security.web.authentication.logout.LogoutFilter@6501b105, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@66ab924, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@4de91056, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@7c5c20ed, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@38e00b47, org.springframework.security.web.session.SessionManagementFilter@299fc582, org.springframework.security.web.access.ExceptionTranslationFilter@49122853, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@14292d71]
+16:13:05.156 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-80"]
+16:13:05.194 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 80 (http) with context path ''
+16:13:05.204 [main] INFO  com.FZGS.Relic.TravelApplication - Started TravelApplication in 4.096 seconds (JVM running for 5.693)
+16:13:15.253 [http-nio-80-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+16:13:15.253 [http-nio-80-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+16:13:15.255 [http-nio-80-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+16:13:37.587 [http-nio-80-exec-1] WARN  org.apache.catalina.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [480] milliseconds.
+16:16:06.048 [http-nio-80-exec-7] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+16:16:06.421 [http-nio-80-exec-7] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+16:16:34.228 [http-nio-80-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/admin/all, visitTime=Mon Dec 11 16:16:34 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=60, exceptionMessage=null)
+16:19:26.664 [http-nio-80-exec-4] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/admin/all, visitTime=Mon Dec 11 16:19:26 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=18, exceptionMessage=null)
+16:19:53.104 [http-nio-80-exec-4] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/admin/desc, visitTime=Mon Dec 11 16:19:53 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=8, exceptionMessage=null)
+16:20:21.826 [http-nio-80-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/admin/all, visitTime=Mon Dec 11 16:20:21 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=17, exceptionMessage=null)
+16:21:47.508 [http-nio-80-exec-4] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/admin/findRole, visitTime=Mon Dec 11 16:21:47 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=22, exceptionMessage=null)
+16:23:44.311 [http-nio-80-exec-7] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/admin/all, visitTime=Mon Dec 11 16:23:44 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=19, exceptionMessage=null)
+16:57:38.416 [http-nio-80-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/role/all, visitTime=Mon Dec 11 16:57:38 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=51, exceptionMessage=null)
+17:02:09.683 [http-nio-80-exec-8] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/role/all, visitTime=Mon Dec 11 17:02:09 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=21, exceptionMessage=null)
+17:04:53.083 [http-nio-80-exec-4] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/role/findPermission, visitTime=Mon Dec 11 17:04:53 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=35, exceptionMessage=null)
+17:05:30.618 [http-nio-80-exec-3] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/role/all, visitTime=Mon Dec 11 17:05:30 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=17, exceptionMessage=null)
+17:05:52.832 [http-nio-80-exec-4] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/role/edit, visitTime=Mon Dec 11 17:05:52 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=9, exceptionMessage=null)
+17:06:33.802 [http-nio-80-exec-6] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/role/all, visitTime=Mon Dec 11 17:06:33 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=19, exceptionMessage=null)
+17:41:46.159 [http-nio-80-exec-8] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/permission/all, visitTime=Mon Dec 11 17:41:46 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=49, exceptionMessage=null)
+17:45:41.187 [http-nio-80-exec-2] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/permission/all, visitTime=Mon Dec 11 17:45:41 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=20, exceptionMessage=null)
+17:46:58.866 [http-nio-80-exec-6] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/category/all, visitTime=Mon Dec 11 17:46:58 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=34, exceptionMessage=null)
+18:23:54.954 [http-nio-80-exec-8] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/category/all, visitTime=Mon Dec 11 18:23:54 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=27, exceptionMessage=null)
+18:25:00.532 [http-nio-80-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/category/all, visitTime=Mon Dec 11 18:25:00 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=17, exceptionMessage=null)
+18:25:57.463 [http-nio-80-exec-3] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/role/all, visitTime=Mon Dec 11 18:25:57 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=10, exceptionMessage=null)
+18:26:24.118 [http-nio-80-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/category/all, visitTime=Mon Dec 11 18:26:24 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=15, exceptionMessage=null)
+18:32:15.651 [http-nio-80-exec-8] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/product/all, visitTime=Mon Dec 11 18:32:15 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=77, exceptionMessage=null)
+18:33:50.839 [http-nio-80-exec-6] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/product/addPage, visitTime=Mon Dec 11 18:33:50 CST 2023, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=12, exceptionMessage=null)
+01:30:40.084 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m22s156ms6µs200ns).
+12:13:37.423 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=9h51m26s481ms370µs601ns).
+14:13:33.164 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h33m55s264ms948µs500ns).

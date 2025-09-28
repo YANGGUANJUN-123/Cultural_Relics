@@ -1,0 +1,26 @@
+10:14:03.963 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 21800 (C:\Users\96548\Desktop\论文\21100410223_杨冠君\项目源代码\项目源代码\travel\target\classes started by 96548 in C:\Users\96548\Desktop\论文\21100410223_杨冠君\项目源代码\项目源代码\travel)
+10:14:03.970 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+10:14:07.980 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 80 (http)
+10:14:08.000 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-80"]
+10:14:08.000 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+10:14:08.000 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+10:14:08.210 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+10:14:08.210 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 4143 ms
+10:14:12.915 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@e97f115, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@5d6b42cf, org.springframework.security.web.context.SecurityContextPersistenceFilter@41938e1e, org.springframework.security.web.header.HeaderWriterFilter@1282f784, org.springframework.web.filter.CorsFilter@6f8ac8d5, org.springframework.security.web.authentication.logout.LogoutFilter@608b35fa, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@13a268cd, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@6ed51944, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@1f408ab6, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@370225c7, org.springframework.security.web.session.SessionManagementFilter@13e1e816, org.springframework.security.web.access.ExceptionTranslationFilter@135e49b2, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@278de2b2]
+10:14:13.064 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-80"]
+10:14:13.094 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 80 (http) with context path ''
+10:14:13.124 [main] INFO  com.FZGS.Relic.TravelApplication - Started TravelApplication in 9.996 seconds (JVM running for 16.526)
+10:14:36.522 [http-nio-80-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+10:14:36.526 [http-nio-80-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+10:14:36.529 [http-nio-80-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+10:14:37.011 [http-nio-80-exec-1] WARN  org.apache.catalina.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [407] milliseconds.
+10:14:48.401 [http-nio-80-exec-9] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+10:14:49.132 [http-nio-80-exec-9] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+10:15:25.044 [http-nio-80-exec-2] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/type/all, visitTime=Thu Sep 26 10:15:24 GMT+08:00 2024, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=120, exceptionMessage=null)
+10:15:26.075 [http-nio-80-exec-2] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Thu Sep 26 10:15:26 GMT+08:00 2024, username=sxt, ip=0:0:0:0:0:0:0:1, executionTime=55, exceptionMessage=null)
+11:55:32.524 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=46m12s566ms215µs600ns).
+13:43:45.489 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=32m41s764ms766µs).
+16:51:38.871 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2h7m52s402ms780µs200ns).
+17:19:26.483 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=47s228ms890µs300ns).
+00:44:08.482 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+00:44:08.510 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

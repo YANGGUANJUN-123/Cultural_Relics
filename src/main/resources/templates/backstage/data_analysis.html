@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>文物数据分析</title>
+    <th:block th:replace="/backstage/common_resources::common_css"/>
+    <th:block th:replace="/backstage/common_resources::common_js"/>
+    <!-- 引入 ECharts -->
+<!--    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.0/dist/echarts.min.js"></script>-->
+    <script src="/backstage/js/echarts.min.js"></script>
+    <style>
+        .chart-container {
+            margin-top: 20px;
+        }
+        .chart-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .chart-box {
+            height: 350px;
+        }
+    </style>
+</head>
+<body class="hold-transition skin-purple sidebar-mini">
+<div class="wrapper">
+    <header th:replace="~{/backstage/common_header::header}"></header>
+    <aside th:replace="~{/backstage/common_aside::aside}"></aside>
+
+    <div class="content-wrapper">
+        <section class="content-header">
+            <h1>文物数据分析
+                <small>文物数据统计与分析</small>
+            </h1>
+            <ol class="breadcrumb">
+                <li><a href="/backstage/index"><i class="fa fa-dashboard"></i> 首页</a></li>
+                <li class="active">文物数据分析</li>
+            </ol>
+        </section>
+
+        <section class="content">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="box box-primary">
+                        <div class="box-body">
+                            <div class="row chart-container">
+                                <div class="col-md-6">
+                                    <div class="chart-title">文物分类统计</div>
+                                    <div id="relicsTypeChart" class="chart-box"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="chart-title">文物分类占比</div>
+                                    <div id="relicsTypePieChart" class="chart-box"></div>
+                                </div>
+                            </div>
+
+                            <div class="row chart-container">
+                                <div class="col-md-6">
+                                    <div class="chart-title">文物时期统计</div>
+                                    <div id="relicsYearChart" class="chart-box"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="chart-title">文物时期占比</div>
+                                    <div id="relicsYearPieChart" class="chart-box"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer th:replace="~{/backstage/common_footer::footer}"></footer>
+</div>
+
+<script th:inline="javascript">
+    $(function () {
+        // 初始化页面
+        $('.sidebar-menu li').removeClass('active');
+        $('#function').addClass('active');
+        $('#dataAnalysis').addClass('active');
+
+        // 初始化图表
+        initCharts();
+    });
+
+    function initCharts() {
+        // 检查ECharts是否已加载
+        if (typeof echarts === 'undefined') {
+            console.warn('ECharts未加载');
+            return;
+        }
+
+        // 获取后端传递的数据
+        var typeData = /*[[${typeDistribution}]]*/ {};
+        var yearData = /*[[${yearDistribution}]]*/ {};
+
+        // 处理文物类型分布数据
+        var typeNames = [];
+        var typeCounts = [];
+        var typeSeriesData = [];
+        for (var typeName in typeData) {
+            if (typeData.hasOwnProperty(typeName)) {
+                typeNames.push(typeName);
+                typeCounts.push(typeData[typeName]);
+                typeSeriesData.push({
+                    name: typeName,
+                    value: typeData[typeName]
+                });
+            }
+        }
+
+        // 文物类型分布图表 - 柱状图
+        var typeChart = echarts.init(document.getElementById('relicsTypeChart'));
+        var typeOption = {
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: {
+                    type: 'shadow'
+                }
+            },
+            grid: {
+                left: '5%',
+                right: '5%',
+                bottom: '15%',
+                top: '15%',
+                containLabel: true
+            },
+            xAxis: {
+                type: 'category',
+                data: typeNames,
+                axisTick: {
+                    alignWithLabel: true
+                },
+                axisLabel: {
+                    rotate: typeNames.length > 5 ? 30 : 0
+                }
+            },
+            yAxis: {
+                type: 'value',
+                name: '文物数量'
+            },
+            series: [{
+                name: '文物数量',
+                type: 'bar',
+                barWidth: '50%',
+                data: typeCounts,
+                itemStyle: {
+                    color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                        {offset: 0, color: '#83bff6'},
+                        {offset: 0.5, color: '#188df0'},
+                        {offset: 1, color: '#188df0'}
+                    ])
+                },
+                emphasis: {
+                    itemStyle: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                            {offset: 0, color: '#2378f7'},
+                            {offset: 0.7, color: '#2378f7'},
+                            {offset: 1, color: '#83bff6'}
+                        ])
+                    }
+                }
+            }]
+        };
+        typeChart.setOption(typeOption);
+
+        // 文物类型分布图表 - 环形图
+        var typePieChart = echarts.init(document.getElementById('relicsTypePieChart'));
+        var typePieOption = {
+            tooltip: {
+                trigger: 'item',
+                formatter: '{a} <br/>{b}: {c} ({d}%)'
+            },
+            legend: {
+                orient: 'vertical',
+                left: 'left'
+            },
+            series: [
+                {
+                    name: '文物分类',
+                    type: 'pie',
+                    radius: ['40%', '70%'],
+                    avoidLabelOverlap: false,
+                    itemStyle: {
+                        borderRadius: 10,
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    },
+                    label: {
+                        show: false,
+                        position: 'center'
+                    },
+                    emphasis: {
+                        label: {
+                            show: true,
+                            fontSize: '14',
+                            fontWeight: 'bold'
+                        }
+                    },
+                    labelLine: {
+                        show: false
+                    },
+                    data: typeSeriesData
+                }
+            ]
+        };
+        typePieChart.setOption(typePieOption);
+
+        // 处理文物年代分布数据
+        var yearNames = [];
+        var yearCounts = [];
+        var yearSeriesData = [];
+        for (var year in yearData) {
+            if (yearData.hasOwnProperty(year)) {
+                yearNames.push(year);
+                yearCounts.push(yearData[year]);
+                yearSeriesData.push({
+                    name: year,
+                    value: yearData[year]
+                });
+            }
+        }
+
+        // 文物年代分布图表 - 柱状图
+        var yearChart = echarts.init(document.getElementById('relicsYearChart'));
+        var yearOption = {
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: {
+                    type: 'shadow'
+                }
+            },
+            grid: {
+                left: '5%',
+                right: '5%',
+                bottom: '15%',
+                top: '15%',
+                containLabel: true
+            },
+            xAxis: {
+                type: 'category',
+                data: yearNames,
+                axisTick: {
+                    alignWithLabel: true
+                },
+                axisLabel: {
+                    rotate: yearNames.length > 5 ? 30 : 0
+                }
+            },
+            yAxis: {
+                type: 'value',
+                name: '文物数量'
+            },
+            series: [{
+                name: '文物数量',
+                type: 'bar',
+                barWidth: '50%',
+                data: yearCounts,
+                itemStyle: {
+                    color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                        {offset: 0, color: '#FFA500'},
+                        {offset: 0.5, color: '#FF8C00'},
+                        {offset: 1, color: '#FF4500'}
+                    ])
+                }
+            }]
+        };
+        yearChart.setOption(yearOption);
+
+        // 文物年代分布图表 - 环形图
+        var yearPieChart = echarts.init(document.getElementById('relicsYearPieChart'));
+        var yearPieOption = {
+            tooltip: {
+                trigger: 'item',
+                formatter: '{a} <br/>{b}: {c} ({d}%)'
+            },
+            legend: {
+                orient: 'vertical',
+                left: 'left'
+            },
+            series: [
+                {
+                    name: '文物时期',
+                    type: 'pie',
+                    radius: ['40%', '70%'],
+                    avoidLabelOverlap: false,
+                    itemStyle: {
+                        borderRadius: 10,
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    },
+                    label: {
+                        show: false,
+                        position: 'center'
+                    },
+                    emphasis: {
+                        label: {
+                            show: true,
+                            fontSize: '14',
+                            fontWeight: 'bold'
+                        }
+                    },
+                    labelLine: {
+                        show: false
+                    },
+                    data: yearSeriesData
+                }
+            ]
+        };
+        yearPieChart.setOption(yearPieOption);
+
+        // 窗口大小改变时重置图表大小
+        window.addEventListener('resize', function() {
+            typeChart.resize();
+            typePieChart.resize();
+            yearChart.resize();
+            yearPieChart.resize();
+        });
+    }
+</script>
+</body>
+</html>

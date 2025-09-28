@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>文物修复管理-新增</title>
+  <!-- 引入项目公共资源（CSS、JS） -->
+  <th:block th:replace="/backstage/common_resources::common_css"/>
+  <th:block th:replace="/backstage/common_resources::common_js"/>
+  <style>
+    .upload-area {
+      border: 2px dashed #ddd;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .preview-img {
+      max-width: 200px;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body class="hold-transition skin-purple sidebar-mini">
+<div class="wrapper">
+  <!-- 公共头部、侧边栏 -->
+  <header th:replace="~{/backstage/common_header::header}"></header>
+  <aside th:replace="~{/backstage/common_aside::aside}"></aside>
+
+  <div class="content-wrapper">
+    <section class="content-header">
+      <h1>文物修复管理</h1>
+      <ol class="breadcrumb">
+        <li><a href="@{/backstage/index}">首页</a></li>
+        <li class="active">新增修复记录</li>
+      </ol>
+    </section>
+
+    <section class="content">
+      <form th:action="@{/backstage/repair/add}" method="post" enctype="multipart/form-data">
+        <!-- 文物ID -->
+        <div class="form-group">
+          <label>文物ID</label>
+          <input type="number" name="rid" class="form-control" required>
+        </div>
+
+        <!-- 修复人员 -->
+        <div class="form-group">
+          <label>修复人员</label>
+          <input type="text" name="repairer" class="form-control" required>
+        </div>
+
+        <!-- 修复日期 -->
+        <div class="form-group">
+          <label>修复日期</label>
+          <input type="date" name="repairDate" class="form-control" required>
+        </div>
+
+        <!-- 修复内容 -->
+        <div class="form-group">
+          <label>修复内容</label>
+          <textarea name="content" class="form-control" rows="3" required></textarea>
+        </div>
+
+        <!-- 修复前照片上传 -->
+        <div class="form-group">
+          <label>修复前照片</label>
+          <div class="upload-area" id="beforeUploadArea">点击上传</div>
+          <input type="file" id="beforeFile" name="beforeFile" style="display: none" accept="image/*">
+          <img id="beforePreview" class="preview-img" th:src="@{/images/default.png}" alt="修复前预览">
+          <input type="hidden" name="beforePhoto" id="beforePhoto">
+        </div>
+
+        <!-- 修复后照片上传 -->
+        <div class="form-group">
+          <label>修复后照片</label>
+          <div class="upload-area" id="afterUploadArea">点击上传</div>
+          <input type="file" id="afterFile" name="afterFile" style="display: none" accept="image/*">
+          <img id="afterPreview" class="preview-img" th:src="@{/images/default.png}" alt="修复后预览">
+          <input type="hidden" name="afterPhoto" id="afterPhoto">
+        </div>
+
+        <button type="submit" class="btn btn-primary">提交</button>
+<!--        <a href="@{/backstage/repair/list}" class="btn btn-default">取消</a>-->
+        <button type="button" class="btn bg-default" onclick="history.back(-1);">取消</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- 公共页脚 -->
+  <footer th:replace="~{/backstage/common_footer::footer}"></footer>
+</div>
+
+<script>
+  $(function () {
+    // 1. 绑定上传区域点击事件（触发文件选择）
+    $("#beforeUploadArea, #afterUploadArea").click(function () {
+      $(this).siblings("input[type='file']").click();
+    });
+
+    // 2. 修复前照片上传逻辑
+    $("#beforeFile").change(function (e) {
+      if (e.target.files[0]) {
+        var formData = new FormData();
+        formData.append("file", e.target.files[0]);
+        $.ajax({
+          url: "/backstage/repair/upload", // 后端上传接口
+          type: "post",
+          data: formData,
+          contentType: false,
+          processData: false,
+          success: function (res) {
+            if (res.flag) { // 后端返回 Result.flag 判断成功
+              $("#beforePreview").attr("src", res.data).show(); // 预览图显示
+              $("#beforePhoto").val(res.data); // 隐藏域存图片路径
+            } else {
+              alert("修复前照片上传失败：" + res.message);
+            }
+          }
+        });
+      }
+    });
+
+    // 3. 修复后照片上传逻辑（与修复前一致）
+    $("#afterFile").change(function (e) {
+      if (e.target.files[0]) {
+        var formData = new FormData();
+        formData.append("file", e.target.files[0]);
+        $.ajax({
+          url: "/backstage/repair/upload",
+          type: "post",
+          data: formData,
+          contentType: false,
+          processData: false,
+          success: function (res) {
+            if (res.flag) {
+              $("#afterPreview").attr("src", res.data).show();
+              $("#afterPhoto").val(res.data);
+            } else {
+              alert("修复后照片上传失败：" + res.message);
+            }
+          }
+        });
+      }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+15:59:46.823 [main] INFO  com.itbaizhan.travel.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 13436 (C:\Users\96548\Desktop\项目源代码\项目源代码\travel\target\classes started by 96548 in C:\Users\96548\Desktop\项目源代码\项目源代码\travel)
+15:59:46.829 [main] INFO  com.itbaizhan.travel.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+15:59:50.983 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 80 (http)
+15:59:50.997 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-80"]
+15:59:50.999 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+15:59:50.999 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+15:59:51.278 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+15:59:51.279 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 4345 ms
+15:59:53.882 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@8af1c49, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@70d5d96b, org.springframework.security.web.context.SecurityContextPersistenceFilter@5fdb7394, org.springframework.security.web.header.HeaderWriterFilter@573a078, org.springframework.web.filter.CorsFilter@23469199, org.springframework.security.web.authentication.logout.LogoutFilter@58f7215c, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@55638165, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@70f85235, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@1a6dc5ea, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@75dc1c1c, org.springframework.security.web.session.SessionManagementFilter@660296d5, org.springframework.security.web.access.ExceptionTranslationFilter@a69f9d, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@2aac8ad7]
+15:59:53.955 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-80"]
+15:59:53.970 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'; nested exception is org.springframework.boot.web.server.PortInUseException: Port 80 is already in use
+15:59:53.977 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-80"]
+15:59:53.979 [main] INFO  org.apache.catalina.core.StandardService - Stopping service [Tomcat]
+15:59:53.987 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-80"]
+15:59:53.989 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Destroying ProtocolHandler ["http-nio-80"]
+15:59:54.002 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLoggingListener - 
+
+Error starting ApplicationContext. To display the conditions report re-run your application with 'debug' enabled.
+15:59:54.025 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 80 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 80 or configure this application to listen on another port.
+
+16:00:23.265 [main] INFO  com.itbaizhan.travel.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 31120 (C:\Users\96548\Desktop\项目源代码\项目源代码\travel\target\classes started by 96548 in C:\Users\96548\Desktop\项目源代码\项目源代码\travel)
+16:00:23.268 [main] INFO  com.itbaizhan.travel.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+16:00:25.416 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8008 (http)
+16:00:25.450 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8008"]
+16:00:25.451 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+16:00:25.451 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+16:00:25.603 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+16:00:25.604 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2269 ms
+16:00:28.854 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@4de91056, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@2404abe2, org.springframework.security.web.context.SecurityContextPersistenceFilter@6c5ae8fd, org.springframework.security.web.header.HeaderWriterFilter@45707f76, org.springframework.web.filter.CorsFilter@16cf7fd0, org.springframework.security.web.authentication.logout.LogoutFilter@1846ad0f, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@5597ca3, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@7b3a6e95, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@4bbc21bd, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@7bc2bb58, org.springframework.security.web.session.SessionManagementFilter@682266d8, org.springframework.security.web.access.ExceptionTranslationFilter@491893f8, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@2a5c6b76]
+16:00:28.955 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8008"]
+16:00:28.997 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8008 (http) with context path ''
+16:00:29.020 [main] INFO  com.itbaizhan.travel.TravelApplication - Started TravelApplication in 6.319 seconds (JVM running for 7.725)
+16:00:51.817 [http-nio-8008-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+16:00:51.819 [http-nio-8008-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+16:00:51.822 [http-nio-8008-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+16:01:17.228 [http-nio-8008-exec-5] WARN  org.apache.catalina.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [510] milliseconds.
+16:01:40.566 [http-nio-8008-exec-10] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+16:01:41.231 [http-nio-8008-exec-10] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+16:12:26.821 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+16:12:26.859 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+16:12:33.165 [main] INFO  com.itbaizhan.travel.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 12348 (C:\Users\96548\Desktop\项目源代码\项目源代码\travel\target\classes started by 96548 in C:\Users\96548\Desktop\项目源代码\项目源代码\travel)
+16:12:33.167 [main] INFO  com.itbaizhan.travel.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+16:12:34.678 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8008 (http)
+16:12:34.687 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8008"]
+16:12:34.688 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+16:12:34.688 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+16:12:34.790 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+16:12:34.791 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1582 ms
+16:12:35.952 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'adminController': Unsatisfied dependency expressed through field 'adminService'; nested exception is org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'adminService': Unsatisfied dependency expressed through field 'encoder'; nested exception is org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Autowired(required=true)}
+16:12:35.955 [main] INFO  org.apache.catalina.core.StandardService - Stopping service [Tomcat]
+16:12:35.967 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLoggingListener - 
+
+Error starting ApplicationContext. To display the conditions report re-run your application with 'debug' enabled.
+16:12:35.989 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Field encoder in com.itbaizhan.travel.service.AdminService required a bean of type 'org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder' that could not be found.
+
+The injection point has the following annotations:
+	- @org.springframework.beans.factory.annotation.Autowired(required=true)
+
+
+Action:
+
+Consider defining a bean of type 'org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder' in your configuration.
+
+16:13:32.003 [main] INFO  com.itbaizhan.travel.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 28232 (C:\Users\96548\Desktop\项目源代码\项目源代码\travel\target\classes started by 96548 in C:\Users\96548\Desktop\项目源代码\项目源代码\travel)
+16:13:32.006 [main] INFO  com.itbaizhan.travel.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+16:13:33.582 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8008 (http)
+16:13:33.596 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8008"]
+16:13:33.598 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+16:13:33.598 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+16:13:33.749 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+16:13:33.749 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1697 ms
+16:13:34.827 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'adminController': Unsatisfied dependency expressed through field 'adminService'; nested exception is org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'adminService': Unsatisfied dependency expressed through field 'encoder'; nested exception is org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Autowired(required=true)}
+16:13:34.830 [main] INFO  org.apache.catalina.core.StandardService - Stopping service [Tomcat]
+16:13:34.840 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLoggingListener - 
+
+Error starting ApplicationContext. To display the conditions report re-run your application with 'debug' enabled.
+16:13:34.864 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Field encoder in com.itbaizhan.travel.service.AdminService required a bean of type 'org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder' that could not be found.
+
+The injection point has the following annotations:
+	- @org.springframework.beans.factory.annotation.Autowired(required=true)
+
+
+Action:
+
+Consider defining a bean of type 'org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder' in your configuration.
+
+16:14:10.336 [main] INFO  com.itbaizhan.travel.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 33240 (C:\Users\96548\Desktop\项目源代码\项目源代码\travel\target\classes started by 96548 in C:\Users\96548\Desktop\项目源代码\项目源代码\travel)
+16:14:10.339 [main] INFO  com.itbaizhan.travel.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+16:14:11.698 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8008 (http)
+16:14:11.709 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8008"]
+16:14:11.710 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+16:14:11.710 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+16:14:11.842 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+16:14:11.842 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1449 ms
+16:14:14.077 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@1cc9bd9b, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@2f471037, org.springframework.security.web.context.SecurityContextPersistenceFilter@54defd69, org.springframework.security.web.header.HeaderWriterFilter@58f7215c, org.springframework.web.filter.CorsFilter@1d1cfe4, org.springframework.security.web.authentication.logout.LogoutFilter@2404abe2, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@16cf7fd0, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@4a833595, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@6ac756b, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@ba562e0, org.springframework.security.web.session.SessionManagementFilter@4fa91d5b, org.springframework.security.web.access.ExceptionTranslationFilter@6248cfab, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@29d2fa84]
+16:14:14.148 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8008"]
+16:14:14.165 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8008 (http) with context path ''
+16:14:14.178 [main] INFO  com.itbaizhan.travel.TravelApplication - Started TravelApplication in 4.216 seconds (JVM running for 5.371)
+16:15:23.524 [main] INFO  com.itbaizhan.travel.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 31012 (C:\Users\96548\Desktop\项目源代码\项目源代码\travel\target\classes started by 96548 in C:\Users\96548\Desktop\项目源代码\项目源代码\travel)
+16:15:23.527 [main] INFO  com.itbaizhan.travel.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+16:15:25.021 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8008 (http)
+16:15:25.029 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8008"]
+16:15:25.030 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+16:15:25.030 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+16:15:25.119 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+16:15:25.119 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1551 ms
+16:15:26.498 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'adminController': Unsatisfied dependency expressed through field 'adminService'; nested exception is org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'adminService': Unsatisfied dependency expressed through field 'encoder'; nested exception is org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Autowired(required=true)}
+16:15:26.501 [main] INFO  org.apache.catalina.core.StandardService - Stopping service [Tomcat]
+16:15:26.512 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLoggingListener - 
+
+Error starting ApplicationContext. To display the conditions report re-run your application with 'debug' enabled.
+16:15:26.551 [main] ERROR org.springframework.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'adminController': Unsatisfied dependency expressed through field 'adminService'; nested exception is org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'adminService': Unsatisfied dependency expressed through field 'encoder'; nested exception is org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Autowired(required=true)}
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:659)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:639)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:119)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:399)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1431)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:619)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:953)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:918)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:583)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:734)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:408)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1306)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1295)
+	at com.itbaizhan.travel.TravelApplication.main(TravelApplication.java:19)
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'adminService': Unsatisfied dependency expressed through field 'encoder'; nested exception is org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Autowired(required=true)}
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:659)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:639)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:119)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:399)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1431)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:619)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:276)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1389)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1309)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:656)
+	... 20 common frames omitted
+Caused by: org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Autowired(required=true)}
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.raiseNoMatchingBeanFound(DefaultListableBeanFactory.java:1799)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1394)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1309)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:656)
+	... 34 common frames omitted
+16:17:32.417 [main] INFO  com.itbaizhan.travel.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 30972 (C:\Users\96548\Desktop\项目源代码\项目源代码\travel\target\classes started by 96548 in C:\Users\96548\Desktop\项目源代码\项目源代码\travel)
+16:17:32.420 [main] INFO  com.itbaizhan.travel.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+16:17:34.370 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8008 (http)
+16:17:34.385 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8008"]
+16:17:34.386 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+16:17:34.386 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+16:17:34.532 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+16:17:34.532 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2071 ms
+16:17:37.254 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@55071497, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@10d98940, org.springframework.security.web.context.SecurityContextPersistenceFilter@54defd69, org.springframework.security.web.header.HeaderWriterFilter@58f7215c, org.springframework.web.filter.CorsFilter@58b8f9e3, org.springframework.security.web.authentication.logout.LogoutFilter@1f9a7684, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@3b30eec5, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@4a833595, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@6ac756b, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@32a033b6, org.springframework.security.web.session.SessionManagementFilter@4fa91d5b, org.springframework.security.web.access.ExceptionTranslationFilter@61957d9c, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@4cfc0c48]
+16:17:37.318 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8008"]
+16:17:37.358 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8008 (http) with context path ''
+16:17:37.379 [main] INFO  com.itbaizhan.travel.TravelApplication - Started TravelApplication in 5.366 seconds (JVM running for 6.397)
+16:17:44.134 [http-nio-8008-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+16:17:44.136 [http-nio-8008-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+16:17:44.138 [http-nio-8008-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+16:18:00.997 [http-nio-8008-exec-7] WARN  org.apache.catalina.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [457] milliseconds.
+16:19:17.557 [http-nio-8008-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+16:19:17.900 [http-nio-8008-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+16:19:52.089 [http-nio-8008-exec-8] INFO  com.itbaizhan.travel.aop.LogAop - Log(url=/backstage/admin/all, visitTime=Sat Sep 20 16:19:52 GMT+08:00 2025, username=yangguanjun01, ip=0:0:0:0:0:0:0:1, executionTime=48, exceptionMessage=null)
+16:19:59.806 [http-nio-8008-exec-10] INFO  com.itbaizhan.travel.aop.LogAop - Log(url=/backstage/type/all, visitTime=Sat Sep 20 16:19:59 GMT+08:00 2025, username=yangguanjun01, ip=0:0:0:0:0:0:0:1, executionTime=44, exceptionMessage=null)
+16:20:03.558 [http-nio-8008-exec-3] INFO  com.itbaizhan.travel.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sat Sep 20 16:20:03 GMT+08:00 2025, username=yangguanjun01, ip=0:0:0:0:0:0:0:1, executionTime=42, exceptionMessage=null)
+16:20:10.557 [http-nio-8008-exec-5] INFO  com.itbaizhan.travel.aop.LogAop - Log(url=/backstage/type/all, visitTime=Sat Sep 20 16:20:10 GMT+08:00 2025, username=yangguanjun01, ip=0:0:0:0:0:0:0:1, executionTime=11, exceptionMessage=null)
+16:20:15.085 [http-nio-8008-exec-7] INFO  com.itbaizhan.travel.aop.LogAop - Log(url=/backstage/role/all, visitTime=Sat Sep 20 16:20:15 GMT+08:00 2025, username=yangguanjun01, ip=0:0:0:0:0:0:0:1, executionTime=15, exceptionMessage=null)
+16:20:18.090 [http-nio-8008-exec-4] INFO  com.itbaizhan.travel.aop.LogAop - Log(url=/backstage/permission/all, visitTime=Sat Sep 20 16:20:18 GMT+08:00 2025, username=yangguanjun01, ip=0:0:0:0:0:0:0:1, executionTime=19, exceptionMessage=null)
+16:21:16.957 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+16:21:16.991 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+16:22:00.045 [main] INFO  com.itbaizhan.travel.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 2680 (C:\Users\96548\Desktop\项目源代码\项目源代码\travel\target\classes started by 96548 in C:\Users\96548\Desktop\项目源代码\项目源代码\travel)
+16:22:00.049 [main] INFO  com.itbaizhan.travel.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+16:22:02.203 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8008 (http)
+16:22:02.221 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8008"]
+16:22:02.222 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+16:22:02.222 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+16:22:02.422 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+16:22:02.423 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2305 ms
+16:22:05.008 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@299fc582, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@305aaedf, org.springframework.security.web.context.SecurityContextPersistenceFilter@20c3b34b, org.springframework.security.web.header.HeaderWriterFilter@525b8922, org.springframework.web.filter.CorsFilter@2a425cf5, org.springframework.security.web.authentication.logout.LogoutFilter@4dd1d2bb, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@47198524, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@682266d8, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@134c38, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@17d76ebb, org.springframework.security.web.session.SessionManagementFilter@6caa4dc5, org.springframework.security.web.access.ExceptionTranslationFilter@733fae8, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@45c90a05]
+16:22:05.097 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8008"]
+16:22:05.122 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8008 (http) with context path ''
+16:22:05.134 [main] INFO  com.itbaizhan.travel.TravelApplication - Started TravelApplication in 5.586 seconds (JVM running for 6.899)
+16:25:02.787 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 28484 (C:\Users\96548\Desktop\项目源代码\项目源代码\travel\target\classes started by 96548 in C:\Users\96548\Desktop\项目源代码\项目源代码\travel)
+16:25:02.790 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+16:25:05.984 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8008 (http)
+16:25:06.002 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8008"]
+16:25:06.003 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+16:25:06.004 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+16:25:06.194 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+16:25:06.195 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3329 ms
+16:25:07.752 [main] ERROR org.mybatis.spring.mapper.MapperFactoryBean - Error while adding the mapper 'interface com.FZGS.Relic.mapper.AdminMapper' to configuration.
+org.apache.ibatis.builder.BuilderException: Error parsing Mapper XML. The XML location is 'com/FZGS/travel/mapper/AdminMapper.xml'. Cause: org.apache.ibatis.builder.BuilderException: Wrong namespace. Expected 'com.FZGS.Relic.mapper.AdminMapper' but found 'com.itbaizhan.travel.mapper.AdminMapper'.
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.configurationElement(XMLMapperBuilder.java:123)
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.parse(XMLMapperBuilder.java:95)
+	at com.baomidou.mybatisplus.core.MybatisMapperAnnotationBuilder.loadXmlResource(MybatisMapperAnnotationBuilder.java:173)
+	at com.baomidou.mybatisplus.core.MybatisMapperAnnotationBuilder.parse(MybatisMapperAnnotationBuilder.java:94)
+	at com.baomidou.mybatisplus.core.MybatisMapperRegistry.addMapper(MybatisMapperRegistry.java:92)
+	at com.baomidou.mybatisplus.core.MybatisConfiguration.addMapper(MybatisConfiguration.java:126)
+	at org.mybatis.spring.mapper.MapperFactoryBean.checkDaoConfig(MapperFactoryBean.java:80)
+	at org.springframework.dao.support.DaoSupport.afterPropertiesSet(DaoSupport.java:44)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1863)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1800)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:620)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:276)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1389)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1309)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:656)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:639)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:119)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:399)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1431)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:619)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:276)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1389)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1309)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:656)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:639)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:119)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:399)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1431)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:619)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:953)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:918)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:583)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:734)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:408)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1306)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1295)
+	at com.FZGS.Relic.TravelApplication.main(TravelApplication.java:19)
+Caused by: org.apache.ibatis.builder.BuilderException: Wrong namespace. Expected 'com.FZGS.Relic.mapper.AdminMapper' but found 'com.itbaizhan.travel.mapper.AdminMapper'.
+	at org.apache.ibatis.builder.MapperBuilderAssistant.setCurrentNamespace(MapperBuilderAssistant.java:78)
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.configurationElement(XMLMapperBuilder.java:115)
+	... 53 common frames omitted
+16:25:07.755 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'adminController': Unsatisfied dependency expressed through field 'adminService'; nested exception is org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'adminService': Unsatisfied dependency expressed through field 'adminMapper'; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'adminMapper' defined in file [C:\Users\96548\Desktop\项目源代码\项目源代码\travel\target\classes\com\FZGS\travel\mapper\AdminMapper.class]: Invocation of init method failed; nested exception is java.lang.IllegalArgumentException: org.apache.ibatis.builder.BuilderException: Error parsing Mapper XML. The XML location is 'com/FZGS/travel/mapper/AdminMapper.xml'. Cause: org.apache.ibatis.builder.BuilderException: Wrong namespace. Expected 'com.FZGS.Relic.mapper.AdminMapper' but found 'com.itbaizhan.travel.mapper.AdminMapper'.
+16:25:07.763 [main] INFO  org.apache.catalina.core.StandardService - Stopping service [Tomcat]
+16:25:07.788 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLoggingListener - 
+
+Error starting ApplicationContext. To display the conditions report re-run your application with 'debug' enabled.
+16:25:07.848 [main] ERROR org.springframework.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'adminController': Unsatisfied dependency expressed through field 'adminService'; nested exception is org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'adminService': Unsatisfied dependency expressed through field 'adminMapper'; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'adminMapper' defined in file [C:\Users\96548\Desktop\项目源代码\项目源代码\travel\target\classes\com\FZGS\travel\mapper\AdminMapper.class]: Invocation of init method failed; nested exception is java.lang.IllegalArgumentException: org.apache.ibatis.builder.BuilderException: Error parsing Mapper XML. The XML location is 'com/FZGS/travel/mapper/AdminMapper.xml'. Cause: org.apache.ibatis.builder.BuilderException: Wrong namespace. Expected 'com.FZGS.Relic.mapper.AdminMapper' but found 'com.itbaizhan.travel.mapper.AdminMapper'.
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:659)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:639)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:119)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:399)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1431)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:619)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:953)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:918)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:583)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:734)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:408)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1306)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1295)
+	at com.FZGS.Relic.TravelApplication.main(TravelApplication.java:19)
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'adminService': Unsatisfied dependency expressed through field 'adminMapper'; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'adminMapper' defined in file [C:\Users\96548\Desktop\项目源代码\项目源代码\travel\target\classes\com\FZGS\travel\mapper\AdminMapper.class]: Invocation of init method failed; nested exception is java.lang.IllegalArgumentException: org.apache.ibatis.builder.BuilderException: Error parsing Mapper XML. The XML location is 'com/FZGS/travel/mapper/AdminMapper.xml'. Cause: org.apache.ibatis.builder.BuilderException: Wrong namespace. Expected 'com.FZGS.Relic.mapper.AdminMapper' but found 'com.itbaizhan.travel.mapper.AdminMapper'.
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:659)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:639)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:119)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:399)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1431)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:619)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:276)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1389)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1309)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:656)
+	... 20 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'adminMapper' defined in file [C:\Users\96548\Desktop\项目源代码\项目源代码\travel\target\classes\com\FZGS\travel\mapper\AdminMapper.class]: Invocation of init method failed; nested exception is java.lang.IllegalArgumentException: org.apache.ibatis.builder.BuilderException: Error parsing Mapper XML. The XML location is 'com/FZGS/travel/mapper/AdminMapper.xml'. Cause: org.apache.ibatis.builder.BuilderException: Wrong namespace. Expected 'com.FZGS.Relic.mapper.AdminMapper' but found 'com.itbaizhan.travel.mapper.AdminMapper'.
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1804)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:620)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:276)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1389)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1309)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:656)
+	... 34 common frames omitted
+Caused by: java.lang.IllegalArgumentException: org.apache.ibatis.builder.BuilderException: Error parsing Mapper XML. The XML location is 'com/FZGS/travel/mapper/AdminMapper.xml'. Cause: org.apache.ibatis.builder.BuilderException: Wrong namespace. Expected 'com.FZGS.Relic.mapper.AdminMapper' but found 'com.itbaizhan.travel.mapper.AdminMapper'.
+	at org.mybatis.spring.mapper.MapperFactoryBean.checkDaoConfig(MapperFactoryBean.java:83)
+	at org.springframework.dao.support.DaoSupport.afterPropertiesSet(DaoSupport.java:44)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1863)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1800)
+	... 44 common frames omitted
+Caused by: org.apache.ibatis.builder.BuilderException: Error parsing Mapper XML. The XML location is 'com/FZGS/travel/mapper/AdminMapper.xml'. Cause: org.apache.ibatis.builder.BuilderException: Wrong namespace. Expected 'com.FZGS.Relic.mapper.AdminMapper' but found 'com.itbaizhan.travel.mapper.AdminMapper'.
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.configurationElement(XMLMapperBuilder.java:123)
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.parse(XMLMapperBuilder.java:95)
+	at com.baomidou.mybatisplus.core.MybatisMapperAnnotationBuilder.loadXmlResource(MybatisMapperAnnotationBuilder.java:173)
+	at com.baomidou.mybatisplus.core.MybatisMapperAnnotationBuilder.parse(MybatisMapperAnnotationBuilder.java:94)
+	at com.baomidou.mybatisplus.core.MybatisMapperRegistry.addMapper(MybatisMapperRegistry.java:92)
+	at com.baomidou.mybatisplus.core.MybatisConfiguration.addMapper(MybatisConfiguration.java:126)
+	at org.mybatis.spring.mapper.MapperFactoryBean.checkDaoConfig(MapperFactoryBean.java:80)
+	... 47 common frames omitted
+Caused by: org.apache.ibatis.builder.BuilderException: Wrong namespace. Expected 'com.FZGS.Relic.mapper.AdminMapper' but found 'com.itbaizhan.travel.mapper.AdminMapper'.
+	at org.apache.ibatis.builder.MapperBuilderAssistant.setCurrentNamespace(MapperBuilderAssistant.java:78)
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.configurationElement(XMLMapperBuilder.java:115)
+	... 53 common frames omitted
+16:28:38.277 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 10296 (C:\Users\96548\Desktop\项目源代码\项目源代码\travel\target\classes started by 96548 in C:\Users\96548\Desktop\项目源代码\项目源代码\travel)
+16:28:38.279 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+16:28:39.837 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8008 (http)
+16:28:39.846 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8008"]
+16:28:39.848 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+16:28:39.848 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+16:28:39.937 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+16:28:39.937 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1616 ms
+16:28:42.272 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@4d8056bf, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@42211e04, org.springframework.security.web.context.SecurityContextPersistenceFilter@4a833595, org.springframework.security.web.header.HeaderWriterFilter@2a5c6b76, org.springframework.web.filter.CorsFilter@6233c6c2, org.springframework.security.web.authentication.logout.LogoutFilter@12aa519b, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@7c5c20ed, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@7b4b8199, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@2a425cf5, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@312a738d, org.springframework.security.web.session.SessionManagementFilter@3d88ce0e, org.springframework.security.web.access.ExceptionTranslationFilter@531a716c, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@3f1158ee]
+16:28:42.354 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8008"]
+16:28:42.380 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8008 (http) with context path ''
+16:28:42.401 [main] INFO  com.FZGS.Relic.TravelApplication - Started TravelApplication in 4.485 seconds (JVM running for 5.477)
+16:28:53.196 [http-nio-8008-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+16:28:53.197 [http-nio-8008-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+16:28:53.202 [http-nio-8008-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 4 ms
+16:28:54.181 [http-nio-8008-exec-1] WARN  org.apache.catalina.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [812] milliseconds.
+16:29:18.749 [http-nio-8008-exec-9] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+16:29:19.490 [http-nio-8008-exec-9] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+16:30:08.710 [http-nio-8008-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/permission/all, visitTime=Sat Sep 20 16:30:08 GMT+08:00 2025, username=yangguanjun01, ip=0:0:0:0:0:0:0:1, executionTime=108, exceptionMessage=null)
+16:30:19.682 [http-nio-8008-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sat Sep 20 16:30:19 GMT+08:00 2025, username=yangguanjun01, ip=0:0:0:0:0:0:0:1, executionTime=47, exceptionMessage=null)
+16:30:23.128 [http-nio-8008-exec-4] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/type/all, visitTime=Sat Sep 20 16:30:23 GMT+08:00 2025, username=yangguanjun01, ip=0:0:0:0:0:0:0:1, executionTime=17, exceptionMessage=null)
+16:30:29.271 [http-nio-8008-exec-3] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/admin/all, visitTime=Sat Sep 20 16:30:29 GMT+08:00 2025, username=yangguanjun01, ip=0:0:0:0:0:0:0:1, executionTime=19, exceptionMessage=null)
+16:30:46.376 [http-nio-8008-exec-3] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/role/all, visitTime=Sat Sep 20 16:30:46 GMT+08:00 2025, username=yangguanjun01, ip=0:0:0:0:0:0:0:1, executionTime=22, exceptionMessage=null)
+16:30:49.562 [http-nio-8008-exec-8] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/admin/all, visitTime=Sat Sep 20 16:30:49 GMT+08:00 2025, username=yangguanjun01, ip=0:0:0:0:0:0:0:1, executionTime=13, exceptionMessage=null)
+16:30:53.600 [http-nio-8008-exec-8] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/admin/desc, visitTime=Sat Sep 20 16:30:53 GMT+08:00 2025, username=yangguanjun01, ip=0:0:0:0:0:0:0:1, executionTime=12, exceptionMessage=null)
+16:31:03.042 [http-nio-8008-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/admin/all, visitTime=Sat Sep 20 16:31:03 GMT+08:00 2025, username=yangguanjun01, ip=0:0:0:0:0:0:0:1, executionTime=20, exceptionMessage=null)
+16:31:41.384 [http-nio-8008-exec-4] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/admin/edit, visitTime=Sat Sep 20 16:31:41 GMT+08:00 2025, username=yangguanjun01, ip=0:0:0:0:0:0:0:1, executionTime=8, exceptionMessage=null)
+16:31:50.959 [http-nio-8008-exec-6] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/admin/update, visitTime=Sat Sep 20 16:31:50 GMT+08:00 2025, username=yangguanjun01, ip=0:0:0:0:0:0:0:1, executionTime=221, exceptionMessage=null)
+16:31:51.033 [http-nio-8008-exec-9] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/admin/all, visitTime=Sat Sep 20 16:31:51 GMT+08:00 2025, username=yangguanjun01, ip=0:0:0:0:0:0:0:1, executionTime=27, exceptionMessage=null)
+21:39:17.772 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+21:39:17.797 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
