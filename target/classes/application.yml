@@ -1,0 +1,65 @@
+# 端口
+server:
+  port: 8999
+
+# 数据源
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql:///travel?serverTimezone=UTC
+    #    url: jdbc:mysql://192.168.0.155:3306/travel?serverTimezone=UTC
+    username: root
+    password: 123456
+  # 上传文件  废弃
+  servlet:
+    multipart:
+      max-file-size: 10MB # 最大单个文件
+      max-request-size: 10MB # 一次请求最大上传
+  # 打成jar包必须添加如下配置才能找到页面
+  thymeleaf:
+    mode: HTML
+    cache: false
+    prefix: classpath:/templates/
+
+
+#配置mybatis-plus
+mybatis-plus:
+  global-config:
+    db-config:
+      # 主键生成策略为自增
+      id-type: auto
+  configuration:
+    # 关闭列名自动驼峰命名规则映射
+    map-underscore-to-camel-case: false
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl #开启sql日志
+
+# 日志格式
+logging:
+  pattern:
+    console: '%d{HH:mm:ss.SSS} %clr(%-5level) ---  [%-15thread] %cyan(%-50logger{50}):%msg%n'
+  level:
+    root: info
+#mybatis:
+#  configuration:
+#    call-setters-on-nulls: true #设置返回字段不为空，前端不报错
+# 发送邮件配置  废弃
+#mail:
+#  # 发件人地址
+#  user: 965488819@qq.com
+#  # 发件人密码
+#  password: jvxxtfnecaprbefi
+
+# 项目路径  废弃
+#project:
+#  path: http://localhost
+#  path: http://192.168.0.155
+langchain4j:
+  open-ai:
+    chat-model:
+      # langchain4j 提供的用于测试apiKey
+      api-key: demo
+      model-name: gpt-4o-mini
+      base-url: http://langchain4j.dev/demo/openai/v1
+      log-requests: true #打印日志
+      log-responses: true
+

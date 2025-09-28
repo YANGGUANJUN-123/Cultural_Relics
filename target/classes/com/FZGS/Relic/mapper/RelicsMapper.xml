@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="com.FZGS.Relic.mapper.RelicsMapper">
+<!--    <resultMap id="relicsMapper" type="com.FZGS.Relic.pojo.Relics">-->
+<!--        <id property="rid" column="rid"></id>-->
+<!--        <result property="relicsName" column="relicsName"></result>-->
+<!--        <result property="year" column="year"></result>-->
+<!--        <result property="productDesc" column="productDesc"></result>-->
+<!--        <result property="pImage" column="pImage"></result>-->
+<!--        <result property="teid" column="teid"></result>-->
+<!--        <association property="type" column="teid" javaType="com.FZGS.Relic.pojo.Type">-->
+<!--            <id property="teid" column="teid"></id>-->
+<!--            <result property="typeName" column="typeName"></result>-->
+<!--        </association>-->
+<!--    </resultMap>-->
+    <resultMap id="relicsMapper" type="com.FZGS.Relic.pojo.Relics">
+        <id property="rid" column="rid"></id>
+        <result property="relicsName" column="relicsName"></result>
+        <result property="year" column="year"></result>
+        <result property="productDesc" column="productDesc"></result>
+        <result property="pImage" column="pImage"></result>
+        <result property="teid" column="teid"></result>
+        <result property="no" column="no" javaType="java.lang.Boolean"/> <!-- 新增 no 字段映射，指定类型为 Boolean -->
+        <association property="type" column="teid" javaType="com.FZGS.Relic.pojo.Type">
+            <id property="teid" column="teid"></id>
+            <result property="typeName" column="typeName"></result>
+        </association>
+    </resultMap>
+    <select id="findOne" resultType="com.FZGS.Relic.pojo.Relics">
+        SELECT * FROM relics WHERE rid = #{rid}
+    </select>
+<!--    <select id="findRelicsPage" resultMap="relicsMapper">-->
+<!--        SELECT *-->
+<!--        FROM relics-->
+<!--            LEFT JOIN type ON relics.teid = type.teid-->
+<!--        order by relics.rid desc-->
+<!--    </select>-->
+    <select id="findRelicsPage" resultMap="relicsMapper">
+        SELECT relics.*, relics.no, type.typeName
+        FROM relics
+                 LEFT JOIN type ON relics.teid = type.teid
+        ORDER BY relics.rid DESC
+    </select>
+    <select id="findFavoriteByPidAndMid" resultType="int">
+    </select>
+</mapper>
