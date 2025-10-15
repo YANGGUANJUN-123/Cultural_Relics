@@ -17,38 +17,8 @@
 <!--        <langchain4j.version>1.0.0-beta3</langchain4j.version>-->
         <langchain4j.version>0.24.0</langchain4j.version>
     </properties>
-<!--    <repositories>-->
-<!--        <repository>-->
-<!--            <id>spring-milestones</id>-->
-<!--            <name>Spring Milestones</name>-->
-<!--            <url>https://repo.spring.io/milestone</url>-->
-<!--            <snapshots>-->
-<!--                <enabled>false</enabled>-->
-<!--            </snapshots>-->
-<!--        </repository>-->
-<!--        <repository>-->
-<!--            <id>spring-snapshots</id>-->
-<!--            <name>Spring Snapshots</name>-->
-<!--            <url>https://repo.spring.io/snapshot</url>-->
-<!--            <releases>-->
-<!--                <enabled>false</enabled>-->
-<!--            </releases>-->
-<!--        </repository>-->
-<!--    </repositories>-->
-
 
     <dependencies>
-<!--        <dependency>-->
-<!--            <groupId>dev.langchain4j</groupId>-->
-<!--            <artifactId>langchain4j-open-ai</artifactId>-->
-<!--        </dependency>-->
-        <!--   替换为与SpringBoot集成的starter-->
-<!--        <dependency>-->
-<!--            <groupId>dev.langchain4j</groupId>-->
-<!--            <artifactId>langchain4j-open-ai-spring-boot-starter</artifactId>-->
-<!--        </dependency>-->
-
-
         <dependency>
             <groupId>dev.langchain4j</groupId>
             <artifactId>langchain4j-open-ai</artifactId>
@@ -71,10 +41,6 @@
                 </exclusion>
             </exclusions>
         </dependency>
-
-
-
-
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-thymeleaf</artifactId>
@@ -99,37 +65,18 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
-<!--        &lt;!&ndash; MybatisPlus &ndash;&gt;-->
-<!--        <dependency>-->
-<!--            <groupId>com.baomidou</groupId>-->
-<!--            <artifactId>mybatis-plus-boot-starter</artifactId>-->
-<!--            <version>3.5.0</version>-->
-<!--        </dependency>-->
-        <!-- MybatisPlus -->
+
         <dependency>
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-plus-boot-starter</artifactId>
             <version>3.5.0</version>
         </dependency>
-
-        <!-- 显式指定 javassist 版本，解决兼容性警告 -->
-        <!-- 显式指定 javassist 版本，解决兼容性问题 -->
-<!--        <dependency>-->
-<!--            <groupId>org.javassist</groupId>-->
-<!--            <artifactId>javassist</artifactId>-->
-<!--            <version>3.29.2-GA</version> &lt;!&ndash; 此版本与 Spring Boot 2.7.x 和 Java 11 完全兼容 &ndash;&gt;-->
-<!--        </dependency>-->
-
-        <!-- spring-security -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
         <!-- thymeleaf整合spring-security -->
         <dependency>
-<!--            <groupId>org.thymeleaf.extras</groupId>-->
-<!--            <artifactId>thymeleaf-extras-springsecurity5</artifactId>-->
-
             <groupId>org.thymeleaf.extras</groupId>
             <artifactId>thymeleaf-extras-springsecurity5</artifactId>
             <version>3.0.4.RELEASE</version>
@@ -139,15 +86,7 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-aop</artifactId>
         </dependency>
-        <!-- 发送邮件 不需要-->
-<!--        <dependency>-->
-<!--            <groupId>org.springframework.boot</groupId>-->
-<!--            <artifactId>spring-boot-starter-mail</artifactId>-->
-<!--        </dependency>-->
     </dependencies>
-
-
-
     <dependencyManagement>
         <dependencies>
             <!-- 引入SpringBoot依赖版本清单-->
@@ -192,39 +131,7 @@
                     </excludes>
                 </configuration>
             </plugin>
-            <!-- docker-maven-plugin-->
-            <plugin>
-                <groupId>com.spotify</groupId>
-                <artifactId>docker-maven-plugin</artifactId>
-                <version>1.2.2</version>
-                <configuration>
-                    <!-- Docker路径 -->
-                    <dockerHost>http://192.168.0.155:2375</dockerHost>
-                    <!-- Dockerfile定义 -->
-                    <baseImage>openjdk:11</baseImage>
 
-                    <maintainer>itbaizhan</maintainer>
-                    <resources>
-                        <resource>
-                            <!-- 复制jar包到docker容器指定目录 -->
-                            <targetPath>/</targetPath>
-                            <!-- 从哪个包拷贝文件，target包 -->
-                            <directory>${project.build.directory}</directory>
-                            <!-- 拷贝哪个文件 -->
-                            <include>${project.build.finalName}.jar</include>
-                        </resource>
-                    </resources>
-                    <workdir>/</workdir>
-                    <entryPoint>["java", "-jar", "${project.build.finalName}.jar"]</entryPoint>
-                    <forceTags>true</forceTags>
-                    <!-- 镜像名 -->
-                    <imageName>${project.artifactId}</imageName>
-                    <!-- 镜像版本 -->
-                    <imageTags>
-                        <imageTag>${project.version}</imageTag>
-                    </imageTags>
-                </configuration>
-            </plugin>
         </plugins>
     </build>
 
