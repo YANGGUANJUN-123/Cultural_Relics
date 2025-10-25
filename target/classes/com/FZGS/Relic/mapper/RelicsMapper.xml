@@ -3,51 +3,54 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
+
 <mapper namespace="com.FZGS.Relic.mapper.RelicsMapper">
-    <!-- 确保只有一个 relicsMapper 的 resultMap 定义 -->
+<!--    <resultMap id="relicsMapper" type="com.FZGS.Relic.pojo.Relics">-->
+<!--        <id property="rid" column="rid"></id>-->
+<!--        <result property="relicsName" column="relicsName"></result>-->
+<!--        <result property="year" column="year"></result>-->
+<!--        <result property="productDesc" column="productDesc"></result>-->
+<!--        <result property="pImage" column="pImage"></result>-->
+<!--        <result property="teid" column="teid"></result>-->
+<!--        <association property="type" column="teid" javaType="com.FZGS.Relic.pojo.Type">-->
+<!--            <id property="teid" column="teid"></id>-->
+<!--            <result property="typeName" column="typeName"></result>-->
+<!--        </association>-->
+<!--    </resultMap>-->
     <resultMap id="relicsMapper" type="com.FZGS.Relic.pojo.Relics">
         <id property="rid" column="rid"></id>
         <result property="relicsName" column="relicsName"></result>
         <result property="year" column="year"></result>
         <result property="productDesc" column="productDesc"></result>
-        <result property="PImage" column="pImage"></result>
+        <result property="pImage" column="pImage"></result>
         <result property="teid" column="teid"></result>
-        <result property="no" column="no" javaType="java.lang.Boolean"/>
+        <result property="no" column="no" javaType="java.lang.Boolean"/> <!-- 新增 no 字段映射，指定类型为 Boolean -->
         <association property="type" column="teid" javaType="com.FZGS.Relic.pojo.Type">
             <id property="teid" column="teid"></id>
             <result property="typeName" column="typeName"></result>
         </association>
     </resultMap>
-
     <select id="findOne" resultType="com.FZGS.Relic.pojo.Relics">
         SELECT * FROM relics WHERE rid = #{rid}
     </select>
-
+<!--    <select id="findRelicsPage" resultMap="relicsMapper">-->
+<!--        SELECT *-->
+<!--        FROM relics-->
+<!--            LEFT JOIN type ON relics.teid = type.teid-->
+<!--        order by relics.rid desc-->
+<!--    </select>-->
     <select id="findRelicsPage" resultMap="relicsMapper">
         SELECT relics.*, relics.no, type.typeName
         FROM relics
-        LEFT JOIN type ON relics.teid = type.teid
+                 LEFT JOIN type ON relics.teid = type.teid
         ORDER BY relics.rid DESC
     </select>
-
     <select id="findFavoriteByPidAndMid" resultType="int">
-        SELECT COUNT(*) FROM member_product_favorite WHERE pid = #{pid} AND mid = #{mid}
     </select>
 
-    <insert id="addFavorite">
-        INSERT INTO member_product_favorite(pid, mid) VALUES(#{pid}, #{mid})
-    </insert>
+    <update id="addFavorite">
+    </update>
 
     <delete id="delFavorite">
-        DELETE FROM member_product_favorite WHERE pid = #{pid} AND mid = #{mid}
     </delete>
-
-    <select id="findMemberFavorite" resultMap="relicsMapper">
-        SELECT r.*, t.typeName
-        FROM relics r
-        LEFT JOIN type t ON r.teid = t.teid
-        INNER JOIN member_product_favorite mpf ON r.rid = mpf.pid
-        WHERE mpf.mid = #{mid}
-        ORDER BY r.rid DESC
-    </select>
 </mapper>
