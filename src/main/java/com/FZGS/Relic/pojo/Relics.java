@@ -19,7 +19,7 @@ public class Relics {
 //    详情
     private  String productDesc;
 //    图片
-    private String PImage;
+    private String pImage;
 //    类型id
     private Integer teid;
     @TableField(value = "no")
@@ -33,9 +33,12 @@ public class Relics {
 
     // 添加 getter 方法（如果 Lombok @Data 没有正确生成）
     public String getPImage() {
-        return this.PImage;
+        return this.pImage;
     }
 
-
+    // 必须有对应的 setter 方法
+    public void setPImage(String pImage) {
+        this.pImage = pImage;  // 正确：使用参数名
+    }
 
 }

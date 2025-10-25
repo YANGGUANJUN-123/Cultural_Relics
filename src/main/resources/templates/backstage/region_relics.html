@@ -120,7 +120,7 @@
           <input type="hidden" id="regionId" th:value="${region.id}">
           <div class="form-group">
             <label for="relicSelect">选择文物</label>
-            <select class="form-control" id="relicSelect" name="relicId">
+            <select id="relicSelect" class="form-control">
               <option value="">请选择文物</option>
             </select>
           </div>
@@ -137,33 +137,29 @@
 
 <footer th:replace="~{/backstage/common_footer::footer}"></footer>
 <script th:inline="javascript"  >
-  // 页面加载完成后获取文物列表
-  $(document).ready(function() {
-    loadRelics();
-  });
+$(document).ready(function() {
+  // 加载文物下拉选项
+  loadRelics();
+});
 
-  // 加载文物列表
-  function loadRelics() {
-    $.ajax({
-      url: "/backstage/relics/all", // 假设文物列表接口地址
-      type: "GET",
-      success: function(data) {
-        var select = $("#relicSelect");
-        select.empty();
-        select.append('<option value="">请选择文物</option>');
-
-        // 根据实际返回的数据结构调整
-        if (data && data.length > 0) {
-          $.each(data, function(index, relic) {
-            select.append('<option value="' + relic.rid + '">' + relic.relicsName + '</option>');
-          });
-        }
-      },
-      error: function() {
-        console.log("加载文物列表失败");
+function loadRelics() {
+  $.ajax({
+    url: '/backstage/region/relics/all',
+    type: 'GET',
+    success: function(data) {
+      let options = '<option value="">请选择文物</option>';
+      if (data && data.length > 0) {
+        data.forEach(function(relic) {
+          options += `<option value="${relic.rid}">${relic.relicsName}</option>`;
+        });
       }
-    });
-  }
+      $('#relicSelect').html(options);
+    },
+    error: function() {
+      console.log('加载文物数据失败');
+    }
+  });
+}
 
   function removeRelic(relicId){
     if (confirm("确定要移除此文物关联吗？")){
@@ -213,6 +209,7 @@
       }
     });
   }
+
 </script>
 
 </body>

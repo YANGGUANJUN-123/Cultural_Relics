@@ -44,34 +44,25 @@
                     <!-- 文物选项将通过AJAX加载 -->
                   </select>
                 </div>
-                <div class="form-group">
-                  <label for="sortOrder">排序:</label>
-                  <input type="number" class="form-control" id="sortOrder" value="0" min="0">
-                </div>
                 <button type="submit" class="btn btn-primary">添加</button>
               </form>
             </div>
           </div>
 
           <!-- 文物列表 -->
-          <div class="row mt-3">
-            <div class="col-md-12">
-              <table id="relicsTable" class="table table-bordered table-striped">
-                <thead>
-                  <tr>
-                    <th>排序</th>
-                    <th>文物名称</th>
-                    <th>文物图片</th>
-                    <th>文物描述</th>
-                    <th>操作</th>
-                  </tr>
-                </thead>
-                <tbody id="relicsTableBody">
-                  <!-- 文物列表将通过AJAX加载 -->
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <table id="relicsTable" class="table table-bordered table-striped">
+            <thead>
+            <tr>
+              <th>文物名称</th>
+              <th>文物图片</th>
+              <th>文物描述</th>
+              <th>操作</th>
+            </tr>
+            </thead>
+            <tbody id="relicsTableBody">
+            <!-- 文物列表将通过AJAX加载 -->
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -96,131 +87,123 @@
     });
 
     // 加载已关联的文物
-    function loadRelics() {
-      $.ajax({
-        url: '/backstage/exhibition/' + exhibitionId + '/relics',
-        type: 'GET',
-        success: function(data) {
-          let html = '';
-          data.forEach(function(relic, index) {
-            html += `
-              <tr data-id="${relic.id}" data-relic-id="${relic.relicId}">
-                <td>
-                  <input type="number" class="form-control sortOrder" value="${relic.sortOrder || index}"
-                         data-id="${relic.id}" style="width: 80px;">
-                </td>
-                <td>${relic.relicName || ''}</td>
-                <td>
-                  ${relic.coverImage ?
-                    `<img src="${relic.coverImage}" style="width: 50px; height: 50px; object-fit: cover;">` :
-                    '无图片'}
-                </td>
-                <td>${relic.description ? relic.description.substring(0, 50) + '...' : ''}</td>
-                <td>
-                  <button class="btn btn-danger btn-xs remove-relic" data-id="${relic.id}">
-                    <i class="fa fa-trash"></i> 移除
-                  </button>
-                </td>
-              </tr>
-            `;
-          });
-          $('#relicsTableBody').html(html);
-
-          // 绑定排序更新事件
-          $('.sortOrder').change(function() {
-            const id = $(this).data('id');
-            const sortOrder = $(this).val();
-            updateSortOrder(id, sortOrder);
-          });
-
-          // 绑定移除事件
-          $('.remove-relic').click(function() {
-            const id = $(this).data('id');
-            removeRelicFromExhibition(id);
-          });
-        },
-        error: function() {
-          alert('加载文物列表失败');
-        }
+  // 加载已关联的文物（移除排序相关代码）
+function loadRelics() {
+  $.ajax({
+    url: '/backstage/exhibition/' + exhibitionId + '/relics',
+    type: 'GET',
+    success: function(data) {
+      let html = '';
+      data.forEach(function(relic, index) {
+        html += `
+          <tr data-id="${relic.id}" data-relic-id="${relic.relicId}">
+            <td>${relic.relicName || ''}</td>
+            <td>
+              ${relic.coverImage ?
+                `<img src="${relic.coverImage}" style="width: 50px; height: 50px; object-fit: cover;">` :
+                '无图片'}
+            </td>
+            <td>${relic.description ? relic.description.substring(0, 50) + '...' : ''}</td>
+            <td>
+              <button class="btn btn-danger btn-xs remove-relic" data-id="${relic.id}">
+                <i class="fa fa-trash"></i> 移除
+              </button>
+            </td>
+          </tr>
+        `;
       });
-    }
+      $('#relicsTableBody').html(html);
 
-    // 加载可添加的文物选项
-    function loadAvailableRelics() {
-      $.ajax({
-        url: '/backstage/exhibition/' + exhibitionId + '/available-relics',
-        type: 'GET',
-        success: function(data) {
-          let html = '<option value="">请选择文物</option>';
-          data.forEach(function(relic) {
-            html += `<option value="${relic.id}">${relic.name}</option>`;
-          });
-          $('#relicSelect').html(html);
-        },
-        error: function() {
-          alert('加载文物选项失败');
-        }
+      // 绑定移除事件
+      $('.remove-relic').click(function() {
+        const id = $(this).data('id');
+        removeRelicFromExhibition(id);
       });
+    },
+    error: function() {
+      alert('加载文物列表失败');
     }
+  });
+}
 
-    // 添加文物到展览
-    function addRelicToExhibition() {
-      const relicId = $('#relicSelect').val();
-      const sortOrder = $('#sortOrder').val();
+// 添加文物到展览
+function addRelicToExhibition() {
+  const relicId = $('#relicSelect').val();
 
-      if (!relicId) {
-        alert('请选择文物');
-        return;
+  if (!relicId) {
+    alert('请选择文物');
+    return;
+  }
+
+  $.ajax({
+    url: '/backstage/exhibition/' + exhibitionId + '/relics',
+    type: 'POST',
+    contentType: 'application/json',
+    data: JSON.stringify({
+      relicId: relicId
+    }),
+    success: function(result) {
+      if (result.success) {
+        alert('添加成功');
+        loadRelics(); // 重新加载文物列表
+        loadAvailableRelics(); // 重新加载可选文物列表
+        $('#relicSelect').val(''); // 清空选择
+      } else {
+        alert(result.message);
       }
-
-      $.ajax({
-        url: '/backstage/exhibition/' + exhibitionId + '/relics',
-        type: 'POST',
-        contentType: 'application/json',
-        data: JSON.stringify({
-          relicId: relicId,
-          sortOrder: sortOrder
-        }),
-        success: function(result) {
-          if (result.success) {
-            alert('添加成功');
-            loadRelics();
-            loadAvailableRelics(); // 重新加载可选文物列表
-            $('#relicSelect').val('');
-            $('#sortOrder').val('0');
-          } else {
-            alert(result.message);
-          }
-        },
-        error: function() {
-          alert('添加失败');
-        }
-      });
+    },
+    error: function() {
+      alert('添加失败');
     }
+  });
+}
 
-    // 从展览中移除文物
-    function removeRelicFromExhibition(id) {
-      if (!confirm('确定要移除该文物吗？')) {
-        return;
+// 从展览中移除文物
+function removeRelicFromExhibition(id) {
+  if (!confirm('确定要移除该文物吗？')) {
+    return;
+  }
+
+  $.ajax({
+    url: '/backstage/exhibition/relics/' + id,
+    type: 'DELETE',
+    success: function(result) {
+      if (result.success) {
+        alert('移除成功');
+        loadRelics(); // 重新加载文物列表
+        loadAvailableRelics(); // 重新加载可选文物列表
+      } else {
+        alert(result.message);
       }
-
-      $.ajax({
-        url: '/backstage/exhibition/relics/' + id,
-        type: 'DELETE',
-        success: function(result) {
-          if (result.success) {
-            alert('移除成功');
-            loadRelics();
-            loadAvailableRelics(); // 重新加载可选文物列表
-          } else {
-            alert(result.message);
-          }
-        },
-        error: function() {
-          alert('移除失败');
-        }
-      });
+    },
+    error: function() {
+      alert('移除失败');
     }
+  });
+}
+
+// 加载可添加的文物选项
+function loadAvailableRelics() {
+  $.ajax({
+    url: '/backstage/exhibition/' + exhibitionId + '/available-relics',
+    type: 'GET',
+    success: function(data) {
+      let html = '<option value="">请选择文物</option>';
+      if (data && data.length > 0) {
+        data.forEach(function(relic) {
+          const relicName = relic.name || relic.relicsName || '未知文物';
+          html += `<option value="${relic.id}">${relicName}</option>`;
+        });
+      } else {
+        html = '<option value="">暂无可用文物</option>';
+      }
+      $('#relicSelect').html(html);
+    },
+    error: function() {
+      $('#relicSelect').html('<option value="">加载失败</option>');
+    }
+  });
+}
 
     // 更新排序
     function updateSortOrder(id, sortOrder) {

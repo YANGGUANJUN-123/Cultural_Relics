@@ -81,6 +81,8 @@ public List<Map<String, Object>> getExhibitionRelicsForDisplay(@PathVariable Lon
 
     return result;
 }
+
+
 // 在 ExhibitionController.java 中添加文物详情方法
 @GetMapping("/relic/detail/{id}")
 public String relicDetail(@PathVariable Integer id, Model model) {
@@ -96,9 +98,6 @@ public String relicDetail(@PathVariable Integer id, Model model) {
 
     // 在 ExhibitionController.java 中添加以下方法
 
-/**
- * 展览文物管理页面
- */
 // 展览文物管理页面
 @GetMapping("/{id}/relics/manage")
 public String manageExhibitionRelics(@PathVariable Long id, Model model) {
@@ -109,9 +108,8 @@ public String manageExhibitionRelics(@PathVariable Long id, Model model) {
     model.addAttribute("exhibition", exhibition);
     return "backstage/exhibition_relics";
 }
-/**
- * 获取展览关联的文物列表
- */
+
+// 获取展览关联的文物列表（移除排序）
 @GetMapping("/{id}/relics")
 @ResponseBody
 public List<Map<String, Object>> getExhibitionRelics(@PathVariable Long id) {
@@ -119,7 +117,7 @@ public List<Map<String, Object>> getExhibitionRelics(@PathVariable Long id) {
 
     QueryWrapper<ExhibitionRelic> queryWrapper = new QueryWrapper<>();
     queryWrapper.eq("exhibition_id", id);
-    queryWrapper.orderByAsc("sort_order");
+    // 移除orderByAsc("sort_order")
 
     List<ExhibitionRelic> exhibitionRelics = exhibitionRelicService.list(queryWrapper);
 
@@ -128,7 +126,8 @@ public List<Map<String, Object>> getExhibitionRelics(@PathVariable Long id) {
         relicInfo.put("id", er.getId());
         relicInfo.put("exhibitionId", er.getExhibitionId());
         relicInfo.put("relicId", er.getRelicId());
-        relicInfo.put("sortOrder", er.getSortOrder());
+        // 移除sortOrder字段
+        // relicInfo.put("sortOrder", er.getSortOrder());
 
         // 查询文物详细信息
         Relics relic = relicService.getById(er.getRelicId());
@@ -148,44 +147,7 @@ public List<Map<String, Object>> getExhibitionRelics(@PathVariable Long id) {
     return result;
 }
 
-    /**
- * 获取可添加到展览的文物列表
- */
-@GetMapping("/{id}/available-relics")
-@ResponseBody
-public List<Map<String, Object>> getAvailableRelics(@PathVariable Long id) {
-    List<Map<String, Object>> result = new ArrayList<>();
-
-    // 查询所有文物
-    List<Relics> allRelics = relicService.list();
-
-    // 查询已关联到该展览的文物ID
-    QueryWrapper<ExhibitionRelic> queryWrapper = new QueryWrapper<>();
-    queryWrapper.eq("exhibition_id", id);
-    List<ExhibitionRelic> existingRelics = exhibitionRelicService.list(queryWrapper);
-    Set<Long> existingRelicIds = existingRelics.stream()
-            .map(ExhibitionRelic::getRelicId)
-            .collect(Collectors.toSet());
-
-    // 过滤出未关联的文物
-    for (Relics relic : allRelics) {
-        // 确保文物ID是Long类型进行比较
-        if (!existingRelicIds.contains(relic.getRid().longValue())) {
-            Map<String, Object> relicInfo = new HashMap<>();
-            relicInfo.put("id", relic.getRid());
-            relicInfo.put("name", relic.getRelicsName()); // 文物名称
-            relicInfo.put("coverImage", relic.getPImage());
-            relicInfo.put("description", relic.getProductDesc());
-            result.add(relicInfo);
-        }
-    }
-
-    return result;
-}
-
-/**
- * 添加文物到展览
- */
+// 添加文物到展览（移除排序参数）
 @PostMapping("/{id}/relics")
 @ResponseBody
 public Map<String, Object> addRelicToExhibition(@PathVariable Long id,
@@ -194,7 +156,8 @@ public Map<String, Object> addRelicToExhibition(@PathVariable Long id,
 
     try {
         Long relicId = Long.valueOf(params.get("relicId").toString());
-        Integer sortOrder = Integer.valueOf(params.getOrDefault("sortOrder", 0).toString());
+        // 使用默认排序值0
+        Integer sortOrder = 0;
 
         // 检查是否已关联
         QueryWrapper<ExhibitionRelic> queryWrapper = new QueryWrapper<>();
@@ -229,9 +192,7 @@ public Map<String, Object> addRelicToExhibition(@PathVariable Long id,
     return result;
 }
 
-/**
- * 从展览中移除文物
- */
+// 从展览中移除文物
 @DeleteMapping("/relics/{id}")
 @ResponseBody
 public Map<String, Object> removeRelicFromExhibition(@PathVariable Long id) {
@@ -254,6 +215,7 @@ public Map<String, Object> removeRelicFromExhibition(@PathVariable Long id) {
 
     return result;
 }
+
 
 /**
  * 更新文物排序
@@ -576,36 +538,36 @@ public Map<String, Object> favoriteExhibition(@PathVariable Long id,
 
 
 
-    // 修改 unfavoriteExhibition 方法
-    @PostMapping("/unfavorite/{id}")
-    @ResponseBody
-    public Map<String, Object> unfavoriteExhibition(@PathVariable Long id,
-                                                    HttpServletRequest request,
-                                                    @AuthenticationPrincipal CustomUserDetails userDetails) {
-        Map<String, Object> result = new HashMap<>();
+@PostMapping("/unfavorite/{id}")
+@ResponseBody
+public Map<String, Object> unfavoriteExhibition(@PathVariable Long id,
+                                               HttpServletRequest request,
+                                               @AuthenticationPrincipal CustomUserDetails userDetails) {
+    Map<String, Object> result = new HashMap<>();
 
-        try {
-            // 获取当前用户ID
-            Long userId = userDetails.getId();
+    try {
+        // 获取当前用户ID
+        Long userId = userDetails.getId();
 
-            // 删除收藏记录
-            QueryWrapper<UserExhibitionFavorite> queryWrapper = new QueryWrapper<>();
-            queryWrapper.eq("user_id", userId).eq("exhibition_id", id);
-            boolean removed = userExhibitionFavoriteService.remove(queryWrapper);
+        // 删除收藏记录
+        QueryWrapper<UserExhibitionFavorite> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("user_id", userId).eq("exhibition_id", id);
+        boolean removed = userExhibitionFavoriteService.remove(queryWrapper);
 
-            if (removed) {
-                result.put("success", true);
-                result.put("message", "取消收藏成功");
-            } else {
-                result.put("success", false);
-                result.put("message", "未找到收藏记录");
-            }
-        } catch (Exception e) {
+        if (removed) {
+            result.put("success", true);
+            result.put("message", "取消收藏成功");
+        } else {
             result.put("success", false);
-            result.put("message", "取消收藏失败：" + e.getMessage());
+            result.put("message", "未找到收藏记录");
         }
-        return result;
+    } catch (Exception e) {
+        result.put("success", false);
+        result.put("message", "取消收藏失败：" + e.getMessage());
+        e.printStackTrace(); // 添加错误日志便于排查
     }
+    return result;
+}
 
     // 修改 checkFavorite 方法
     @GetMapping("/checkfavorite/{id}")
@@ -666,6 +628,40 @@ private Page<Exhibition> getUserFavoriteExhibitions(Long userId, Page<Exhibition
     page.setTotal(exhibitions.size());
 
     return page;
+}
+/**
+ * 获取可添加到展览的文物列表
+ */
+@GetMapping("/{id}/available-relics")
+@ResponseBody
+public List<Map<String, Object>> getAvailableRelics(@PathVariable Long id) {
+    List<Map<String, Object>> result = new ArrayList<>();
+
+    // 查询所有文物
+    List<Relics> allRelics = relicService.list();
+
+    // 查询已关联到该展览的文物ID
+    QueryWrapper<ExhibitionRelic> queryWrapper = new QueryWrapper<>();
+    queryWrapper.eq("exhibition_id", id);
+    List<ExhibitionRelic> existingRelics = exhibitionRelicService.list(queryWrapper);
+    Set<Long> existingRelicIds = existingRelics.stream()
+            .map(ExhibitionRelic::getRelicId)
+            .collect(Collectors.toSet());
+
+    // 过滤出未关联的文物
+    for (Relics relic : allRelics) {
+        // 确保文物ID是Long类型进行比较
+        if (!existingRelicIds.contains(relic.getRid().longValue())) {
+            Map<String, Object> relicInfo = new HashMap<>();
+            relicInfo.put("id", relic.getRid());
+            relicInfo.put("name", relic.getRelicsName()); // 文物名称
+            relicInfo.put("coverImage", relic.getPImage());
+            relicInfo.put("description", relic.getProductDesc());
+            result.add(relicInfo);
+        }
+    }
+
+    return result;
 }
 
 

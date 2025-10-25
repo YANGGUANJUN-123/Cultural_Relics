@@ -2,11 +2,11 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
   <title>我的收藏</title>
-  <th:block th:replace="~{/frontend/common_resources::common_css}"></th:block>
-  <th:block th:replace="~{/frontend/common_resources::common_js}"></th:block>
+  <th:block th:replace="~{/backstage/common_resources::common_css}"></th:block>
+  <th:block th:replace="~{/backstage/common_resources::common_js}"></th:block>
 </head>
 <body>
-<header th:replace="~{/frontend/common_header::header}"></header>
+<header th:replace="~{/backstage/common_header::header}"></header>
 <div class="container mt-4">
   <div class="row">
     <div class="col-md-12">
@@ -14,7 +14,7 @@
 
       <div th:if="${exhibitionPage.total == 0}" class="text-center">
         <p>您还没有收藏任何展览</p>
-        <a href="/exhibition/list" class="btn btn-primary">去浏览展览</a>
+        <a th:href="@{/backstage/exhibition/list}" class="btn btn-primary">去浏览展览</a>
       </div>
 
       <div th:if="${exhibitionPage.total > 0}">
@@ -27,7 +27,8 @@
                 <p class="card-text" th:text="${#strings.abbreviate(exhibition.description, 100)}"></p>
                 <div class="d-flex justify-content-between align-items-center">
                   <div class="btn-group">
-                    <a th:href="@{/exhibition/detail/{id}(id=${exhibition.id})}" class="btn btn-primary btn-sm">查看详情</a>
+                <a th:href="@{/backstage/exhibition/detail/{id}(id=${exhibition.id})}" class="btn btn-primary btn-sm">查看详情</a>
+
                     <button class="btn btn-outline-danger btn-sm unfavorite-btn" th:attr="data-id=${exhibition.id}">
                       <i class="fa fa-times"></i> 取消收藏
                     </button>
@@ -44,30 +45,30 @@
 
         <!-- 分页 -->
         <nav aria-label="Page navigation">
-          <ul class="pagination justify-content-center">
-            <li class="page-item" th:classappend="${exhibitionPage.current == 1} ? 'disabled'">
-              <a class="page-link" th:href="@{/exhibition/favorites(page=${exhibitionPage.current - 1})}" th:if="${exhibitionPage.current > 1}">上一页</a>
-              <span class="page-link" th:if="${exhibitionPage.current == 1}">上一页</span>
-            </li>
+        <!-- 分页部分修改 -->
+<ul class="pagination justify-content-center">
+  <li class="page-item" th:classappend="${exhibitionPage.current == 1} ? 'disabled'">
+    <a class="page-link" th:href="@{/backstage/exhibition/favorites(page=${exhibitionPage.current - 1})}" th:if="${exhibitionPage.current > 1}">上一页</a>
+    <span class="page-link" th:if="${exhibitionPage.current == 1}">上一页</span>
+  </li>
 
-            <li class="page-item" th:each="i : ${#numbers.sequence(1, exhibitionPage.pages)}"
-                th:classappend="${i == exhibitionPage.current} ? 'active'">
-              <a class="page-link" th:href="@{/exhibition/favorites(page=${i})}" th:text="${i}"></a>
-            </li>
+  <li class="page-item" th:each="i : ${#numbers.sequence(1, exhibitionPage.pages)}"
+      th:classappend="${i == exhibitionPage.current} ? 'active'">
+    <a class="page-link" th:href="@{/backstage/exhibition/favorites(page=${i})}" th:text="${i}"></a>
+  </li>
 
-            <li class="page-item" th:classappend="${exhibitionPage.current == exhibitionPage.pages} ? 'disabled'">
-              <a class="page-link" th:href="@{/exhibition/favorites(page=${exhibitionPage.current + 1})}" th:if="${exhibitionPage.current < exhibitionPage.pages}">下一页</a>
-              <span class="page-link" th:if="${exhibitionPage.current == exhibitionPage.pages}">下一页</span>
-            </li>
-          </ul>
+  <li class="page-item" th:classappend="${exhibitionPage.current == exhibitionPage.pages} ? 'disabled'">
+    <a class="page-link" th:href="@{/backstage/exhibition/favorites(page=${exhibitionPage.current + 1})}" th:if="${exhibitionPage.current < exhibitionPage.pages}">下一页</a>
+    <span class="page-link" th:if="${exhibitionPage.current == exhibitionPage.pages}">下一页</span>
+  </li>
+</ul>
+
         </nav>
       </div>
     </div>
   </div>
 </div>
-
-<footer th:replace="~{/frontend/common_footer::footer}"></footer>
-
+<footer th:replace="~{/backstage/common_footer::footer}"></footer>
 <script th:inline="javascript">
   $(document).ready(function() {
     // 取消收藏功能
@@ -77,7 +78,7 @@
 
       if (confirm('确定要取消收藏该展览吗？')) {
         $.ajax({
-          url: '/exhibition/unfavorite/' + exhibitionId,
+          url: '/backstage/exhibition/unfavorite/' + exhibitionId,  // 修改为完整路径
           type: 'POST',
           success: function(result) {
             if(result.success) {
@@ -99,5 +100,6 @@
     });
   });
 </script>
+
 </body>
 </html>
