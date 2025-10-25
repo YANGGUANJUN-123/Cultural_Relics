@@ -1,8 +1,11 @@
 package com.FZGS.Relic.pojo;
 
+import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import lombok.Data;
+
+import java.time.LocalDateTime;
 
 @Data
 
@@ -16,13 +19,23 @@ public class Relics {
 //    详情
     private  String productDesc;
 //    图片
-    private String pImage;
+    private String PImage;
 //    类型id
     private Integer teid;
     @TableField(value = "no")
     private Boolean no; // 产品状态  false:关闭  true:开启
-
+    // 在 Relics.java 中添加
+//    @TableField(value = "create_time", fill = FieldFill.INSERT)
+//    private LocalDateTime createTime;
 //    类型名字
     @TableField(exist = false)
     private Type type;
+
+    // 添加 getter 方法（如果 Lombok @Data 没有正确生成）
+    public String getPImage() {
+        return this.PImage;
+    }
+
+
+
 }

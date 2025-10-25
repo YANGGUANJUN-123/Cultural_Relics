@@ -16,7 +16,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
-
+/**
+ * 管理员服务类
+ */
 @Service
 @Transactional
 public class AdminService {
@@ -118,4 +120,15 @@ public class AdminService {
         return adminMapper.findAllPermission(username);
     }
 
+    // 根据名字查询权限
+
+    // 获取所有管理员列表
+    public List<Admin> list() {
+        return adminMapper.selectList(null);
+    }
+
+    // 获取管理员总数
+    public long count() {
+        return adminMapper.selectCount(null);
+    }
 }

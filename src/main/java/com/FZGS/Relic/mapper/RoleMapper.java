@@ -13,4 +13,7 @@ public interface RoleMapper extends BaseMapper<Role> {
     void deleteRoleAllPermission(Integer rid);
     // 给角色添加权限
     void addRolePermission(@Param("rid") Integer rid, @Param("pid") Integer pid);
+// 在RoleMapper接口中添加
+List<Role> findRolesByAdminId(Integer aid);
+
 }

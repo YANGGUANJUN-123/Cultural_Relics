@@ -9,4 +9,14 @@
     <select id="findPermissionIdByRole" parameterType="int" resultType="int">
         SELECT pid FROM role_permission WHERE rid = #{rid}
     </select>
+
+
+<select id="findPermissionsByAdminId" parameterType="int" resultType="com.FZGS.Relic.pojo.Permission">
+    SELECT p.*
+    FROM permission p
+    JOIN role_permission rp ON p.pid = rp.pid
+    JOIN admin_role ar ON rp.rid = ar.rid
+    WHERE ar.aid = #{aid}
+</select>
+
 </mapper>

@@ -1,4 +1,4 @@
-package com.FZGS.Relic.service.impl;
+package com.FZGS.Relic.service;
 
 import com.FZGS.Relic.mapper.RelicsMapper;
 import com.FZGS.Relic.pojo.Relics;

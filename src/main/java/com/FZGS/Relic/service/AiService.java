@@ -2,7 +2,9 @@
 
     import dev.langchain4j.model.chat.ChatLanguageModel;
     import org.springframework.stereotype.Service;
-
+/**
+ * 语言模型服务类
+ */
     @Service
     public class AiService {
 

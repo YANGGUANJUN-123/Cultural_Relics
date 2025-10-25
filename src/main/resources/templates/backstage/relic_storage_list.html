@@ -1,0 +1,142 @@
+<!-- relic_storage_list.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>文物存放关联</title>
+    <th:block th:replace="~{/backstage/common_resources::common_css}"></th:block>
+    <th:block th:replace="~{/backstage/common_resources::common_js}"></th:block>
+</head>
+<body class="hold-transition skin-purple sidebar-mini">
+<header th:replace="~{/backstage/common_header::header}"></header>
+<aside th:replace="~{/backstage/common_aside::aside}"></aside>
+<div class="wrapper">
+    <div class="content-wrapper">
+        <section class="content-header">
+            <h1>库房管理<small>文物存放关联</small></h1>
+            <ol class="breadcrumb">
+                <li><a href="@{/backstage/index}"><i class="fa fa-dashboard"></i> 首页</a></li>
+                <li class="active">文物存放关联</li>
+            </ol>
+        </section>
+
+        <section class="content">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">文物存放记录</h3>
+                </div>
+
+                <div class="box-header with-border">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <a th:href="@{/backstage/storage/relic/add}" class="btn btn-success">新增存放记录</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="box-body">
+                    <div class="table-box">
+                        <table class="table table-bordered table-striped table-hover dataTable">
+                            <thead>
+                            <tr>
+                                <th>文物名称</th>
+                                <th>库房名称</th>
+                                <th>具体位置</th>
+                                <th>存放时间</th>
+                                <th>取出时间</th>
+                                <th>状态</th>
+                                <th>操作人</th>
+                                <th>操作</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="record:${relicStoragePage.records}">
+                                <td th:text="${record.relicName}"></td>
+                                <td th:text="${record.storageRoomName}"></td>
+                                <td th:text="${record.position}"></td>
+                                <td th:text="${#temporals.format(record.startTime, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                                <td th:text="${record.endTime != null ? #temporals.format(record.endTime, 'yyyy-MM-dd HH:mm:ss') : '-'}"></td>
+                                <td>
+                                    <span th:if="${record.status == 0}" class="label label-info">存放中</span>
+                                    <span th:if="${record.status == 1}" class="label label-default">已取出</span>
+                                </td>
+                                <td th:text="${record.operator}"></td>
+                                <td>
+                                    <a th:if="${record.status == 0}" th:onclick="|takeOut(${record.id})|" class="btn btn-warning btn-xs">取出</a>
+                                    <a th:href="@{/backstage/storage/relic/edit/{id}(id=${record.id})}" class="btn btn-info btn-xs">编辑</a>
+                                    <a th:onclick="|deleteRecord(${record.id})|" class="btn btn-danger btn-xs">删除</a>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="box-footer">
+                    <div class="pull-left">
+                        <div class="form-group form-inline">
+                            总共<span th:text="${relicStoragePage.pages}"></span>页，
+                            共<span th:text="${relicStoragePage.total}"></span>条数据。
+                        </div>
+                    </div>
+                    <div class="box-tools pull-right">
+                        <ul class="pagination"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+<footer th:replace="~{/backstage/common_footer::footer}"></footer>
+
+<script th:inline="javascript">
+    function deleteRecord(id) {
+        if (confirm('确定要删除这条记录吗？')) {
+            $.get('/backstage/storage/relic/delete/' + id, function(result) {
+                if (result.success) {
+                    alert('删除成功');
+                    location.reload();
+                } else {
+                    alert('删除失败: ' + result.message);
+                }
+            });
+        }
+    }
+
+    function takeOut(id) {
+        if (confirm('确定要取出这个文物吗？')) {
+            $.get('/backstage/storage/relic/takeOut/' + id, function(result) {
+                if (result.success) {
+                    alert('文物已取出');
+                    location.reload();
+                } else {
+                    alert('操作失败: ' + result.message);
+                }
+            });
+        }
+    }
+
+    // 分页功能
+    var currentPage = [[${relicStoragePage.current}]];
+    var pages = [[${relicStoragePage.pages}]];
+    $(".pagination").bootstrapPaginator({
+        bootstrapMajorVersion: 3,
+        currentPage: currentPage,
+        totalPages: pages,
+        numberOfPages: 5,
+        itemTexts: function (type, page, current) {
+            switch (type) {
+                case "first": return "首页";
+                case "prev": return "上一页";
+                case "next": return "下一页";
+                case "last": return "末页";
+                case "page": return page;
+            }
+        },
+        onPageClicked: function (event, originalEvent, type, page) {
+            location.href = "/backstage/storage/relic/list?page=" + page;
+        }
+    })
+</script>
+</body>
+</html>

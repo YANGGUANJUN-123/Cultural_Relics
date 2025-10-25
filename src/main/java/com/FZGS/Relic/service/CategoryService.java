@@ -8,7 +8,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-
+/**
+ * 类型服务类
+ */
 @Service
 @Transactional
 public class CategoryService {

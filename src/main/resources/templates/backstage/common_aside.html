@@ -1,5 +1,7 @@
+<!-- 确保在HTML文件中正确声明了Thymeleaf安全命名空间 -->
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+
 <aside class="main-sidebar" th:fragment="aside">
     <!-- sidebar: style can be found in sidebar.less -->
     <section class="sidebar">
@@ -24,7 +26,8 @@
             <li id="aiChat"><a href="/ai/chat"><i class="fa fa-twitch"></i><span>AI助手</span></a>
             </li>
             <!-- 菜单 -->
-            <li class="treeview" id="system">
+            <!-- 系统管理添加权限控制 -->
+            <li class="treeview" id="system" sec:authorize="hasAnyAuthority('/admin/all', '/role/all', '/permission/all')">
                 <a href="#">
                     <i class="fa fa-folder"></i> <span>系统管理</span>
                     <span class="pull-right-container">
@@ -52,8 +55,25 @@
                 </ul>
             </li>
 
+            <!-- 地区管理添加权限控制 -->
+            <li class="treeview" id="regionManagement" sec:authorize="hasAnyAuthority('/region/all')">
+                <a href="#">
+                    <i class="fa fa-map-marker"></i> <span>地区管理</span>
+                    <span class="pull-right-container">
+                        <i class="fa fa-angle-left pull-right"></i>
+                    </span>
+                </a>
+                <ul class="treeview-menu">
+                    <li id="regionList" sec:authorize="hasAnyAuthority('/region/all')">
+                        <a href="/backstage/region/all">
+                            <i class="fa fa-circle-o"></i>地区管理
+                        </a>
+                    </li>
+                </ul>
+            </li>
 
-            <li class="treeview" id="business">
+            <!-- 文物管理添加权限控制 -->
+            <li class="treeview" id="business" sec:authorize="hasAnyAuthority('/type/all', '/relics/all')">
                 <a href="#">
                     <i class="fa fa-cog"></i> <span>文物管理</span>
                     <span class="pull-right-container">
@@ -61,44 +81,21 @@
                     </span>
                 </a>
                 <ul class="treeview-menu">
-                    <li id="type">
+                    <li id="type" sec:authorize="hasAnyAuthority('/type/all')">
                         <a href="/backstage/type/all">
                             <i class="fa fa-circle-o"></i>文物类型管理
                         </a>
                     </li>
-
-                    <li id="relics">
+                    <li id="relics" sec:authorize="hasAnyAuthority('/relics/all')">
                         <a href="/backstage/relics/all">
                             <i class="fa fa-circle-o"></i>文物资料
                         </a>
                     </li>
-                    <!-- 添加AI聊天界面菜单项 -->
-<!--                    <li id="aiChat">-->
-<!--                        <a href="/ai/chat">-->
-<!--                            <i class="fa fa-circle-o"></i>AI助手-->
-<!--                        </a>-->
-<!--                    </li>-->
                 </ul>
             </li>
 
-
-<!--            <li class="treeview" id="function">-->
-<!--                <a href="#">-->
-<!--                    <i class="fa fa-laptop"></i> <span>功能管理</span>-->
-<!--                    <span class="pull-right-container">-->
-<!--                        <i class="fa fa-angle-left pull-right"></i>-->
-<!--                    </span>-->
-<!--                </a>-->
-<!--                <ul class="treeview-menu">-->
-<!--                    <li id="repairRecord">-->
-<!--                        <a href="/backstage/repair/list">-->
-<!--                            <i class="fa fa-circle-o"></i>文物修复记录-->
-<!--                        </a>-->
-<!--                    </li>-->
-<!--                </ul>-->
-<!--            </li>-->
-            <!-- 独立的功能管理菜单（修改id为function） -->
-            <li class="treeview" id="function">
+            <!-- 功能管理添加权限控制 -->
+            <li class="treeview" id="function" sec:authorize="hasAnyAuthority('/repair/list', '/analysis/data')">
                 <a href="#">
                     <i class="fa fa-laptop"></i> <span>功能管理</span>
                     <span class="pull-right-container">
@@ -106,19 +103,91 @@
                     </span>
                 </a>
                 <ul class="treeview-menu">
-                    <li id="repairRecord">
+                    <li id="repairRecord" sec:authorize="hasAnyAuthority('/repair/list')">
                         <a href="/backstage/repair/list">
                             <i class="fa fa-circle-o"></i>文物修复记录
                         </a>
                     </li>
-                    <li id="dataAnalysis">
+                    <li id="dataAnalysis" sec:authorize="hasAnyAuthority('/analysis/data')">
                         <a href="/backstage/analysis/data">
                             <i class="fa fa-circle-o"></i>文物数据分析
                         </a>
                     </li>
                 </ul>
             </li>
-                    <!-- TODO 可在此处继续添加其他功能菜单 -->
+
+            <!-- 展览管理菜单添加权限控制 -->
+            <li class="treeview" id="exhibitionManagement" sec:authorize="hasAnyAuthority('/exhibition/all', '/exhibition/list', '/exhibition/favorites')">
+                <a href="#">
+                    <i class="fa fa-calendar"></i> <span>展览管理</span>
+                    <span class="pull-right-container">
+                        <i class="fa fa-angle-left pull-right"></i>
+                    </span>
+                </a>
+                <ul class="treeview-menu">
+                    <li id="exhibitionList" sec:authorize="hasAnyAuthority('/exhibition/all')">
+                        <a href="/backstage/exhibition/all">
+                            <i class="fa fa-circle-o"></i>展览管理
+                        </a>
+                    </li>
+                    <li id="exhibitionBrowse" sec:authorize="hasAnyAuthority('/exhibition/list')">
+                        <a href="/backstage/exhibition/list">
+                            <i class="fa fa-circle-o"></i>展览浏览
+                        </a>
+                    </li>
+                    <li id="exhibitionFavorites" sec:authorize="hasAnyAuthority('/exhibition/favorites')">
+                        <a href="/backstage/exhibition/favorites">
+                            <i class="fa fa-circle-o"></i>我的收藏
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- 系统运维管理菜单组 -->
+            <!-- common_aside.html 中的系统运维菜单 -->
+            <li class="treeview" id="systemOperation" sec:authorize="hasAnyAuthority('/log/list', '/backup/list')">
+                <a href="#">
+                    <i class="fa fa-cogs"></i> <span>系统运维</span>
+                    <span class="pull-right-container">
+      <i class="fa fa-angle-left pull-right"></i>
+    </span>
+                </a>
+                <ul class="treeview-menu">
+                    <li id="systemLog" sec:authorize="hasAnyAuthority('/log/list')">
+                        <a href="/backstage/log/list">
+                            <i class="fa fa-circle-o"></i>系统日志
+                        </a>
+                    </li>
+                    <li id="backupRecord" sec:authorize="hasAnyAuthority('/backup/list')">
+                        <a href="/backstage/backup/list">
+                            <i class="fa fa-circle-o"></i>备份记录
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <!-- 库房管理菜单组 -->
+            <li class="treeview" id="storageManagement" sec:authorize="hasAnyAuthority('/storage/list')">
+                <a href="#">
+                    <i class="fa fa-archive"></i> <span>库房管理</span>
+                    <span class="pull-right-container">
+            <i class="fa fa-angle-left pull-right"></i>
+        </span>
+                </a>
+                <ul class="treeview-menu">
+                    <li id="storageList" sec:authorize="hasAnyAuthority('/storage/list')">
+                        <a href="/backstage/storage/list">
+                            <i class="fa fa-circle-o"></i>库房信息管理
+                        </a>
+                    </li>
+                    <li id="relicStorage" sec:authorize="hasAnyAuthority('/storage/relic')">
+                        <a href="/backstage/storage/relic/list">
+                            <i class="fa fa-circle-o"></i>文物存放关联
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- TODO 可在此处继续添加其他功能菜单 -->
 
         </ul>
     </section>

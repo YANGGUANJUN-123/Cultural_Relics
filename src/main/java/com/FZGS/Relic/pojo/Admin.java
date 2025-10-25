@@ -1,5 +1,6 @@
 package com.FZGS.Relic.pojo;
 
+import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import lombok.Data;
@@ -8,8 +9,8 @@ import java.util.List;
 // 管理员
 @Data
 public class Admin {
-    @TableId
-    private Integer aid;
+    @TableId(type = IdType.AUTO)
+    private Long aid;  // 确保这里是 Long 类型，而不是 Integer
     private String username;
     private String password;
     private String phoneNum;

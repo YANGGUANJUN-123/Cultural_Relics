@@ -8,4 +8,7 @@ import java.util.List;
 public interface PermissionMapper extends BaseMapper<Permission> {
     // 查询角色拥有的所有权限id
     List<Integer> findPermissionIdByRole(Integer rid);
+// 在PermissionMapper接口中添加
+List<Permission> findPermissionsByAdminId(Integer aid);
+
 }

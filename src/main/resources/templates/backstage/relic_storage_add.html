@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>新增文物存放记录</title>
+    <th:block th:replace="~{/backstage/common_resources::common_css}"></th:block>
+    <th:block th:replace="~{/backstage/common_resources::common_js}"></th:block>
+</head>
+<body class="hold-transition skin-purple sidebar-mini">
+<header th:replace="~{/backstage/common_header::header}"></header>
+<aside th:replace="~{/backstage/common_aside::aside}"></aside>
+<div class="wrapper">
+    <div class="content-wrapper">
+        <section class="content-header">
+            <h1>库房管理<small>新增文物存放记录</small></h1>
+            <ol class="breadcrumb">
+                <li><a href="@{/backstage/index}"><i class="fa fa-dashboard"></i> 首页</a></li>
+                <li><a href="@{/backstage/storage/relic/list}">文物存放关联</a></li>
+                <li class="active">新增存放记录</li>
+            </ol>
+        </section>
+
+        <section class="content">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">新增文物存放记录</h3>
+                </div>
+                <form id="storageForm">
+                    <div class="box-body">
+                        <div class="row data-type">
+                            <div class="col-md-2 title">文物ID</div>
+                            <div class="col-md-4 data">
+                                <input type="number" class="form-control" name="relicId" placeholder="请输入文物ID" required>
+                                <div id="relicNameDisplay" class="text-info mt-1"></div>
+                            </div>
+                            <div class="col-md-2 title">文物名称</div>
+                            <div class="col-md-4 data">
+                                <input type="text" class="form-control" name="relicName" readonly>
+                            </div>
+                            <div class="col-md-2 title">库房</div>
+                            <div class="col-md-4 data">
+                                <select class="form-control" name="storageRoomId" required>
+                                    <option value="">请选择库房</option>
+                                    <option th:each="room:${storageRooms}" th:value="${room.id}" th:text="${room.name}"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 title">库房名称</div>
+                            <div class="col-md-4 data">
+                                <input type="text" class="form-control" name="storageRoomName" readonly>
+                            </div>
+                            <div class="col-md-2 title">具体位置</div>
+                            <div class="col-md-4 data">
+                                <input type="text" class="form-control" name="position" placeholder="请输入具体位置">
+                            </div>
+                            <div class="col-md-2 title">操作人</div>
+                            <div class="col-md-4 data">
+                                <input type="text" class="form-control" name="operator" placeholder="请输入操作人">
+                            </div>
+                            <div class="col-md-2 title">备注</div>
+                            <div class="col-md-4 data">
+                                <textarea class="form-control" name="remark" placeholder="请输入备注"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box-footer">
+                        <div class="col-md-2 title"></div>
+                        <div class="col-md-10 data text-center">
+                            <button type="button" class="btn btn-success" onclick="saveStorage()">保存</button>
+                            <button type="button" class="btn btn-default" onclick="history.back()">返回</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+</div>
+<footer th:replace="~{/backstage/common_footer::footer}"></footer>
+
+<script>
+    // 当文物ID改变时，自动获取文物名称
+    $(document).ready(function() {
+        $('input[name="relicId"]').on('blur', function() {
+            var relicId = $(this).val();
+            if (relicId) {
+                $.get('/backstage/storage/relic/getRelicName/' + relicId, function(result) {
+                    if (result.success) {
+                        $('input[name="relicName"]').val(result.relicName);
+                        $('#relicNameDisplay').text('文物名称: ' + result.relicName);
+                    } else {
+                        $('input[name="relicName"]').val('');
+                        $('#relicNameDisplay').text('未找到文物');
+                        alert(result.message);
+                    }
+                });
+            } else {
+                $('input[name="relicName"]').val('');
+                $('#relicNameDisplay').text('');
+            }
+        });
+
+        // 当库房选择改变时，自动填充库房名称
+        $('select[name="storageRoomId"]').change(function() {
+            var selectedOption = $(this).find('option:selected');
+            var roomName = selectedOption.text();
+            $('input[name="storageRoomName"]').val(roomName);
+        });
+    });
+
+    function saveStorage() {
+        var formData = {};
+        $('#storageForm').find('input,select,textarea').each(function() {
+            if (this.name && this.value) {
+                formData[this.name] = this.value;
+            }
+        });
+
+        // 验证必填字段
+        if (!formData.relicId) {
+            alert('请输入文物ID');
+            return;
+        }
+
+        if (!formData.storageRoomId) {
+            alert('请选择库房');
+            return;
+        }
+
+        $.ajax({
+            url: '/backstage/storage/relic/save',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(formData),
+            success: function(result) {
+                if (result.success) {
+                    alert('保存成功');
+                    location.href = '/backstage/storage/relic/list';
+                } else {
+                    alert('保存失败: ' + result.message);
+                }
+            },
+            error: function() {
+                alert('保存失败，请稍后重试');
+            }
+        });
+    }
+</script>
+</body>
+</html>

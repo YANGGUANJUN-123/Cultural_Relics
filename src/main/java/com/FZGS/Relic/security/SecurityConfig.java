@@ -1,11 +1,15 @@
 package com.FZGS.Relic.security;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
@@ -16,56 +20,73 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     // Spring Security配置
-    @Override
-    protected void configure(HttpSecurity http) throws Exception {
-        // 自定义表单登录
-        http.formLogin()
-                .loginPage("/backstage/admin_login") // 自定义登录页面
-                .usernameParameter("username") // 用户名项
-                .passwordParameter("password") // 密码项
-                .loginProcessingUrl("/backstage/admin/login") // 表单提交路径
-                .successForwardUrl("/backstage/index") // 登录成功页面
-                .failureForwardUrl("/backstage/admin_fail"); // 登录失败页面
+   @Override
+protected void configure(HttpSecurity http) throws Exception {
+    // 自定义表单登录
+    http.formLogin()
+            .loginPage("/backstage/admin_login")
+            .usernameParameter("username")
+            .passwordParameter("password")
+            .loginProcessingUrl("/backstage/admin/login")
+            .successForwardUrl("/backstage/index")
+            .failureForwardUrl("/backstage/admin_fail")
+            .and()
+            .authorizeRequests()
+            .antMatchers("/backstage/backup/**").authenticated();
+    // 权限拦截配置
+    http.authorizeRequests()
+            // 确保这些配置正确
+            .antMatchers("/backstage/admin/**").hasAnyAuthority("/admin/all")
+            .antMatchers("/backstage/admin/login").permitAll()
+            .antMatchers("/backstage/admin_fail").permitAll()
+            .antMatchers("/backstage/admin_login").permitAll()
+            .antMatchers("/ai/**").permitAll()
+            .antMatchers("/backstage/js/**").permitAll()
+            .antMatchers("/**/*.css", "/**/*.js").permitAll()
+            // 放行公共资源
+            .antMatchers("/backstage/index").authenticated()
+            // 系统管理相关路径权限控制
+            .antMatchers("/backstage/admin/**").hasAnyAuthority("/admin/all")
+            .antMatchers("/backstage/role/**").hasAnyAuthority("/role/all")
+            .antMatchers("/backstage/permission/**").hasAnyAuthority("/permission/all")
+            // 文物管理相关路径权限控制
+            .antMatchers("/backstage/type/**").hasAnyAuthority("/type/all")
+            .antMatchers("/backstage/relics/**").hasAnyAuthority("/relics/all")
+            // 地区管理相关路径权限控制
+            .antMatchers("/backstage/region/**").hasAnyAuthority("/region/all")
+            // 功能管理相关路径权限控制
+            .antMatchers("/backstage/repair/**").hasAnyAuthority("/repair/list")
+            .antMatchers("/backstage/analysis/**").hasAnyAuthority("/analysis/data")
+            // 展览管理相关路径权限控制
+            .antMatchers("/backstage/exhibition/all").hasAnyAuthority("/exhibition/all")
+            .antMatchers("/backstage/exhibition/list").hasAnyAuthority("/exhibition/list")
+            .antMatchers("/backstage/exhibition/favorites").authenticated()
+            .antMatchers("/backstage/exhibition/favorite/**").authenticated()
+            .antMatchers("/backstage/exhibition/unfavorite/**").authenticated()
+            .antMatchers("/backstage/exhibition/checkfavorite/**").authenticated()
+            // 系统运维相关路径权限控制
+            .antMatchers("/backstage/log/**").hasAnyAuthority("/log/list")
+            .antMatchers("/backstage/backup/**").hasAnyAuthority("/backup/list")
+            // 其余后台路径需要认证
+            .antMatchers("/backstage/**").authenticated();
 
-//
-////        // 权限拦截配置
-//        http.authorizeRequests()
-//                .antMatchers("/backstage/admin/login").permitAll() // 登录不需要认证
-//                .antMatchers("/backstage/admin_fail").permitAll()// 登录失败不需要认证
-//                .antMatchers("/backstage/admin_login").permitAll()// 登录页不需要认证
-//                .antMatchers("/**/*.css","/**/*.js").permitAll() // 放行静态资源
-//                .antMatchers("/backstage/**").authenticated();// 其余都需要认证
+    // 退出登录配置
+    http.logout()
+            .logoutUrl("/backstage/admin/logout")
+            .logoutSuccessUrl("/backstage/admin_login")
+            .clearAuthentication(true)
+            .invalidateHttpSession(true);
 
-        // 权限拦截配置（修改部分）
-        http.authorizeRequests()
-                .antMatchers("/backstage/admin/login").permitAll()
-                .antMatchers("/backstage/admin_fail").permitAll()
-                .antMatchers("/backstage/admin_login").permitAll()
-                // 放行AI相关路径
-                .antMatchers("/ai/**").permitAll()
-                // 1. 优先放行ECharts所在的JS目录（关键）
-                .antMatchers("/backstage/js/**").permitAll()
-                // 2. 放行其他静态资源（CSS、全局JS等）
-                .antMatchers("/**/*.css", "/**/*.js").permitAll()
-                // 3. 其余后台路径需要认证
-                .antMatchers("/backstage/**").authenticated();
+    // 异常处理
+    http.exceptionHandling()
+            .accessDeniedHandler(new MyAccessDeniedHandler());
 
-        // 退出登录配置
-        http.logout()
-                .logoutUrl("/backstage/admin/logout") // 退出登录路径
-                .logoutSuccessUrl("/backstage/admin_login") // 退出登录成功后跳转的页面
-                .clearAuthentication(true) // 退出成功后清除认证信息
-                .invalidateHttpSession(true); // 退出成功后清除session
+    // 关闭csrf防护
+    http.csrf().disable();
+    // 开启跨域访问
+    http.cors();
+}
 
-        // 异常处理
-        http.exceptionHandling()
-                .accessDeniedHandler(new MyAccessDeniedHandler()); //权限不足处理器
-
-        // 关闭csrf防护
-        http.csrf().disable();
-        // 开启跨域访问
-        http.cors();
-    }
 
     // 密码加密器
     @Bean
@@ -74,4 +95,12 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 //        return null;
     }
 
+//    @Qualifier("customUserDetailsService")
+    @Autowired
+    private UserDetailsService userDetailsService;
+
+    @Override
+    protected void configure(AuthenticationManagerBuilder auth) throws Exception {
+        auth.userDetailsService(userDetailsService).passwordEncoder(passwordEncoder());
+    }
 }

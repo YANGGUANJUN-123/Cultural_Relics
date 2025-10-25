@@ -47,4 +47,10 @@
     </select>
     <select id="findFavoriteByPidAndMid" resultType="int">
     </select>
+
+    <update id="addFavorite">
+    </update>
+
+    <delete id="delFavorite">
+    </delete>
 </mapper>
