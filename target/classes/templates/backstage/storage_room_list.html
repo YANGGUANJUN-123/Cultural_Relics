@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>库房管理</title>
+    <th:block th:replace="~{/backstage/common_resources::common_css}"></th:block>
+    <th:block th:replace="~{/backstage/common_resources::common_js}"></th:block>
+</head>
+<body class="hold-transition skin-purple sidebar-mini">
+<header th:replace="~{/backstage/common_header::header}"></header>
+<aside th:replace="~{/backstage/common_aside::aside}"></aside>
+<div class="wrapper">
+    <div class="content-wrapper">
+        <!-- 内容头部 -->
+        <section class="content-header">
+            <h1>文物管理<small>库房管理</small></h1>
+            <ol class="breadcrumb">
+                <li><a href="@{/backstage/index}"><i class="fa fa-dashboard"></i> 首页</a></li>
+                <li class="active">库房管理</li>
+            </ol>
+        </section>
+
+        <!-- 正文区域 -->
+        <section class="content">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">库房列表</h3>
+                </div>
+
+                <!-- 搜索表单 -->
+                <div class="box-header with-border">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <form class="form-inline" method="get" action="/backstage/storage/list">
+                                <div class="form-group">
+                                    <label>库房名称:</label>
+                                    <input type="text" class="form-control" name="name" th:value="${name}" placeholder="请输入库房名称">
+                                </div>
+                                <button type="submit" class="btn btn-primary">搜索</button>
+                                <a href="/backstage/storage/list" class="btn btn-default">重置</a>
+                                <a th:href="@{/backstage/storage/add}" class="btn btn-success">新增库房</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="box-body">
+                    <!-- 数据表格 -->
+                    <div class="table-box">
+                        <table class="table table-bordered table-striped table-hover dataTable">
+                            <thead>
+                            <tr>
+                                <th>库房名称</th>
+                                <th>库房编码</th>
+                                <th>位置</th>
+                                <th>容量</th>
+                                <th>已使用</th>
+                                <th>管理员</th>
+                                <th>联系电话</th>
+                                <th>状态</th>
+                                <th>创建时间</th>
+                                <th>操作</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="room:${storagePage.records}">
+                                <td th:text="${room.name}"></td>
+                                <td th:text="${room.code}"></td>
+                                <td th:text="${room.location}"></td>
+                                <td th:text="${room.capacity}"></td>
+                                <td th:text="${room.usedCapacity}"></td>
+                                <td th:text="${room.manager}"></td>
+                                <td th:text="${room.phone}"></td>
+                                <td>
+                                    <span th:if="${room.status == 0}" class="label label-success">正常</span>
+                                    <span th:if="${room.status == 1}" class="label label-danger">停用</span>
+                                </td>
+                                <td th:text="${#temporals.format(room.createTime, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                                <td>
+                                    <a th:href="@{/backstage/storage/edit/{id}(id=${room.id})}" class="btn btn-info btn-xs">编辑</a>
+                                    <a th:if="${room.status == 0}" th:onclick="|changeStatus(${room.id}, 1)|" class="btn btn-warning btn-xs">停用</a>
+                                    <a th:if="${room.status == 1}" th:onclick="|changeStatus(${room.id}, 0)|" class="btn btn-success btn-xs">启用</a>
+                                    <a th:onclick="|deleteRoom(${room.id})|" class="btn btn-danger btn-xs">删除</a>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 分页 -->
+                <div class="box-footer">
+                    <div class="pull-left">
+                        <div class="form-group form-inline">
+                            总共<span th:text="${storagePage.pages}"></span>页，
+                            共<span th:text="${storagePage.total}"></span>条数据。
+                        </div>
+                    </div>
+                    <div class="box-tools pull-right">
+                        <ul class="pagination"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+<footer th:replace="~{/backstage/common_footer::footer}"></footer>
+
+<script th:inline="javascript">
+    // 删除库房
+    function deleteRoom(id) {
+        if (confirm('确定要删除这个库房吗？')) {
+            $.get('/backstage/storage/delete/' + id, function(result) {
+                if (result.success) {
+                    alert('删除成功');
+                    location.reload();
+                } else {
+                    alert('删除失败: ' + result.message);
+                }
+            });
+        }
+    }
+
+    // 更改状态
+    function changeStatus(id, status) {
+        $.get('/backstage/storage/changeStatus/' + id + '/' + status, function(result) {
+            if (result.success) {
+                alert('状态更新成功');
+                location.reload();
+            } else {
+                alert('状态更新失败: ' + result.message);
+            }
+        });
+    }
+
+    // 分页
+    var currentPage = [[${storagePage.current}]];
+    var pages = [[${storagePage.pages}]];
+    $(".pagination").bootstrapPaginator({
+        bootstrapMajorVersion: 3,
+        currentPage: currentPage,
+        totalPages: pages,
+        numberOfPages: 5,
+        itemTexts: function (type, page, current) {
+            switch (type) {
+                case "first": return "首页";
+                case "prev": return "上一页";
+                case "next": return "下一页";
+                case "last": return "末页";
+                case "page": return page;
+            }
+        },
+        onPageClicked: function (event, originalEvent, type, page) {
+            location.href = "/backstage/storage/list?page=" + page;
+        }
+    })
+</script>
+</body>
+</html>

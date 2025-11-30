@@ -2,8 +2,9 @@ package com.FZGS.Relic.pojo;
 
 import com.baomidou.mybatisplus.annotation.TableId;
 import lombok.Data;
-
-// 旅游产品类型
+/**
+ * 分类
+ */
 @Data
 public class Category{
     @TableId

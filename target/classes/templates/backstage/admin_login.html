@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>闽韵海峡一体文博云 - 登录</title>
+    <!-- 引入外部资源 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/icheck/1.0.2/skins/square/blue.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@1.12.4/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/icheck/1.0.2/icheck.min.js"></script>
+
+    <style>
+        /* 全局样式重置与基础设置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            /* 科技感背景：深色渐变+网格纹理 */
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            background-image:
+                    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* 登录盒子 - 分层阴影+毛玻璃效果 */
+        .login-box {
+            width: 100%;
+            max-width: 420px;
+            padding: 0 20px;
+            z-index: 10;
+        }
+
+        .login-box-body {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 40px 30px;
+            box-shadow:
+                    0 8px 32px rgba(0, 0, 0, 0.3),
+                    inset 0 0 0 1px rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 背景装饰元素 - 强化科技感光效 */
+        .login-box-body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 40%,
+                    rgba(59, 130, 246, 0.2),
+                    rgba(59, 130, 246, 0.25)
+            );
+            transform: rotate(30deg);
+            animation: animateGlow 8s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes animateGlow {
+            0% { transform: rotate(30deg) translate(-50%, -50%); }
+            100% { transform: rotate(30deg) translate(50%, 50%); }
+        }
+
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-logo a {
+            color: rgba(255, 255, 255, 0.96);
+            font-size: 28px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-logo a b {
+            color: #3b82f6;
+            text-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+
+        .login-logo i {
+            font-size: 32px;
+            color: #3b82f6;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        /* 登录提示文本 - 重点优化 */
+        .login-box-msg {
+            color: rgba(255, 255, 255, 0.96);
+            font-size: 17px;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 35px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 表单组样式 - 优化输入框对齐与文字颜色 */
+        .form-group {
+            margin-bottom: 22px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            color: #c5d2e5;
+            height: 48px;
+            padding: 0 15px 0 45px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: #aab8c8;
+            opacity: 1;
+        }
+
+        /* 图标样式优化 - 精确对齐+颜色调整 */
+        .form-control-feedback {
+            color: #aab8c8;
+            font-size: 18px;
+            left: 15px;
+            top: 50% !important;
+            transform: translateY(-50%);
+            transition: color 0.3s ease;
+        }
+
+        .form-control:focus + .form-control-feedback {
+            color: #3b82f6;
+        }
+
+        /* 登录按钮 - 优化按钮文字清晰度 */
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border: none;
+            border-radius: 8px;
+            height: 48px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+        }
+
+        /* 按钮加载动画（预留） */
+        .btn-primary.loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-top-color: #fff;
+            border-radius: 50%;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: translateY(-50%) rotate(360deg); }
+        }
+
+        /* 背景装饰圆点 - 强化科技感 */
+        .bg-dot-1 {
+            position: absolute;
+            top: 20%;
+            left: 15%;
+            width: 250px;
+            height: 250px;
+            background: #3b82f6;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .bg-dot-2 {
+            position: absolute;
+            bottom: 15%;
+            right: 10%;
+            width: 300px;
+            height: 300px;
+            background: #8b5cf6;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.08;
+            z-index: 0;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .login-box-body {
+                padding: 30px 20px;
+            }
+
+            .login-logo a {
+                font-size: 24px;
+            }
+
+            .login-box-msg {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- 背景装饰圆点 -->
+<div class="bg-dot-1"></div>
+<div class="bg-dot-2"></div>
+
+<div class="login-box">
+    <div class="login-box-body">
+        <!-- 登录Logo - 系统名称改为“文博智书” -->
+        <div class="login-logo">
+            <a href="all-admin-index.html">
+                <i class="fa-solid fa-book-open"></i>
+                <span><b>闽韵海峡一体</b>文博云</span>
+            </a>
+        </div>
+
+        <!-- 登录表单 -->
+        <p class="login-box-msg">请输入账号信息登录系统</p>
+        <form action="/backstage/admin/login" method="post" id="loginForm">
+            <div class="form-group has-feedback">
+                <input type="text" name="username" class="form-control" placeholder="用户名" required>
+                <span class="glyphicon glyphicon-user form-control-feedback"></span>
+            </div>
+            <div class="form-group has-feedback">
+                <input type="password" name="password" class="form-control" placeholder="密码" required>
+                <span class="glyphicon glyphicon-lock form-control-feedback"></span>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <button type="submit" class="btn btn-primary btn-block btn-flat">登录</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    $(function() {
+        // 初始化iCheck
+        $('input').iCheck({
+            checkboxClass: 'icheckbox_square-blue',
+            radioClass: 'iradio_square-blue',
+            increaseArea: '20%'
+        });
+
+        // 表单提交动画
+        $('#loginForm').on('submit', function(e) {
+            const $btn = $(this).find('button[type="submit"]');
+            if ($btn.hasClass('loading')) return e.preventDefault();
+            $btn.addClass('loading').text('登录中...');
+            setTimeout(() => {
+                $btn.removeClass('loading').text('登录');
+            }, 3000);
+        });
+
+        // 输入框聚焦动效
+        $('.form-control').on('focus', function() {
+            $(this).parent().addClass('is-focused');
+        }).on('blur', function() {
+            if (!$(this).val()) {
+                $(this).parent().removeClass('is-focused');
+            }
+        });
+
+        // 页面加载动画
+        $('body').css('opacity', '0');
+        setTimeout(() => {
+            $('body').css('transition', 'opacity 0.6s ease').css('opacity', '1');
+        }, 100);
+    });
+</script>
+</body>
+</html>

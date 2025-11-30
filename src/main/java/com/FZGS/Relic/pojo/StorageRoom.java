@@ -7,7 +7,9 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 
 import java.time.LocalDateTime;
-// StorageRoom.java 需要修改字段映射
+/**
+ * 仓库实体类
+ */
 @Data
 @TableName("storage_room")
 public class StorageRoom {

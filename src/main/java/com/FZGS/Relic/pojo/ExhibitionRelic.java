@@ -3,7 +3,9 @@ package com.FZGS.Relic.pojo;
 
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
-
+/**
+ * 展览和文物关联实体类
+ */
 @Data
 @TableName("exhibition_relic")
 public class ExhibitionRelic {

@@ -22,7 +22,12 @@ import java.io.File;
 import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
-
+/**
+ * @Description:
+ * @Author: FZGS
+ * @Date: 2020/2/26 17:05
+ * @Version: 1.0
+ */
 @Controller
 @RequestMapping("/backstage/relics")
 public class RelicsController {

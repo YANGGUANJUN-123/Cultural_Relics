@@ -3,7 +3,9 @@ package com.FZGS.Relic.bean;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
-// 结果对象
+/**
+ *结果对象
+ */
 @Data
 @AllArgsConstructor
 public class Result {

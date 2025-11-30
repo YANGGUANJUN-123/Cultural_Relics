@@ -1,0 +1,112 @@
+<!-- storage_room_edit.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>编辑库房</title>
+    <th:block th:replace="~{/backstage/common_resources::common_css}"></th:block>
+    <th:block th:replace="~{/backstage/common_resources::common_js}"></th:block>
+</head>
+<body class="hold-transition skin-purple sidebar-mini">
+<header th:replace="~{/backstage/common_header::header}"></header>
+<aside th:replace="~{/backstage/common_aside::aside}"></aside>
+<div class="wrapper">
+    <div class="content-wrapper">
+        <section class="content-header">
+            <h1>文物管理<small>编辑库房</small></h1>
+            <ol class="breadcrumb">
+                <li><a href="@{/backstage/index}"><i class="fa fa-dashboard"></i> 首页</a></li>
+                <li><a href="@{/backstage/storage/list}">库房管理</a></li>
+                <li class="active">编辑库房</li>
+            </ol>
+        </section>
+
+        <section class="content">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">编辑库房</h3>
+                </div>
+                <form id="storageForm">
+                    <input type="hidden" name="id" th:value="${storageRoom.id}">
+                    <div class="box-body">
+                     <!-- 修改后的表单字段 -->
+<div class="row data-type">
+    <div class="col-md-2 title">库房名称</div>
+    <div class="col-md-4 data">
+        <input type="text" class="form-control" name="name" th:value="${storageRoom.name}" placeholder="请输入库房名称" required>
+    </div>
+    <div class="col-md-2 title">库房编码</div>
+    <div class="col-md-4 data">
+        <input type="text" class="form-control" name="code" th:value="${storageRoom.code}" placeholder="请输入库房编码" required>
+    </div>
+    <div class="col-md-2 title">位置</div>
+    <div class="col-md-4 data">
+        <input type="text" class="form-control" name="location" th:value="${storageRoom.location}" placeholder="请输入库房位置">
+    </div>
+    <div class="col-md-2 title">容量</div>
+    <div class="col-md-4 data">
+        <input type="number" class="form-control" name="capacity" th:value="${storageRoom.capacity}" placeholder="请输入容量">
+    </div>
+    <div class="col-md-2 title">已使用容量</div>
+    <div class="col-md-4 data">
+        <input type="number" class="form-control" name="usedCapacity" th:value="${storageRoom.usedCapacity}" placeholder="已使用容量">
+    </div>
+    <div class="col-md-2 title">管理员</div>
+    <div class="col-md-4 data">
+        <input type="text" class="form-control" name="manager" th:value="${storageRoom.manager}" placeholder="请输入管理员">
+    </div>
+    <div class="col-md-2 title">联系电话</div>
+    <div class="col-md-4 data">
+        <input type="text" class="form-control" name="phone" th:value="${storageRoom.phone}" placeholder="请输入联系电话">
+    </div>
+    <div class="col-md-2 title">状态</div>
+    <div class="col-md-4 data">
+        <select class="form-control" name="status">
+            <option value="0" th:selected="${storageRoom.status == 0}">正常</option>
+            <option value="1" th:selected="${storageRoom.status == 1}">停用</option>
+        </select>
+    </div>
+</div>
+
+                    </div>
+                    <div class="box-footer">
+                        <div class="col-md-2 title"></div>
+                        <div class="col-md-10 data text-center">
+                            <button type="button" class="btn btn-success" onclick="updateStorage()">保存</button>
+                            <button type="button" class="btn btn-default" onclick="history.back()">返回</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+</div>
+<footer th:replace="~{/backstage/common_footer::footer}"></footer>
+
+<script>
+    function updateStorage() {
+        var formData = {};
+        $('#storageForm').find('input,select,textarea').each(function() {
+            if (this.name) {
+                formData[this.name] = this.value;
+            }
+        });
+
+        $.ajax({
+            url: '/backstage/storage/update',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(formData),
+            success: function(result) {
+                if (result.success) {
+                    alert('更新成功');
+                    location.href = '/backstage/storage/list';
+                } else {
+                    alert('更新失败: ' + result.message);
+                }
+            }
+        });
+    }
+</script>
+</body>
+</html>

@@ -2,8 +2,9 @@ package com.FZGS.Relic.pojo;
 
 import com.baomidou.mybatisplus.annotation.TableId;
 import lombok.Data;
-
-// 权限
+/**
+ * 权限
+ */
 @Data
 public class Permission {
     @TableId

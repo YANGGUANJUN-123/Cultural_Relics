@@ -1,4 +1,4 @@
-// src/main/java/com/FZGS/Relic/controller/ExhibitionController.java
+
 package com.FZGS.Relic.controller.backstage;
 import com.FZGS.Relic.pojo.ExhibitionRelic;
 import com.FZGS.Relic.pojo.Relics;
@@ -23,7 +23,9 @@ import org.springframework.web.bind.annotation.*;
 import javax.servlet.http.HttpServletRequest;
 import java.util.*;
 import java.util.stream.Collectors;
-
+/**
+ * 展览管理
+ */
 @Controller
 @RequestMapping("/backstage/exhibition")
 public class ExhibitionController {
@@ -94,9 +96,6 @@ public String relicDetail(@PathVariable Integer id, Model model) {
     return "backstage/relic_detail";
 }
 
-
-
-    // 在 ExhibitionController.java 中添加以下方法
 
 // 展览文物管理页面
 @GetMapping("/{id}/relics/manage")

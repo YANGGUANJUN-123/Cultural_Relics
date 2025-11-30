@@ -1,0 +1,195 @@
+<!-- 修复 exhibition_detail.html 模板 -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title th:text="${exhibition.title}">展览详情</title>
+  <!-- 修复模板引用路径 -->
+  <th:block th:replace="~{/backstage/common_resources::common_css}"></th:block>
+  <th:block th:replace="~{/backstage/common_resources::common_js}"></th:block>
+</head>
+<body>
+  <header th:replace="~{/backstage/common_header::header}"></header>
+  <div class="container mt-4">
+    <div class="row">
+      <div class="col-md-12">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">首页</a></li>
+            <li class="breadcrumb-item"><a href="/exhibition/list">展览列表</a></li>
+            <li class="breadcrumb-item active" th:text="${exhibition.title}">展览详情</li>
+          </ol>
+        </nav>
+
+        <div class="row">
+          <div class="col-md-8">
+            <h1 th:text="${exhibition.title}"></h1>
+            <div class="mb-3">
+              <span class="badge bg-primary" th:if="${exhibition.isRecommended == 1}">推荐</span>
+              <span class="text-muted">
+                展览时间：<span th:text="${#temporals.format(exhibition.startTime, 'yyyy-MM-dd HH:mm')}"></span> 至
+                <span th:text="${#temporals.format(exhibition.endTime, 'yyyy-MM-dd HH:mm')}"></span>
+              </span>
+            </div>
+
+            <div class="mb-4">
+              <img th:if="${exhibition.coverImage}" th:src="${exhibition.coverImage}" class="img-fluid" alt="展览封面">
+            </div>
+
+            <div class="mb-4">
+              <h4>展览介绍</h4>
+              <div th:utext="${exhibition.description}"></div>
+            </div>
+          </div>
+
+          <div class="col-md-3" style="margin-left: 70px;">
+            <div class="card">
+              <div class="card-header">
+                <h5>展览信息</h5>
+              </div>
+              <div class="card-body">
+                <p><strong>开始时间：</strong><span th:text="${#temporals.format(exhibition.startTime, 'yyyy-MM-dd HH:mm')}"></span></p>
+                <p><strong>结束时间：</strong><span th:text="${#temporals.format(exhibition.endTime, 'yyyy-MM-dd HH:mm')}"></span></p>
+                <p><strong>浏览次数：</strong><span th:text="${exhibition.viewCount ?: 0}"></span></p>
+
+                <button id="favoriteBtn" class="btn btn-outline-danger" th:attr="data-id=${exhibition.id}">
+                  <i class="fa fa-heart"></i> 收藏展览
+                </button>
+
+                <div class="mt-3">
+                  <h6>相关文物</h6>
+                  <div id="relics-container">
+                    <!-- 文物列表将通过AJAX加载 -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer th:replace="~{/backstage/common_footer::footer}"></footer>
+<script th:inline="javascript">
+  $(document).ready(function() {
+    var exhibitionId = [[${exhibition.id}]];
+
+    // 页面加载时检查收藏状态
+    checkFavoriteStatus(exhibitionId);
+
+    // 加载展览相关文物
+    loadExhibitionRelics(exhibitionId);
+
+    // 检查收藏状态
+    function checkFavoriteStatus(exhibitionId) {
+      $.ajax({
+        url: '/backstage/exhibition/checkfavorite/' + exhibitionId,
+        type: 'GET',
+        success: function(result) {
+          if(result.success && result.favorite) {
+            updateFavoriteButton(true);
+          } else {
+            updateFavoriteButton(false);
+          }
+        },
+        error: function() {
+          console.log('检查收藏状态失败');
+        }
+      });
+    }
+
+    // 更新收藏按钮状态
+    function updateFavoriteButton(isFavorited) {
+      var btn = $('#favoriteBtn');
+      if (isFavorited) {
+        btn.removeClass('btn-outline-danger').addClass('btn-danger');
+        btn.html('<i class="fa fa-heart"></i> 已收藏');
+      } else {
+        btn.removeClass('btn-danger').addClass('btn-outline-danger');
+        btn.html('<i class="fa fa-heart"></i> 收藏展览');
+      }
+    }
+
+    // 收藏/取消收藏功能
+    $('#favoriteBtn').click(function() {
+      var btn = $(this);
+      var isCurrentlyFavorited = btn.hasClass('btn-danger');
+
+      if (isCurrentlyFavorited) {
+        // 取消收藏
+        $.ajax({
+          url: '/backstage/exhibition/unfavorite/' + exhibitionId,
+          type: 'POST',
+          success: function(result) {
+            if(result.success) {
+              alert('取消收藏成功');
+              updateFavoriteButton(false);
+            } else {
+              alert(result.message);
+            }
+          },
+          error: function() {
+            alert('取消收藏失败，请稍后重试');
+          }
+        });
+      } else {
+        // 收藏
+        $.ajax({
+          url: '/backstage/exhibition/favorite/' + exhibitionId,
+          type: 'POST',
+          success: function(result) {
+            if(result.success) {
+              alert('收藏成功');
+              updateFavoriteButton(true);
+            } else {
+              alert(result.message);
+            }
+          },
+          error: function() {
+            alert('收藏失败，请稍后重试');
+          }
+        });
+      }
+    });
+
+    function loadExhibitionRelics(exhibitionId) {
+      $.ajax({
+        url: '/backstage/exhibition/' + exhibitionId + '/relics/display',
+        type: 'GET',
+        success: function(data) {
+          if (data.length > 0) {
+            let html = '<div class="row">';
+            data.forEach(function(relic) {
+              html += `
+                <div class="col-md-12 mb-2">
+                  <div class="media">
+                    ${relic.coverImage ?
+                      `<img src="${relic.coverImage}" class="mr-3" style="width: 60px; height: 60px; object-fit: cover;" onerror="this.style.display='none'">` :
+                      `<div class="mr-3 bg-light d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                         <i class="fa fa-image"></i>
+                       </div>`
+                    }
+                    <div class="media-body">
+                      <h6 class="mt-0">${relic.relicName || '未知文物'}</h6>
+                      <p class="mb-1">${relic.description ? relic.description.substring(0, 80) + '...' : ''}</p>
+                      <a href="/backstage/exhibition/relic/detail/${relic.relicId}" class="btn btn-sm btn-outline-primary">查看详情</a>
+                    </div>
+                  </div>
+                </div>
+              `;
+            });
+            html += '</div>';
+            $('#relics-container').html(html);
+          } else {
+            $('#relics-container').html('<p class="text-muted">暂无相关文物</p>');
+          }
+        },
+        error: function() {
+          $('#relics-container').html('<p class="text-muted">加载文物信息失败</p>');
+        }
+      });
+    }
+  });
+</script>
+
+</body>
+</html>

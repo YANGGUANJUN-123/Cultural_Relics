@@ -5,8 +5,9 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import lombok.Data;
 
 import java.util.List;
-
-// 角色
+/**
+ * 角色实体类
+ */
 @Data
 public class Role {
     @TableId

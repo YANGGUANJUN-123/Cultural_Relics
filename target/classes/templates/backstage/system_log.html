@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>系统日志</title>
+    <th:block th:replace="~{/backstage/common_resources::common_css}"></th:block>
+    <th:block th:replace="~{/backstage/common_resources::common_js}"></th:block>
+</head>
+<body class="hold-transition skin-purple sidebar-mini">
+<header th:replace="~{/backstage/common_header::header}"></header>
+<aside th:replace="~{/backstage/common_aside::aside}"></aside>
+<div class="wrapper">
+    <div class="content-wrapper">
+        <!-- 内容头部 -->
+        <section class="content-header">
+            <h1>
+                系统运维
+                <small>系统日志</small>
+            </h1>
+            <ol class="breadcrumb">
+                <li><a href="@{/backstage/index}"><i class="fa fa-dashboard"></i> 首页</a></li>
+                <li class="active">系统日志</li>
+            </ol>
+        </section>
+        <!-- 内容头部 /-->
+
+        <!-- 正文区域 -->
+        <section class="content">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">日志列表</h3>
+                </div>
+
+                <!-- 搜索表单 -->
+                <form id="searchForm" class="form-inline" method="get" action="/backstage/log/list">
+                    <div class="form-group">
+                        <label>用户名:</label>
+                        <input type="text" class="form-control" name="username" th:value="${username}" placeholder="请输入用户名">
+                    </div>
+                    <div class="form-group">
+                        <label>开始时间:</label>
+                        <input type="date" class="form-control" name="startTime" th:value="${startTime}">
+                    </div>
+                    <div class="form-group">
+                        <label>结束时间:</label>
+                        <input type="date" class="form-control" name="endTime" th:value="${endTime}">
+                    </div>
+                    <button type="submit" class="btn btn-primary">搜索</button>
+
+
+                    <a href="/backstage/log/list" class="btn btn-default">重置</a>
+                </form>
+                <!-- 全部删除按钮 -->
+                <button type="button" class="btn btn-danger pull-right" onclick="deleteAllLogs()" style="margin-left: 10px;">全部删除</button>
+
+                <div class="box-body">
+                    <!-- 数据表格 -->
+                    <div class="table-box">
+                        <table id="dataList" class="table table-bordered table-striped table-hover dataTable">
+                            <thead>
+                            <tr>
+                                <th>用户名</th>
+                                <th>请求方法</th>
+                                <th>参数</th>
+                                <th>耗时(ms)</th>
+                                <th>状态</th>
+                                <th>日志级别</th>
+                                <th>操作时间</th>
+                                <th>操作</th>
+                            </tr>
+                            </thead>
+                            <!-- system_log.html 表格数据 -->
+                            <!-- system_log.html 表格数据 -->
+                            <tbody>
+                            <tr th:each="log:${logPage.records}">
+                                <td th:text="${log.username}"></td>
+                                <td th:text="${log.method}"></td>
+                                <td th:text="${#strings.abbreviate(log.params, 50)}"></td>
+                                <td th:text="${log.time}"></td>
+                                <td>
+                                    <span th:if="${log.status == 1}" class="label label-success">成功</span>
+                                    <span th:if="${log.status == 0}" class="label label-danger">失败</span>
+                                </td>
+                                <td>
+                                    <span th:if="${log.logLevel == 'INFO'}" class="label label-info">INFO</span>
+                                    <span th:if="${log.logLevel == 'WARN'}" class="label label-warning">WARN</span>
+                                    <span th:if="${log.logLevel == 'ERROR'}" class="label label-danger">ERROR</span>
+                                    <span th:if="${log.logLevel == 'DEBUG'}" class="label label-default">DEBUG</span>
+                                </td>
+                                <td th:text="${#temporals.format(log.createTime, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                                <td>
+                                    <a th:onclick="|deleteLog(${log.id})|" class="btn btn-danger btn-xs">删除</a>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                        <!--数据列表/-->
+                    </div>
+                    <!-- 数据表格 /-->
+                </div>
+                <!-- /.box-body -->
+
+                <!-- .box-footer-->
+                <div class="box-footer">
+                    <div class="pull-left">
+                        <div class="form-group form-inline">
+                            总共<span th:text="${logPage.pages}"></span>页，
+                            共<span th:text="${logPage.total}"></span>条数据。
+                        </div>
+                    </div>
+                    <div class="box-tools pull-right">
+                        <ul class="pagination"></ul>
+                    </div>
+                </div>
+                <!-- /.box-footer-->
+            </div>
+        </section>
+        <!-- 正文区域 /-->
+    </div>
+</div>
+<footer th:replace="~{/backstage/common_footer::footer}"></footer>
+
+<script th:inline="javascript">
+    // 删除单条日志
+    function deleteLog(id) {
+        if (confirm('确定要删除这条日志吗？')) {
+            location.href = '/backstage/log/delete/' + id;
+        }
+    }
+    // 全部删除日志
+    function deleteAllLogs() {
+        if (confirm('确定要删除所有日志吗？此操作不可恢复！')) {
+            $.ajax({
+                url: '/backstage/log/deleteAll',
+                type: 'POST',
+                success: function(result) {
+                    if (result.success) {
+                        alert('所有日志删除成功');
+                        location.reload();
+                    } else {
+                        alert('删除失败: ' + result.message);
+                    }
+                },
+                error: function() {
+                    alert('删除失败，请稍后重试');
+                }
+            });
+        }
+    }
+    // 批量删除
+    function deleteSelected() {
+        var ids = [];
+        $('input[name="logIds"]:checked').each(function() {
+            ids.push($(this).val());
+        });
+
+        if (ids.length === 0) {
+            alert('请先选择要删除的日志');
+            return;
+        }
+
+        if (confirm('确定要删除选中的' + ids.length + '条日志吗？')) {
+            $.ajax({
+                url: '/backstage/log/deleteBatch',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(ids),
+                success: function(result) {
+                    if (result.success) {
+                        alert('删除成功');
+                        location.reload();
+                    } else {
+                        alert('删除失败: ' + result.message);
+                    }
+                }
+            });
+        }
+    }
+
+    // 分页功能
+    var currentPage = [[${logPage.current}]];
+    var pages = [[${logPage.pages}]];
+
+    // 构建分页参数
+    function buildPageUrl(page) {
+        var url = "/backstage/log/list?page=" + page;
+        var username = [[${username}]] || '';
+        var operation = [[${operation}]] || '';
+        var startTime = [[${startTime}]] || '';
+        var endTime = [[${endTime}]] || '';
+
+        if (username) url += "&username=" + encodeURIComponent(username);
+        if (operation) url += "&operation=" + encodeURIComponent(operation);
+        if (startTime) url += "&startTime=" + encodeURIComponent(startTime);
+        if (endTime) url += "&endTime=" + encodeURIComponent(endTime);
+
+        return url;
+    }
+
+    $(".pagination").bootstrapPaginator({
+        bootstrapMajorVersion: 3,
+        currentPage: currentPage,
+        totalPages: pages,
+        numberOfPages: 5,
+        itemTexts: function (type, page, current) {
+            switch (type) {
+                case "first": return "首页";
+                case "prev": return "上一页";
+                case "next": return "下一页";
+                case "last": return "末页";
+                case "page": return page;
+            }
+        },
+        onPageClicked: function (event, originalEvent, type, page) {
+            location.href = buildPageUrl(page);
+        }
+    })
+</script>
+</body>
+</html>

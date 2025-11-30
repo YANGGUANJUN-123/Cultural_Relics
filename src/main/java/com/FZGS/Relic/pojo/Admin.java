@@ -5,8 +5,9 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import lombok.Data;
 import java.util.List;
-
-// 管理员
+/**
+ * 管理员
+ */
 @Data
 public class Admin {
     @TableId(type = IdType.AUTO)

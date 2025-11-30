@@ -8,7 +8,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.Map;
-
+/**
+ * @Description: 数据分析控制器
+ */
 @Controller
 @RequestMapping("/backstage/analysis")
 public class DataAnalysisController {

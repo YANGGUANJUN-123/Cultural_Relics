@@ -12,7 +12,9 @@ import org.springframework.stereotype.Component;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.Date;
-
+/**
+ * 日志切面类
+ */
 @Component
 @Aspect
 public class LogAop {

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>地区文物管理</title>
+  <th:block th:replace="/backstage/common_resources::common_css"></th:block>
+  <th:block th:replace="/backstage/common_resources::common_js"></th:block>
+</head>
+<body class="hold-transition skin-purple sidebar-mini">
+<header th:replace="~{/backstage/common_header::header}"></header>
+<aside th:replace="~{/backstage/common_aside::aside}"></aside>
+<div class="wrapper">
+  <div class="content-wrapper">
+    <!-- 内容头部 -->
+    <section class="content-header">
+      <h1>
+        地区文物管理
+        <small th:text="${region.name}"></small>
+      </h1>
+      <ol class="breadcrumb">
+        <li><a href="@{/backstage/index}"><i class="fa fa-dashboard"></i> 首页</a></li>
+        <li><a href="@{/backstage/region/all}"> 地区管理</a></li>
+        <li class="active">地区文物管理</li>
+      </ol>
+    </section>
+    <!-- 内容头部 /-->
+
+    <!-- 正文区域 -->
+    <section class="content">
+      <!-- .box-body -->
+      <div class="box box-primary">
+        <div class="box-header with-border">
+          <h3 class="box-title">文物列表</h3>
+        </div>
+        <div class="box-body">
+          <!-- 数据表格 -->
+          <div class="table-box">
+            <!--工具栏-->
+            <div class="pull-left">
+              <div class="form-group form-inline">
+                <div class="btn-group">
+                  <button type="button" class="btn btn-default" title="添加文物" data-toggle="modal" data-target="#addRelicModal">
+                    <i class="fa fa-plus"></i> 添加文物
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!--数据列表-->
+            <table id="dataList" class="table table-bordered table-striped table-hover dataTable">
+              <thead>
+              <tr>
+                <th class="" style="padding-right:0px;">
+                  <input id="selall" type="checkbox" class="icheckbox_square-blue">
+                </th>
+                <th>文物名称</th>
+                <th>文物编号</th>
+<!--                <th>文物类型</th>-->
+                <th>关联时间</th>
+                <th class="text-center">操作</th>
+              </tr>
+              </thead>
+              <tbody>
+              <!-- 有文物数据时显示 -->
+              <tr th:each="relic:${relics}" th:if="${relics != null and !relics.empty}">
+                <td><input name="ids" type="checkbox"></td>
+                <td th:text="${relic.relicsName}"></td>
+                <td th:text="${relic.rid}"></td>
+<!--                <td th:text="${relic.type != null ? relic.type.typeName : ''}"></td>-->
+                <td th:text="${#temporals.format(region.createTime, 'yyyy-MM-dd HH:mm:ss')}" th:if="${region.createTime != null}"></td>
+                <td th:if="${region.createTime == null}">暂无时间</td>
+                <td class="text-center">
+                  <a th:onclick="|javascript:removeRelic(${relic.rid})|" class="btn bg-red btn-xs">移除</a>
+                </td>
+              </tr>
+              <!-- 无文物数据时显示 -->
+              <tr th:if="${relics == null or relics.empty}">
+                <td colspan="6" class="text-center">暂无文物数据</td>
+              </tr>
+              </tbody>
+
+
+            </table>
+            <!--数据列表/-->
+          </div>
+          <!-- 数据表格 /-->
+        </div>
+        <!-- /.box-body -->
+
+        <!-- .box-footer-->
+        <div class="box-footer">
+          <div class="pull-left">
+            <div class="form-group form-inline">
+              总共<span th:text="${relics != null ? relics.size() : 0}"></span>件文物。
+            </div>
+          </div>
+
+
+          <div class="box-tools pull-right">
+            <a th:href="@{/backstage/region/all}" class="btn btn-default">返回</a>
+          </div>
+        </div>
+        <!-- /.box-footer-->
+      </div>
+
+    </section>
+    <!-- 正文区域 /-->
+
+  </div>
+</div>
+
+<!-- 添加文物模态框 -->
+<div class="modal fade" id="addRelicModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">添加文物</h4>
+      </div>
+      <div class="modal-body">
+        <form id="addRelicForm">
+          <input type="hidden" id="regionId" th:value="${region.id}">
+          <div class="form-group">
+            <label for="relicSelect">选择文物</label>
+            <select id="relicSelect" class="form-control">
+              <option value="">请选择文物</option>
+            </select>
+          </div>
+
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+        <button type="button" class="btn btn-primary" onclick="addRelic()">添加</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer th:replace="~{/backstage/common_footer::footer}"></footer>
+<script th:inline="javascript"  >
+$(document).ready(function() {
+  // 加载文物下拉选项
+  loadRelics();
+});
+
+function loadRelics() {
+  $.ajax({
+    url: '/backstage/region/relics/all',
+    type: 'GET',
+    success: function(data) {
+      let options = '<option value="">请选择文物</option>';
+      if (data && data.length > 0) {
+        data.forEach(function(relic) {
+          options += `<option value="${relic.rid}">${relic.relicsName}</option>`;
+        });
+      }
+      $('#relicSelect').html(options);
+    },
+    error: function() {
+      console.log('加载文物数据失败');
+    }
+  });
+}
+
+  function removeRelic(relicId){
+    if (confirm("确定要移除此文物关联吗？")){
+      $.ajax({
+        url: "/backstage/region/removerelic",
+        type: "POST",
+        data: {
+          regionId: [[${region.id}]],
+          relicId: relicId
+        },
+        success: function(result){
+          if(result.success){
+            alert("移除成功");
+            location.reload();
+          }else{
+            alert("移除失败：" + result.message);
+          }
+        }
+      });
+    }
+  }
+
+  function addRelic(){
+    var regionId = $("#regionId").val();
+    var relicId = $("#relicSelect").val();
+
+    if(!relicId){
+      alert("请选择文物");
+      return;
+    }
+
+    $.ajax({
+      url: "/backstage/region/addrelic",
+      type: "POST",
+      data: {
+        regionId: regionId,
+        relicId: relicId
+      },
+      success: function(result){
+        if(result.success){
+          alert("添加成功");
+          $("#addRelicModal").modal('hide');
+          location.reload();
+        }else{
+          alert("添加失败：" + result.message);
+        }
+      }
+    });
+  }
+
+</script>
+
+</body>
+</html>

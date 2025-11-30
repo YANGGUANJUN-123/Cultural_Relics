@@ -2,8 +2,9 @@ package com.FZGS.Relic.bean;
 
 import lombok.Data;
 
-
-// 带有状态的角色，状态表示用户是否拥有该角色
+/**
+ *  带有状态的角色，状态表示用户是否拥有该角色
+ */
 @Data
 public class RoleWithStatus {
     private Integer rid;

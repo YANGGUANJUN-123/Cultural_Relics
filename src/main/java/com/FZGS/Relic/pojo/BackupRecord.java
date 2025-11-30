@@ -7,8 +7,9 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 
 import java.time.LocalDateTime;
-
-// BackupRecord.java
+/**
+ * 备份记录
+ */
 @Data
 @TableName("backup_record")
 public class BackupRecord {

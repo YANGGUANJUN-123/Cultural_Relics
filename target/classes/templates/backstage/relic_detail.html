@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title th:text="${relic.relicsName}">文物详情</title>
+  <th:block th:replace="~{/backstage/common_resources::common_css}"></th:block>
+  <th:block th:replace="~{/backstage/common_resources::common_js}"></th:block>
+</head>
+<body>
+<header th:replace="~{/backstage/common_header::header}"></header>
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/">首页</a></li>
+          <li class="breadcrumb-item"><a href="/exhibition/list">展览列表</a></li>
+          <li class="breadcrumb-item active" th:text="${relic.relicsName}">文物详情</li>
+        </ol>
+      </nav>
+
+      <div class="row">
+        <div class="col-md-8">
+          <h1 th:text="${relic.relicsName}"></h1>
+
+          <div class="mb-4">
+            <img th:if="${relic.pImage}" th:src="${relic.pImage}" class="img-fluid" alt="文物图片">
+          </div>
+
+          <div class="mb-4">
+            <h4>文物介绍</h4>
+            <div th:text="${relic.productDesc}"></div>
+          </div>
+        </div>
+
+        <div class="col-md-5">
+          <div class="card">
+            <div class="card-header">
+              <h5>文物信息</h5>
+            </div>
+            <div class="card-body">
+              <p><strong>出土年份：</strong><span th:text="${relic.year ?: '未知'}"></span></p>
+              <p th:if="${relic.type}"><strong>文物类型：</strong><span th:text="${relic.type.typeName}"></span></p>
+              <p><strong>状态：</strong>
+                <span th:if="${relic.no == true}" class="text-success">展出中</span>
+                <span th:if="${relic.no == false}" class="text-muted">未展出</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer th:replace="~{/backstage/common_footer::footer}"></footer>
+</body>
+</html>

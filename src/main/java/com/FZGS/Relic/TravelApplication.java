@@ -8,7 +8,9 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.web.servlet.ServletComponentScan;
 import org.springframework.context.annotation.Bean;
-
+/**
+ * SpringBoot启动类
+ */
 @SpringBootApplication
 @MapperScan("com.FZGS.Relic.mapper")
 //SpringBoot启动时扫描注册注解标注的Web组件

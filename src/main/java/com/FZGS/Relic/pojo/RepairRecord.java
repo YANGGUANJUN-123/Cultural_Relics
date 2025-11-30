@@ -7,7 +7,9 @@ import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
-
+/**
+ * 修复记录实体类
+ */
 @Data
 @TableName("repair_record")
 public class RepairRecord {

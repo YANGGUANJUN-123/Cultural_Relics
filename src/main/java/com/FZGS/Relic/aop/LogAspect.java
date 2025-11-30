@@ -20,7 +20,9 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 import javax.servlet.http.HttpServletRequest;
 import java.lang.reflect.Method;
 import java.time.LocalDateTime;
-// LogAspect.java
+/**
+ * 日志切面
+ */
 @Aspect
 @Component
 public class LogAspect {
@@ -30,7 +32,9 @@ public class LogAspect {
 
     @Pointcut("execution(* com.FZGS.Relic.controller.backstage.*.*(..))")
     public void logPointCut() {}
-
+/**
+ * 环绕增强
+ */
     @Around("logPointCut()")
     public Object around(ProceedingJoinPoint point) throws Throwable {
         long beginTime = System.currentTimeMillis();
@@ -42,9 +46,9 @@ public class LogAspect {
         saveLog(point, time);
         return result;
     }
-
-    // LogAspect.java
-// LogAspect.java - saveLog方法
+    /**
+     * 保存日志
+     */
 private void saveLog(ProceedingJoinPoint joinPoint, long time) {
     SystemLog systemLog = new SystemLog();
 
@@ -86,7 +90,9 @@ private void saveLog(ProceedingJoinPoint joinPoint, long time) {
         systemLogService.save(systemLog);
     }
 }
-
+    /**
+     * 获取用户名
+     */
     private String getUsername() {
         try {
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -104,7 +110,9 @@ private void saveLog(ProceedingJoinPoint joinPoint, long time) {
         }
         return "anonymous";
     }
-
+    /**
+     * 获取IP地址
+     */
     private String getIpAddress(HttpServletRequest request) {
         String ip = request.getHeader("x-forwarded-for");
         if (ip == null || ip.length() == 0 || "unknown".equalsIgnoreCase(ip)) {

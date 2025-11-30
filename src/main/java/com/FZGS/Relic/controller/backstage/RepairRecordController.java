@@ -18,7 +18,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-
+/**
+ * 修复记录管理控制器
+ */
 @Controller
 @RequestMapping("/backstage/repair")
 public class RepairRecordController {

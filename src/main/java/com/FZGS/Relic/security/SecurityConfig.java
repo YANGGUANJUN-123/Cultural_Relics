@@ -12,14 +12,16 @@ import org.springframework.security.config.annotation.web.configuration.WebSecur
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-
-// Security配置类
+/**
+ * Spring Security配置类
+ */
 @Configuration
 @EnableWebSecurity
 @EnableGlobalMethodSecurity(prePostEnabled = true)
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
-
-    // Spring Security配置
+/**
+ * Spring Security配置类
+ */
    @Override
 protected void configure(HttpSecurity http) throws Exception {
     // 自定义表单登录

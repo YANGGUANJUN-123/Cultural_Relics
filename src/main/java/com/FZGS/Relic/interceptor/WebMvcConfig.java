@@ -3,7 +3,9 @@ package com.FZGS.Relic.interceptor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-
+/**
+ * 配置外部图片存储目录的访问映射
+ */
 @Configuration
 public class WebMvcConfig implements WebMvcConfigurer {
     @Override

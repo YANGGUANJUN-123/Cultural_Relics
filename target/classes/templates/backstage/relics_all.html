@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+<head>
+    <title>文物管理</title>
+    <th:block th:replace="/backstage/common_resources::common_css"/>
+    <th:block th:replace="/backstage/common_resources::common_js"/>
+    <style>
+        /* 自定义样式 */
+        .table-box {
+            margin-top: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .table thead {
+            background-color: #f5f7fa;
+        }
+        .table th, .table td {
+            vertical-align: middle !important;
+            text-align: center;
+        }
+        .table td:first-child, .table th:first-child {
+            width: 50px;
+        }
+        .img-container {
+            width: 100px;
+            height: 100px;
+            overflow: hidden;
+            margin: 0 auto;
+            border-radius: 4px;
+            border: 1px solid #eee;
+        }
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .img-container img:hover {
+            transform: scale(1.05);
+        }
+        .detail-cell {
+            max-width: 200px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            position: relative;
+        }
+        .detail-tooltip {
+            visibility: hidden;
+            width: 300px;
+            background-color: #333;
+            color: #fff;
+            text-align: left;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            white-space: normal;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+        .detail-cell:hover .detail-tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+        .btn-operation {
+            margin: 0 3px;
+            transition: all 0.2s;
+        }
+        .btn-operation:hover {
+            transform: translateY(-2px);
+        }
+        .search-bar {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+        }
+        .status-badge {
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            color: white;
+        }
+        .status-active {
+            background-color: #00a65a;
+        }
+        .status-inactive {
+            background-color: #f39c12;
+        }
+        .table-responsive {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body class="hold-transition skin-purple sidebar-mini">
+<div class="wrapper">
+    <!-- 页面头部 -->
+    <header th:replace="~{/backstage/common_header::header}"></header>
+    <!-- 导航侧栏 -->
+    <aside th:replace="~{/backstage/common_aside::aside}"></aside>
+    <!-- 内容区域 -->
+    <div class="content-wrapper">
+        <!-- 内容头部 -->
+        <section class="content-header">
+            <h1>
+                文物管理
+                <small>全部文物</small>
+            </h1>
+            <ol class="breadcrumb">
+                <li><a th:href="@{/backstage/index}"><i class="fa fa-dashboard"></i> 首页</a></li>
+                <li><a th:href="@{/backstage/relics/all}">文物管理</a></li>
+                <li class="active">全部文物</li>
+            </ol>
+        </section>
+        <!-- 内容头部 /-->
+        <!-- 正文区域 -->
+        <section class="content">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">文物列表</h3>
+                </div>
+                <div class="box-body">
+                    <!-- 搜索和操作栏（仅保留新增按钮，删除搜索相关代码） -->
+                    <div class="search-bar">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group form-inline">
+                                    <div class="btn-group">
+                                        <a th:href="@{/backstage/relics_add}" class="btn btn-primary btn-sm">
+                                            <i class="fa fa-plus"></i> 新增文物
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- 删除了原本col-md-6中的搜索框和搜索按钮代码 -->
+                        </div>
+                    </div>
+
+                    <!-- 数据表格 -->
+                    <div class="table-box">
+                        <div class="table-responsive">
+                            <table id="dataList" class="table table-bordered table-striped table-hover dataTable">
+                                <thead>
+                                <tr>
+                                    <th><input type="checkbox" id="checkAll"></th>
+                                    <th>文物图片</th>
+                                    <th width="15%">文物名称</th>
+                                    <th>文物时期</th>
+                                    <th width="20%">文物详情</th>
+                                    <th>文物类型</th>
+                                    <th>状态</th>
+                                    <th class="text-center" width="15%">操作</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="relics:${relicsPage.records}">
+                                    <td><input name="ids" type="checkbox" th:value="${relics.rid}"></td>
+                                    <td>
+                                        <div class="img-container">
+                                            <!-- 处理图片路径，添加默认图片 -->
+                                            <img height="100"
+                                                 th:src="${relics.pImage != null ? relics.pImage : '/images/default-relic.png'}"
+                                                 th:alt="${relics.relicsName}">
+                                        </div>
+                                    </td>
+                                    <td th:text="${relics.relicsName}"></td>
+                                    <td th:text="${relics.year}"></td>
+                                    <td class="detail-cell">
+                                        <span th:text="${relics.productDesc}"></span>
+                                        <span class="detail-tooltip" th:text="${relics.productDesc}"></span>
+                                    </td>
+<!--                                    <td th:text="${relics.type.typeName}"></td>-->
+                                    <!-- 新增空值判断：如果type为null，显示“未知类型” -->
+                                     <td th:text="${relics.type != null ? relics.type.typeName : '未知类型'}"></td>
+                                    <td>
+                                        <span th:class="|status-badge ${relics.no != null and relics.no ? 'status-active' : 'status-inactive'}|"
+                                              th:text="${relics.no != null and relics.no ? '展示中' : '已停止'}"></span>
+                                    </td>
+                                    <td class="text-center">
+                                        <a th:href="@{/backstage/relics/edit(rid=${relics.rid})}"
+                                           class="btn bg-olive btn-xs btn-operation" title="修改">
+                                            <i class="fa fa-edit"></i> 修改
+                                        </a>
+                                        <a th:href="@{/backstage/relics/updateStatus(rid=${relics.rid})}" class="btn bg-gray btn-xs btn-operation" title="切换状态">
+                                            <i class="fa fa-power-off"></i>
+                                            <span th:text="${relics.no != null and relics.no ? '停止' : '启动'}"></span>
+                                        </a>
+                                        <button type="button"
+                                                class="btn btn-danger btn-danger btn-xs btn-operation"
+                                                title="查看详情"
+                                                th:onclick="|showDetail(${relics.rid})|">
+                                            <i class="fa fa-eye"></i> 详情
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- 空状态处理 -->
+                                <tr th:if="${relicsPage.total == 0}">
+                                    <td colspan="8" class="text-center">暂无文物数据，请点击"新增文物"添加</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!--数据列表/-->
+                    </div>
+                    <!-- 数据表格 /-->
+                </div>
+                <!-- .box-footer-->
+                <div class="box-footer">
+                    <div class="pull-left">
+                        <div class="form-group form-inline">
+                            总共 <span th:text="${relicsPage.pages}"></span> 页，共 <span th:text="${relicsPage.total}"></span> 条数据
+                        </div>
+                    </div>
+                    <div class="box-tools pull-right">
+                        <ul class="pagination"></ul>
+                    </div>
+                </div>
+                <!-- /.box-footer-->
+            </div>
+        </section>
+        <!-- 正文区域 /-->
+    </div>
+    <!-- 底部导航 -->
+    <footer th:replace="~{/backstage/common_footer::footer}"></footer>
+</div>
+
+<!-- 详情模态框 -->
+<div class="modal fade" id="detailModal" tabindex="-1" role="dialog" aria-labelledby="detailModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="detailModalLabel">文物详情</h4>
+            </div>
+            <div class="modal-body" id="modalContent">
+                <!-- 详情物详情详情内容将通过JS动态加载 -->
+                <div class="text-center"><i class="fa fa-spinner fa-spin fa-2x"></i> 加载中...</div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">关闭</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    $(function () {
+        var currentPage = [[${relicsPage.current}]]; // 当前页
+        var pages = [[${relicsPage.pages}]]; // 总页数
+        var contextPath = [[${#servletContext.contextPath}]]; // 项目绝对路径
+
+        // 分页插件
+        $('.pagination').bootstrapPaginator({
+            bootstrapMajorVersion: 3, // bootstrap版本
+            currentPage: currentPage, // 当前页
+            totalPages: pages, // 总页数
+            numberOfPages: 5, // 最多显示多少页
+            itemTexts: function (type, page, current) {
+                switch (type) {
+                    case "first":
+                        return "首页";
+                    case "prev":
+                        return "上一页";
+                    case "next":
+                        return "下一页";
+                    case "last":
+                        return "末页";
+                    case "page":
+                        return page;
+                }
+            },
+            onPageClicked: function (event, originalEvent, type, page) { // 点击页码执行的方法
+                location.href = contextPath + "/backstage/relics/all?page=" + page;
+            }
+        });
+
+        // 全选/取消全选
+        $('#checkAll').click(function() {
+            var checked = $(this).prop('checked');
+            $('input[name="ids"]').prop('checked', checked);
+        });
+
+        // 图片错误处理
+        $('img').on('error', function() {
+            $(this).attr('src', '/images/default-relic.png');
+        });
+    });
+
+    // 查看详情
+    function showDetail(rid) {
+        var contextPath = [[${#servletContext.contextPath}]];
+        $('#modalContent').html('<div class="text-center"><i class="fa fa-spinner fa-spin fa-2x"></i> 加载中...</div>');
+
+        // 异步加载详情
+        $.get(contextPath + '/backstage/relics/detail/' + rid, function(data) {
+            $('#modalContent').html(data);
+        }).fail(function() {
+            $('#modalContent').html('<div class="text-center text-danger">加载失败，请重试</div>');
+        });
+
+        $('#detailModal').modal('show');
+    }
+</script>
+</body>
+</html>

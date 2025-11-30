@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>备份记录</title>
+  <th:block th:replace="~{/backstage/common_resources::common_css}"></th:block>
+  <th:block th:replace="~{/backstage/common_resources::common_js}"></th:block>
+</head>
+<body class="hold-transition skin-purple sidebar-mini">
+<header th:replace="~{/backstage/common_header::header}"></header>
+<aside th:replace="~{/backstage/common_aside::aside}"></aside>
+<div class="wrapper">
+  <div class="content-wrapper">
+    <!-- 内容头部 -->
+    <section class="content-header">
+      <h1>
+        系统运维
+        <small>备份记录</small>
+      </h1>
+      <ol class="breadcrumb">
+        <li><a href="@{/backstage/index}"><i class="fa fa-dashboard"></i> 首页</a></li>
+        <li class="active">备份记录</li>
+      </ol>
+    </section>
+    <!-- 内容头部 /-->
+
+    <!-- 正文区域 -->
+    <section class="content">
+      <div class="box box-primary">
+        <div class="box-header with-border">
+          <h3 class="box-title">备份记录列表</h3>
+        </div>
+
+        <div class="box-body">
+          <!-- 备份操作按钮 -->
+          <div class="row">
+            <div class="col-md-12">
+              <button class="btn btn-success" onclick="startBackup()">开始备份</button>
+            </div>
+          </div>
+
+          <!-- 数据表格 -->
+          <div class="table-box">
+            <table id="dataList" class="table table-bordered table-striped table-hover dataTable">
+              <thead>
+              <tr>
+                <th>文件名</th>
+                <th>文件大小</th>
+                <th>备份类型</th>
+                <th>状态</th>
+                <th>创建时间</th>
+                <th>完成时间</th>
+                <th>操作</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr th:each="record:${backupPage.records}">
+                <td th:text="${record.fileName}"></td>
+                <td th:text="${record.fileSize != null ? record.fileSize + ' bytes' : '-'}"></td>
+                <td th:text="${record.backupType}"></td>
+                <td>
+                  <span th:if="${record.status == 0}" class="label label-warning">备份中</span>
+                  <span th:if="${record.status == 1}" class="label label-success">成功</span>
+                  <span th:if="${record.status == 2}" class="label label-danger">失败</span>
+                </td>
+                <td th:text="${#temporals.format(record.createTime, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                <td th:text="${record.finishTime != null ? #temporals.format(record.finishTime, 'yyyy-MM-dd HH:mm:ss') : '-'}"></td>
+                <td>
+<!-- backup_record.html -->
+<a th:if="${record.status == 1}" th:href="${record.filePath}" class="btn btn-info btn-xs" download>下载</a>
+
+                  <a th:onclick="|deleteRecord(${record.id})|" class="btn btn-danger btn-xs">删除</a>
+                </td>
+              </tr>
+              </tbody>
+            </table>
+            <!--数据列表/-->
+          </div>
+          <!-- 数据表格 /-->
+        </div>
+        <!-- /.box-body -->
+
+        <!-- .box-footer-->
+        <div class="box-footer">
+          <div class="pull-left">
+            <div class="form-group form-inline">
+              总共<span th:text="${backupPage.pages}"></span>页，
+              共<span th:text="${backupPage.total}"></span>条数据。
+            </div>
+          </div>
+          <div class="box-tools pull-right">
+            <ul class="pagination"></ul>
+          </div>
+        </div>
+        <!-- /.box-footer-->
+      </div>
+    </section>
+    <!-- 正文区域 /-->
+  </div>
+</div>
+<footer th:replace="~{/backstage/common_footer::footer}"></footer>
+
+<script th:inline="javascript">
+  // 开始备份
+  function startBackup() {
+    if (confirm('确定要开始备份吗？')) {
+      $.ajax({
+        url: '/backstage/backup/start',
+        type: 'POST',
+        success: function(result) {
+          if (result.success) {
+            alert('备份任务已启动');
+            location.reload();
+          } else {
+            alert('备份启动失败: ' + result.message);
+          }
+        },
+        error: function() {
+          alert('备份启动失败，请稍后重试');
+        }
+      });
+    }
+  }
+
+  // 删除备份记录
+  function deleteRecord(id) {
+    if (confirm('确定要删除这条备份记录吗？')) {
+      $.ajax({
+        url: '/backstage/backup/delete/' + id,
+        type: 'DELETE',
+        success: function(result) {
+          if (result.success) {
+            alert('删除成功');
+            location.reload();
+          } else {
+            alert('删除失败: ' + result.message);
+          }
+        },
+        error: function() {
+          alert('删除失败，请稍后重试');
+        }
+      });
+    }
+  }
+
+  // 分页功能
+  var currentPage = [[${backupPage.current}]];
+  var pages = [[${backupPage.pages}]];
+  $(".pagination").bootstrapPaginator({
+    bootstrapMajorVersion: 3,
+    currentPage: currentPage,
+    totalPages: pages,
+    numberOfPages: 5,
+    itemTexts: function (type, page, current) {
+      switch (type) {
+        case "first":
+          return "首页";
+        case "prev":
+          return "上一页";
+        case "next":
+          return "下一页";
+        case "last":
+          return "末页";
+        case "page":
+          return page;
+      }
+    },
+    onPageClicked: function (event, originalEvent, type, page) {
+      location.href = "/backstage/backup/list?page=" + page;
+    }
+  })
+</script>
+</body>
+</html>

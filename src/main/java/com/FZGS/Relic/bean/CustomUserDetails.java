@@ -4,7 +4,9 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
-
+/**
+ * 自定义用户详情类
+ */
 public class CustomUserDetails implements UserDetails {
     private Long id;
     private String username;

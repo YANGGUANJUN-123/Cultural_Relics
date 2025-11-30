@@ -6,7 +6,9 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import lombok.Data;
 
 import java.time.LocalDateTime;
-
+/**
+ * 文物实体类
+ */
 @Data
 
 public class Relics {

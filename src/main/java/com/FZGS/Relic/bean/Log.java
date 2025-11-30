@@ -3,7 +3,9 @@ package com.FZGS.Relic.bean;
 import lombok.Data;
 
 import java.util.Date;
-
+/**
+ * 日志实体类
+ */
 @Data
 public class Log {
     private String url; //访问的路径

@@ -1,4 +1,4 @@
-// StorageRoomController.java
+
 package com.FZGS.Relic.controller.backstage;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
@@ -13,7 +13,9 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
-
+/**
+ * 库房管理控制器
+ */
 @Controller
 @RequestMapping("/backstage/storage")
 public class StorageRoomController {

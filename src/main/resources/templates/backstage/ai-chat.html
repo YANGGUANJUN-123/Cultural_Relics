@@ -5,6 +5,73 @@
   <title>AI 助手</title>
   <th:block th:replace="/backstage/common_resources::common_css"></th:block>
   <th:block th:replace="/backstage/common_resources::common_js"></th:block>
+  <style>
+    .chat-container {
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    
+    #chatHistory {
+      height: 400px;
+      overflow-y: auto;
+      margin-bottom: 20px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      background-color: #fafafa;
+    }
+    
+    .message {
+      padding: 10px 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      max-width: 85%;
+      word-wrap: break-word;
+    }
+    
+    .user-message {
+      background-color: #e3f2fd;
+      margin-left: auto;
+      text-align: right;
+    }
+    
+    .ai-message {
+      background-color: #f5f5f5;
+      margin-right: auto;
+    }
+    
+    .input-area {
+      display: flex;
+      gap: 10px;
+    }
+    
+    #question {
+      flex: 1;
+    }
+    
+    .typing-indicator {
+      display: inline-block;
+    }
+    
+    .typing-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #9E9E9E;
+      margin: 0 2px;
+      animation: typing 1.4s infinite ease-in-out;
+    }
+    
+    .typing-dot:nth-child(1) { animation-delay: 0s; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    
+    @keyframes typing {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-5px); }
+    }
+  </style>
 </head>
 <body class="hold-transition skin-purple sidebar-mini">
 <header th:replace="~{/backstage/common_header::header}"></header>
@@ -33,16 +100,17 @@
         </div>
         <div class="box-body">
           <div class="chat-container">
-            <div id="chatHistory" style="height: 400px; overflow-y: auto; margin-bottom: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 5px;">
-              <div class="message ai-message" style="background-color: #f5f5f5; padding: 10px; margin: 10px 0; border-radius: 5px;">
+            <div id="chatHistory">
+              <div class="message ai-message">
                 <strong>AI助手:</strong> 您好！我是您的AI助手，请问有什么可以帮助您的吗？
               </div>
             </div>
-            <div class="input-group">
+            <div class="input-area">
               <input type="text" id="question" class="form-control" placeholder="请输入您的问题...">
-              <span class="input-group-btn">
-                                <button id="askButton" class="btn btn-primary">发送</button>
-                            </span>
+              <button id="askButton" class="btn btn-primary">发送</button>
+            </div>
+            <div style="margin-top: 10px; font-size: 0.9em; color: #757575;">
+              <i class="fa fa-info-circle"></i> 按 Enter 键快速发送，Shift + Enter 键换行
             </div>
           </div>
         </div>
@@ -55,61 +123,102 @@
 
 <script th:inline="javascript">
   $(document).ready(function() {
-    $('#askButton').click(function() {
-      const question = $('#question').val();
-      if (question.trim() === '') return;
-
+    // 添加消息到聊天记录
+    function addMessage(content, isUser) {
+      const messageClass = isUser ? 'user-message' : 'ai-message';
+      const sender = isUser ? '您' : 'AI助手';
+      
+      const messageElement = `
+        <div class="message ${messageClass}">
+          <strong>${sender}:</strong> ${content}
+        </div>
+      `;
+      
+      $('#chatHistory').append(messageElement);
+      $('#chatHistory').scrollTop($('#chatHistory')[0].scrollHeight);
+    }
+    
+    // 显示加载指示器
+    function showLoading() {
+      const loadingId = 'loading-' + Date.now();
+      const loadingElement = `
+        <div id="${loadingId}" class="message ai-message">
+          <strong>AI助手:</strong> 
+          <div class="typing-indicator">
+            正在思考中<span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </div>
+        </div>
+      `;
+      
+      $('#chatHistory').append(loadingElement);
+      $('#chatHistory').scrollTop($('#chatHistory')[0].scrollHeight);
+      return loadingId;
+    }
+    
+    // 发送问题函数
+    function sendQuestion() {
+      const question = $('#question').val().trim();
+      if (question === '') return;
+      
       // 显示用户问题
-      $('#chatHistory').append(
-              '<div class="message user-message" style="background-color: #e3f2fd; padding: 10px; margin: 10px 0; border-radius: 5px; text-align: right;">' +
-              '<strong>您:</strong> ' + question + '</div>'
-      );
-
+      addMessage(question, true);
+      
       // 清空输入框
       $('#question').val('');
-
+      
       // 显示加载提示
-      const loadingId = 'loading-' + Date.now();
-      $('#chatHistory').append(
-              '<div id="' + loadingId + '" class="message ai-message" style="background-color: #f5f5f5; padding: 10px; margin: 10px 0; border-radius: 5px;">' +
-              '<strong>AI助手:</strong> 正在思考中...</div>'
-      );
-
-      // 滚动到底部
-      $('#chatHistory').scrollTop($('#chatHistory')[0].scrollHeight);
-
+      const loadingId = showLoading();
+      
       // 发送请求到后端
       $.post('/ai/ask', {question: question}, function(data) {
         // 移除加载提示
         $('#' + loadingId).remove();
-
+        
         // 显示AI回答
-        $('#chatHistory').append(
-                '<div class="message ai-message" style="background-color: #f5f5f5; padding: 10px; margin: 10px 0; border-radius: 5px;">' +
-                '<strong>AI助手:</strong> ' + data.answer + '</div>'
-        );
-
-        // 滚动到底部
-        $('#chatHistory').scrollTop($('#chatHistory')[0].scrollHeight);
+        addMessage(data.answer, false);
       }).fail(function() {
         // 移除加载提示
         $('#' + loadingId).remove();
-
+        
         // 显示错误信息
-        $('#chatHistory').append(
-                '<div class="message ai-message" style="background-color: #f5f5f5; padding: 10px; margin: 10px 0; border-radius: 5px;">' +
-                '<strong>AI助手:</strong> 抱歉，处理您的问题时出现错误，请稍后重试。</div>'
-        );
-
-        // 滚动到底部
-        $('#chatHistory').scrollTop($('#chatHistory')[0].scrollHeight);
+        addMessage('抱歉，处理您的问题时出现错误，请稍后重试。', false);
       });
+    }
+    
+    // 点击发送按钮
+    $('#askButton').click(function() {
+      sendQuestion();
     });
-
-    // 回车键发送
-    $('#question').keypress(function(e) {
-      if (e.which === 13) {
-        $('#askButton').click();
+    
+    // 键盘事件处理
+    let isComposing = false;
+    
+    $('#question').on('compositionstart', function() {
+      isComposing = true;
+    });
+    
+    $('#question').on('compositionend', function() {
+      isComposing = false;
+    });
+    
+    $('#question').keydown(function(e) {
+      // Enter键发送（排除组合键和输入法状态）
+      if (e.keyCode === 13 && !e.shiftKey && !e.ctrlKey && !isComposing) {
+        e.preventDefault();
+        sendQuestion();
+      }
+      
+      // Shift+Enter换行
+      if (e.keyCode === 13 && e.shiftKey) {
+        e.preventDefault();
+        const cursorPos = this.selectionStart;
+        const textBefore = $(this).val().substring(0, cursorPos);
+        const textAfter = $(this).val().substring(cursorPos);
+        $(this).val(textBefore + '\n' + textAfter);
+        this.selectionStart = cursorPos + 1;
+        this.selectionEnd = cursorPos + 1;
       }
     });
   });

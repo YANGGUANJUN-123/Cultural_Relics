@@ -1,4 +1,4 @@
-// SystemLogController.java
+
 package com.FZGS.Relic.controller.backstage;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
@@ -13,14 +13,18 @@ import org.springframework.web.bind.annotation.*;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-// SystemLogController.java
+/**
+ * 系统日志控制器
+ */
 @Controller
 @RequestMapping("/backstage/log")
 public class SystemLogController {
 
     @Autowired
     private SystemLogService systemLogService;
-
+/**
+ * 获取系统日志列表
+ */
     @GetMapping("/list")
     public String listLogs(Model model,
                            @RequestParam(defaultValue = "1") Integer page,
@@ -50,7 +54,9 @@ public class SystemLogController {
 
         return "backstage/system_log";
     }
-
+/**
+ * 删除系统日志记录
+ */
     @GetMapping("/delete/{id}")
     public String delete(@PathVariable Long id) {
         systemLogService.removeById(id);
@@ -71,7 +77,9 @@ public class SystemLogController {
         }
         return result;
     }
-    // SystemLogController.java
+/**
+ * 删除所有系统日志记录
+ */
 @PostMapping("/deleteAll")
 @ResponseBody
 public Map<String, Object> deleteAll() {

@@ -4,7 +4,9 @@ import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 
 import java.time.LocalDateTime;
-// RelicStorage.java
+/**
+ * 文物存放信息
+ */
 @Data
 @TableName("relic_storage")
 public class RelicStorage {

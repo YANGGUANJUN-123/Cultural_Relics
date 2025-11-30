@@ -11,15 +11,17 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
-
+/**
+ * @Description: 备份记录控制器
+ */
 @Controller
 @RequestMapping("/backstage/backup")
 public class BackupRecordController {
-
     @Autowired
     private BackupRecordService backupRecordService;
-
-  // BackupRecordController.java
+/**
+ * 获取备份记录列表
+ */
 @GetMapping("/list")
 public String list(Model model,
                    @RequestParam(defaultValue = "1") Integer page,
@@ -29,9 +31,9 @@ public String list(Model model,
     model.addAttribute("backupPage", backupPage);
     return "backstage/backup_record";
 }
-
-
-    // BackupRecordController.java
+/**
+ * 启动备份任务
+ */
 @PostMapping("/start")
 @ResponseBody
 public Map<String, Object> startBackup() {
@@ -47,7 +49,9 @@ public Map<String, Object> startBackup() {
     }
     return result;
 }
-
+/**
+ * 删除备份记录
+ */
 
     @DeleteMapping("/delete/{id}")
     @ResponseBody
