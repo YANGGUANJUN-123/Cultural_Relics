@@ -6,12 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>闽韵海峡一体文博云 - 登录</title>
     <!-- 引入外部资源 -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/icheck/1.0.2/skins/square/blue.css">
+<!--    <link rel="stylesheet" href="/backstage/plugins/iCheck/all.css">-->
+
+    <link rel="stylesheet" href="/backstage/plugins/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/backstage/plugins/iCheck/all.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/jquery@1.12.4/dist/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/icheck/1.0.2/icheck.min.js"></script>
+<!--    <script src="/backstage/plugins/jQuery/jquery-2.2.3.min.js"></script>-->
+    <script src="/backstage/plugins/jQuery/jquery-2.2.3.min.js"></script>
+    <script src="/backstage/plugins/iCheck/icheck.min.js"></script>
+    <script src="/backstage/plugins/bootstrap/js/bootstrap.min.js"></script>
+<!--    <script src="/backstage/plugins/iCheck/icheck.min.js"></script>-->
 
     <style>
         /* 全局样式重置与基础设置 */
@@ -163,9 +167,9 @@
         /* 图标样式优化 - 精确对齐+颜色调整 */
         .form-control-feedback {
             color: #aab8c8;
-            font-size: 18px;
+            font-size: 15px; /* 改为和输入框文字相同大小，实现对齐 */
             left: 15px;
-            top: 50% !important;
+            top: 70% !important;
             transform: translateY(-50%);
             transition: color 0.3s ease;
         }
@@ -273,7 +277,7 @@
         <div class="login-logo">
             <a href="all-admin-index.html">
                 <i class="fa-solid fa-book-open"></i>
-                <span><b>闽韵海峡一体</b>文博云</span>
+                <span><b>文物管理系统</b>AI</span>
             </a>
         </div>
 
@@ -282,11 +286,11 @@
         <form action="/backstage/admin/login" method="post" id="loginForm">
             <div class="form-group has-feedback">
                 <input type="text" name="username" class="form-control" placeholder="用户名" required>
-                <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                <span class="fas fa-user form-control-feedback"></span>
             </div>
             <div class="form-group has-feedback">
                 <input type="password" name="password" class="form-control" placeholder="密码" required>
-                <span class="glyphicon glyphicon-lock form-control-feedback"></span>
+                <span class="fas fa-lock form-control-feedback"></span>
             </div>
             <div class="row">
                 <div class="col-xs-12">

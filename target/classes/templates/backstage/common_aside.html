@@ -73,7 +73,7 @@
             </li>
 
             <!-- 文物管理添加权限控制 -->
-            <li class="treeview" id="business" sec:authorize="hasAnyAuthority('/type/all', '/relics/all')">
+            <li class="treeview" id="business" sec:authorize="hasAnyAuthority('/type/all', '/relics/all','/repair/list', '/analysis/data')">
                 <a href="#">
                     <i class="fa fa-cog"></i> <span>文物管理</span>
                     <span class="pull-right-container">
@@ -91,18 +91,6 @@
                             <i class="fa fa-circle-o"></i>文物资料
                         </a>
                     </li>
-                </ul>
-            </li>
-
-            <!-- 功能管理添加权限控制 -->
-            <li class="treeview" id="function" sec:authorize="hasAnyAuthority('/repair/list', '/analysis/data')">
-                <a href="#">
-                    <i class="fa fa-laptop"></i> <span>功能管理</span>
-                    <span class="pull-right-container">
-                        <i class="fa fa-angle-left pull-right"></i>
-                    </span>
-                </a>
-                <ul class="treeview-menu">
                     <li id="repairRecord" sec:authorize="hasAnyAuthority('/repair/list')">
                         <a href="/backstage/repair/list">
                             <i class="fa fa-circle-o"></i>文物修复记录
@@ -115,6 +103,28 @@
                     </li>
                 </ul>
             </li>
+
+            <!-- 功能管理添加权限控制 -->
+<!--            <li class="treeview" id="function" sec:authorize="hasAnyAuthority('/repair/list', '/analysis/data')">-->
+<!--                <a href="#">-->
+<!--                    <i class="fa fa-laptop"></i> <span>功能管理</span>-->
+<!--                    <span class="pull-right-container">-->
+<!--                        <i class="fa fa-angle-left pull-right"></i>-->
+<!--                    </span>-->
+<!--                </a>-->
+<!--                <ul class="treeview-menu">-->
+<!--                    <li id="repairRecord" sec:authorize="hasAnyAuthority('/repair/list')">-->
+<!--                        <a href="/backstage/repair/list">-->
+<!--                            <i class="fa fa-circle-o"></i>文物修复记录-->
+<!--                        </a>-->
+<!--                    </li>-->
+<!--                    <li id="dataAnalysis" sec:authorize="hasAnyAuthority('/analysis/data')">-->
+<!--                        <a href="/backstage/analysis/data">-->
+<!--                            <i class="fa fa-circle-o"></i>文物数据分析-->
+<!--                        </a>-->
+<!--                    </li>-->
+<!--                </ul>-->
+<!--            </li>-->
 
             <!-- 展览管理菜单添加权限控制 -->
             <li class="treeview" id="exhibitionManagement" sec:authorize="hasAnyAuthority('/exhibition/all', '/exhibition/list', '/exhibition/favorites')">
