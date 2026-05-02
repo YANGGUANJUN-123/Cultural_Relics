@@ -1,150 +1,3 @@
-<!--<!DOCTYPE html>-->
-<!--<html xmlns:th="http://www.thymeleaf.org">-->
-<!--<head>-->
-<!--  <title>新增文物</title>-->
-<!--  <th:block th:replace="/backstage/common_resources::common_css"></th:block>-->
-<!--  <th:block th:replace="/backstage/common_resources::common_js"></th:block>-->
-<!--</head>-->
-<!--<body class="hold-transition skin-purple sidebar-mini">-->
-<!--<header th:replace="~{/backstage/common_header::header}"></header>-->
-<!--<aside th:replace="~{/backstage/common_aside::aside}"></aside>-->
-<!--<div class="wrapper">-->
-<!--  <div class="content-wrapper">-->
-<!--    &lt;!&ndash; 内容头部 &ndash;&gt;-->
-<!--    <section class="content-header">-->
-<!--      <h1>-->
-<!--&lt;!&ndash;        文物管理&ndash;&gt;-->
-<!--        <small>新增文物</small>-->
-<!--      </h1>-->
-<!--      <ol class="breadcrumb">-->
-<!--        <li><a href="@{/backstage/index}"><i class="fa fa-dashboard"></i> 首页</a></li>-->
-<!--        <li><a href="@{/backstage/product/all}">文物管理</a></li>-->
-<!--        <li class="active">新增文物</li>-->
-<!--      </ol>-->
-<!--    </section>-->
-<!--    &lt;!&ndash; 内容头部 /&ndash;&gt;-->
-
-<!--    &lt;!&ndash; 正文区域 &ndash;&gt;-->
-<!--    <section class="content">-->
-<!--      <div class="row data-type">-->
-<!--        <div class="col-md-2 title" style="height: 110px">文物图片</div>-->
-
-
-<!--        <div class="col-md-8 data" style="height: 110px">-->
-<!--          <form id="uploadPImage" enctype="multipart/form-data">-->
-<!--            <input type="file" name="file" id="pImageFile">-->
-<!--          </form>-->
-<!--        </div>-->
-
-
-<!--        <script>-->
-<!--          $(function (){-->
-<!--            $("#pImageFile").change(function (){-->
-<!--              // 异步提交表单-->
-<!--              $("#uploadPImage").ajaxSubmit({-->
-<!--                url:"/backstage/relics/upload",-->
-<!--                type: "post",-->
-<!--                success:function (result){-->
-<!--                  // 上传成功后，图片回显到pImage上-->
-<!--                  $("#pImage").attr("src",result.data[0]);-->
-<!--                  // 上传成功后，图片地址放入产品表单的隐藏域中-->
-<!--                  $("#hiddenPImage").val(result.data[0]);-->
-<!--                }-->
-<!--              })-->
-<!--            })-->
-<!--          })-->
-<!--        </script>-->
-<!--        <div class="col-md-2 data" style="height: 110px">-->
-<!--          <img height="100" th:src="@{/backstage/img/no-img.png}" id="pImage">-->
-<!--        </div>-->
-<!--        <form th:action="@{/backstage/relics/add}" method="post">-->
-<!--          <input type="hidden" name="pImage" id="hiddenPImage">-->
-<!--          <div class="col-md-2 title">文物名称</div>-->
-<!--          <div class="col-md-4 data">-->
-<!--            <input type="text" class="form-control" placeholder="文物名称" name="relicsName">-->
-<!--          </div>-->
-<!--          <div class="col-md-2 title">文物类型</div>-->
-<!--          <div class="col-md-4 data">-->
-<!--            <input type="text" class="form-control" placeholder="文物类型" name="teid">-->
-
-<!--            &lt;!&ndash;            <select class="form-control" name="teid">&ndash;&gt;-->
-<!--&lt;!&ndash;              <option th:each="type:${typeList}"&ndash;&gt;-->
-<!--&lt;!&ndash;                      th:value="${type.teid}"&ndash;&gt;-->
-<!--&lt;!&ndash;                      th:text="${type.typeName}"></option>&ndash;&gt;-->
-<!--&lt;!&ndash;            </select>&ndash;&gt;-->
-<!--          </div>-->
-<!--          <div class="col-md-2 title">月份</div>-->
-<!--          <div class="col-md-4 data">-->
-<!--            <input type="text" class="form-control" placeholder="月份" name="year">-->
-<!--          </div>-->
-<!--&lt;!&ndash;          <div class="col-md-2 title">热线电话</div>&ndash;&gt;-->
-<!--&lt;!&ndash;          <div class="col-md-4 data">&ndash;&gt;-->
-<!--&lt;!&ndash;            <input type="text" class="form-control" placeholder="热线电话" name="hotline" value="">&ndash;&gt;-->
-<!--&lt;!&ndash;          </div>&ndash;&gt;-->
-<!--&lt;!&ndash;          <div class="col-md-2 title">状态</div>&ndash;&gt;-->
-<!--&lt;!&ndash;          <div class="col-md-4 data">&ndash;&gt;-->
-<!--&lt;!&ndash;            <select class="form-control" name="status">&ndash;&gt;-->
-<!--&lt;!&ndash;              <option value="true">开启</option>&ndash;&gt;-->
-<!--&lt;!&ndash;              <option value="false">关闭</option>&ndash;&gt;-->
-<!--&lt;!&ndash;            </select>&ndash;&gt;-->
-<!--&lt;!&ndash;          </div>&ndash;&gt;-->
-
-
-
-
-<!--          <div class="col-md-6 data"></div>-->
-<!--          <div class="col-md-2 title" style="height: 350px">文物详情</div>-->
-<!--          <div class="col-md-10 data" style="height: 350px">-->
-<!--            <div id="div1"></div>-->
-<!--            <textarea id="text1" name="productDesc" style="width:100%; height:200px;" hidden></textarea>-->
-<!--            <script>-->
-<!--              var E = window.wangEditor-->
-<!--              var editor = new E('#div1')-->
-<!--              var $text1 = $('#text1')-->
-<!--              editor.customConfig.onchange = function (html) {-->
-<!--                // 监控变化，同步更新到 textarea-->
-<!--                $text1.val(html)-->
-<!--              }-->
-<!--              // 自定义菜单配置-->
-<!--              editor.customConfig.menus = [-->
-<!--                'head',  // 标题-->
-<!--                'bold',  // 粗体-->
-<!--                'fontSize',  // 字号-->
-<!--                'fontName',  // 字体-->
-<!--                'italic',  // 斜体-->
-<!--                'underline',  // 下划线-->
-<!--                'foreColor',  // 文字颜色-->
-<!--                'backColor',  // 背景颜色-->
-<!--                'justify',  // 对齐方式-->
-<!--                'image',  // 插入图片-->
-<!--                'undo',  // 撤销-->
-<!--              ]-->
-<!--              // 配置上传图片服务器端地址-->
-<!--              editor.customConfig.uploadImgServer = '/backstage/product/upload';-->
-<!--              // 配置上传图片的参数名-->
-<!--              editor.customConfig.uploadFileName = 'file';-->
-<!--              editor.create()-->
-<!--              // 初始化 textarea 的值-->
-<!--              $text1.val(editor.txt.html())-->
-<!--            </script>-->
-<!--          </div>-->
-<!--          <div class="col-md-2 title"></div>-->
-<!--          <div class="col-md-10 data text-center">-->
-<!--            <button type="submit" class="btn bg-maroon">保存</button>-->
-<!--            <button type="button" class="btn bg-default" onclick="history.back(-1);">返回</button>-->
-<!--          </div>-->
-<!--        </form>-->
-
-
-
-<!--      </div>-->
-<!--    </section>-->
-<!--    &lt;!&ndash; 正文区域 /&ndash;&gt;-->
-<!--  </div>-->
-<!--</div>-->
-<!--<footer th:replace="~{/backstage/common_footer::footer}"></footer>-->
-<!--</body>-->
-<!--</html>-->
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -223,23 +76,20 @@
 <!--          </div>-->
           <div class="col-md-2 title">文物类型</div>
           <div class="col-md-4 data">
-            <select class="form-control" name="teid">
-              <option value="">请选择文物类型</option>
-              <!-- 循环加载所有类型（addPage接口已传递typeList到页面） -->
-              <option th:each="type:${typeList}"
-                      th:value="${type.teid}"
-                      th:text="${type.typeName}"></option>
-            </select>
+            <input type="number" class="form-control" placeholder="请输入文物类型编号" name="teid">
+            <small style="color: #999; font-size: 12px; margin-top: 5px; display: block;">
+              <i class="fa fa-info-circle"></i> 提示：请输入文物类型表中对应的类型编号（teid），可在文物类型管理中查看
+            </small>
           </div>
 <!--          <div class="col-md-2 title">月份</div>-->
 <!--          <div class="col-md-4 data">-->
 <!--            <input type="text" class="form-control" placeholder="月份" name="year">-->
 <!--          </div>-->
           <!-- relics_add.html 中，年份输入框 -->
-          <div class="col-md-2 title">月份</div>
+          <div class="col-md-2 title">年份</div>
           <div class="col-md-4 data">
             <!-- 修复：test→text -->
-            <input type="text" class="form-control" placeholder="月份" name="year">
+            <input type="text" class="form-control" placeholder="年份" name="year">
           </div>
           <div class="col-md-6 data"></div>
           <div class="col-md-2 title" style="height: 350px">文物详情</div>

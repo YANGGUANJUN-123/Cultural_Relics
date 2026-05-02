@@ -19,7 +19,8 @@ public class Relics {
 //    出土年份
     private String year;
 //    详情
-    private  String productDesc;
+    @TableField(value = "productDesc", typeHandler = org.apache.ibatis.type.StringTypeHandler.class)
+    private String productDesc;
 //    图片
     private String pImage;
 //    类型id

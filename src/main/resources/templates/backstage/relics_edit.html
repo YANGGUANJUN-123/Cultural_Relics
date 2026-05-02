@@ -65,24 +65,6 @@
                     </div>
                     <div class="col-md-2 title">文物类型</div>
                     <div class="col-md-4 data">
-<!--                        <select class="form-control" name="rid">-->
-<!--                            <option th:each="type:${typeList}"-->
-<!--                                    th:value="${type.rid}"-->
-<!--                                    th:text="${type.relicsName}"-->
-<!--                                    th:selected="${type.rid eq relics.rid}"></option>-->
-<!--                        </select>-->
-<!--                        <select class="form-control" name="teid">  &lt;!&ndash; 1. name改为teid（对应后端接收的类型ID字段） &ndash;&gt;-->
-<!--                            <option th:each="type:${typeList}"-->
-<!--                                    th:value="${type.teid}"  &lt;!&ndash; 2. type.rid改为type.teid（Type类的实际属性） &ndash;&gt;-->
-<!--                            th:text="${type.typeName}"  &lt;!&ndash; 3. type.relicsName改为type.typeName（Type类的实际属性） &ndash;&gt;-->
-<!--                            th:selected="${type.teid eq relics.teid}"></option>  &lt;!&ndash; 4. type.rid改为type.teid，relics.rid改为relics.teid &ndash;&gt;-->
-<!--                        </select>
--->
-<!--                        <select class="form-control" name="teid">-->
-<!--                            <option th:each="type:${typeList}"-->
-<!--                                    th:value="${type.teid}"-->
-<!--                                    th:text="${type.typeName}"th:selected="${type.teid eq relics.teid}"></option>-->
-<!--                        </select>-->
                         <select class="form-control" name="teid">
                             <option th:each="type:${typeList}"
                                     th:value="${type.teid}"
@@ -90,7 +72,7 @@
                                     th:selected="${type.teid eq relics.teid}"></option> <!-- 新增空格 -->
                         </select>
                     </div>
-                    <div class="col-md-2 title">月份</div>
+                    <div class="col-md-2 title">年份</div>
                     <div class="col-md-4 data">
                         <input type="test" class="form-control" th:value="${relics.year}" name="year">
                     </div>

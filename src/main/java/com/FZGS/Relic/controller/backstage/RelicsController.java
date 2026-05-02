@@ -95,10 +95,7 @@ public class RelicsController {
     }
     @RequestMapping("/addPage")
     public ModelAndView addPage() {
-        // 查询所有产品类别
-        List<Type> typeList = typeService.findAll();
         ModelAndView modelAndView = new ModelAndView();
-        modelAndView.addObject("typeList", typeList);
         modelAndView.setViewName("/backstage/relics_add");
         return modelAndView;
     }
