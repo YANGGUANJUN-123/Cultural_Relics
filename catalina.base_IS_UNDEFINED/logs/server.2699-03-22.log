@@ -1,0 +1,1108 @@
+16:33:36.581 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 36312 (D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master\target\classes started by 96548 in D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master)
+16:33:36.587 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+16:33:40.866 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8999 (http)
+16:33:40.867 [main] INFO  org.apache.catalina.core.AprLifecycleListener - Loaded Apache Tomcat Native library [1.3.1] using APR version [1.7.4].
+16:33:40.868 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true], UDS [true].
+16:33:40.868 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+16:33:40.875 [main] INFO  org.apache.catalina.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+16:33:40.884 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8999"]
+16:33:40.885 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+16:33:40.885 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+16:33:41.043 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+16:33:41.043 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 4371 ms
+16:33:44.882 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@661db63e, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@5cf2f5d6, org.springframework.security.web.context.SecurityContextPersistenceFilter@13c90c06, org.springframework.security.web.header.HeaderWriterFilter@3355168, org.springframework.web.filter.CorsFilter@429f0ca8, org.springframework.security.web.authentication.logout.LogoutFilter@55071497, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@10d98940, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@15f861ee, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@405d8a80, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@6b030101, org.springframework.security.web.session.SessionManagementFilter@580c17a0, org.springframework.security.web.access.ExceptionTranslationFilter@5611bba, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@71e7830a]
+16:33:45.600 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8999"]
+16:33:45.637 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8999 (http) with context path ''
+16:33:45.654 [main] INFO  com.FZGS.Relic.TravelApplication - Started TravelApplication in 9.745 seconds (JVM running for 11.503)
+16:34:10.092 [http-nio-8999-exec-2] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+16:34:10.096 [http-nio-8999-exec-2] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+16:34:10.103 [http-nio-8999-exec-2] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 6 ms
+16:34:19.169 [http-nio-8999-exec-5] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+16:34:20.099 [http-nio-8999-exec-5] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+16:34:22.554 [http-nio-8999-exec-5] WARN  org.apache.catalina.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [1,393] milliseconds.
+16:34:41.067 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 16:34:40 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=342, exceptionMessage=null)
+16:59:36.922 [http-nio-8999-exec-8] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 16:59:36 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=208, exceptionMessage=null)
+17:01:33.342 [http-nio-8999-exec-2] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:01:33 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=28, exceptionMessage=null)
+17:01:35.307 [http-nio-8999-exec-3] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:01:35 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=29, exceptionMessage=null)
+17:01:36.952 [http-nio-8999-exec-9] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:01:36 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=25, exceptionMessage=null)
+17:01:39.537 [http-nio-8999-exec-6] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:01:39 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=26, exceptionMessage=null)
+17:02:32.991 [http-nio-8999-exec-8] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:02:32 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=40, exceptionMessage=null)
+17:02:38.929 [http-nio-8999-exec-3] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:02:38 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=19, exceptionMessage=null)
+17:04:24.474 [http-nio-8999-exec-9] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/upload, visitTime=Sun Mar 22 17:04:24 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=45, exceptionMessage=null)
+17:04:35.287 [http-nio-8999-exec-4] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/upload, visitTime=Sun Mar 22 17:04:35 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=28, exceptionMessage=null)
+17:06:46.331 [http-nio-8999-exec-4] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:06:46 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=40, exceptionMessage=null)
+17:06:54.050 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+17:06:54.062 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+17:06:59.309 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 4292 (D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master\target\classes started by 96548 in D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master)
+17:06:59.314 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+17:07:00.903 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8999 (http)
+17:07:00.905 [main] INFO  org.apache.catalina.core.AprLifecycleListener - Loaded Apache Tomcat Native library [1.3.1] using APR version [1.7.4].
+17:07:00.906 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true], UDS [true].
+17:07:00.906 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+17:07:00.915 [main] INFO  org.apache.catalina.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+17:07:00.930 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8999"]
+17:07:00.931 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+17:07:00.931 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+17:07:01.123 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+17:07:01.123 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1728 ms
+17:07:04.547 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@60194904, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@4db6348b, org.springframework.security.web.context.SecurityContextPersistenceFilter@1d1cfe4, org.springframework.security.web.header.HeaderWriterFilter@10d98940, org.springframework.web.filter.CorsFilter@7742a276, org.springframework.security.web.authentication.logout.LogoutFilter@425b5fe2, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@3eec8583, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@5a51336a, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@48b2dbc4, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@1f48fa72, org.springframework.security.web.session.SessionManagementFilter@3212bfd, org.springframework.security.web.access.ExceptionTranslationFilter@48e74764, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@4b32465]
+17:07:04.977 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8999"]
+17:07:04.999 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8999 (http) with context path ''
+17:07:05.013 [main] INFO  com.FZGS.Relic.TravelApplication - Started TravelApplication in 6.151 seconds (JVM running for 7.365)
+17:07:27.221 [http-nio-8999-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+17:07:27.223 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+17:07:27.226 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+17:07:28.581 [http-nio-8999-exec-1] WARN  org.apache.catalina.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [1,252] milliseconds.
+17:07:33.065 [http-nio-8999-exec-7] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+17:07:34.370 [http-nio-8999-exec-7] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+17:07:38.616 [http-nio-8999-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:07:38 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=204, exceptionMessage=null)
+17:09:05.450 [http-nio-8999-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/upload, visitTime=Sun Mar 22 17:09:05 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=47, exceptionMessage=null)
+17:09:13.590 [http-nio-8999-exec-3] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/upload, visitTime=Sun Mar 22 17:09:13 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=22, exceptionMessage=null)
+17:10:34.318 [http-nio-8999-exec-4] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/add, visitTime=Sun Mar 22 17:10:34 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=210, exceptionMessage=
+### Error updating database.  Cause: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+### The error may exist in com/FZGS/Relic/mapper/RelicsMapper.java (best guess)
+### The error may involve com.FZGS.Relic.mapper.RelicsMapper.insert-Inline
+### The error occurred while setting parameters
+### SQL: INSERT INTO relics  ( relicsName, year, productDesc, pImage )  VALUES  ( ?, ?, ?, ? )
+### Cause: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+; Data truncation: Data too long for column 'productDesc' at row 1; nested exception is com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1)
+17:10:34.319 [http-nio-8999-exec-4] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/add, visitTime=Sun Mar 22 17:10:34 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=212, exceptionMessage=null)
+17:10:34.351 [http-nio-8999-exec-4] ERROR o.a.c.c.C.[.[localhost].[/].[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed; nested exception is org.springframework.dao.DataIntegrityViolationException: 
+### Error updating database.  Cause: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+### The error may exist in com/FZGS/Relic/mapper/RelicsMapper.java (best guess)
+### The error may involve com.FZGS.Relic.mapper.RelicsMapper.insert-Inline
+### The error occurred while setting parameters
+### SQL: INSERT INTO relics  ( relicsName, year, productDesc, pImage )  VALUES  ( ?, ?, ?, ? )
+### Cause: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+; Data truncation: Data too long for column 'productDesc' at row 1; nested exception is com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1] with root cause
+com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:104)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:916)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:354)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.ibatis.logging.jdbc.PreparedStatementLogger.invoke(PreparedStatementLogger.java:59)
+	at com.sun.proxy.$Proxy142.execute(Unknown Source)
+	at org.apache.ibatis.executor.statement.PreparedStatementHandler.update(PreparedStatementHandler.java:47)
+	at org.apache.ibatis.executor.statement.RoutingStatementHandler.update(RoutingStatementHandler.java:74)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.ibatis.plugin.Plugin.invoke(Plugin.java:64)
+	at com.sun.proxy.$Proxy140.update(Unknown Source)
+	at org.apache.ibatis.executor.SimpleExecutor.doUpdate(SimpleExecutor.java:50)
+	at org.apache.ibatis.executor.BaseExecutor.update(BaseExecutor.java:117)
+	at org.apache.ibatis.executor.CachingExecutor.update(CachingExecutor.java:76)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.ibatis.plugin.Invocation.proceed(Invocation.java:49)
+	at com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor.intercept(MybatisPlusInterceptor.java:106)
+	at org.apache.ibatis.plugin.Plugin.invoke(Plugin.java:62)
+	at com.sun.proxy.$Proxy138.update(Unknown Source)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.update(DefaultSqlSession.java:194)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.insert(DefaultSqlSession.java:181)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:427)
+	at com.sun.proxy.$Proxy74.insert(Unknown Source)
+	at org.mybatis.spring.SqlSessionTemplate.insert(SqlSessionTemplate.java:272)
+	at com.baomidou.mybatisplus.core.override.MybatisMapperMethod.execute(MybatisMapperMethod.java:59)
+	at com.baomidou.mybatisplus.core.override.MybatisMapperProxy$PlainMethodInvoker.invoke(MybatisMapperProxy.java:148)
+	at com.baomidou.mybatisplus.core.override.MybatisMapperProxy.invoke(MybatisMapperProxy.java:89)
+	at com.sun.proxy.$Proxy109.insert(Unknown Source)
+	at com.FZGS.Relic.service.RelicsService.add(RelicsService.java:38)
+	at com.FZGS.Relic.service.RelicsService$$FastClassBySpringCGLIB$$98fa5de0.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:218)
+	at org.springframework.aop.framework.CglibAopProxy.invokeMethod(CglibAopProxy.java:386)
+	at org.springframework.aop.framework.CglibAopProxy.access$000(CglibAopProxy.java:85)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:704)
+	at com.FZGS.Relic.service.RelicsService$$EnhancerBySpringCGLIB$$e3302ab1.add(<generated>)
+	at com.FZGS.Relic.controller.backstage.RelicsController.add(RelicsController.java:108)
+	at com.FZGS.Relic.controller.backstage.RelicsController$$FastClassBySpringCGLIB$$562b9da9.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:218)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.invokeJoinpoint(CglibAopProxy.java:793)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:89)
+	at com.FZGS.Relic.aop.LogAspect.around(LogAspect.java:42)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethodWithGivenArgs(AbstractAspectJAdvice.java:634)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethod(AbstractAspectJAdvice.java:624)
+	at org.springframework.aop.aspectj.AspectJAroundAdvice.invoke(AspectJAroundAdvice.java:72)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.aspectj.AspectJAfterThrowingAdvice.invoke(AspectJAfterThrowingAdvice.java:64)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.aspectj.AspectJAfterAdvice.invoke(AspectJAfterAdvice.java:49)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.framework.adapter.MethodBeforeAdviceInterceptor.invoke(MethodBeforeAdviceInterceptor.java:58)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:708)
+	at com.FZGS.Relic.controller.backstage.RelicsController$$EnhancerBySpringCGLIB$$1a123537.add(<generated>)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:895)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:808)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1067)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1006)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:909)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:681)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:764)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:227)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:327)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.invoke(FilterSecurityInterceptor.java:115)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.doFilter(FilterSecurityInterceptor.java:81)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:122)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:126)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:81)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:109)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:149)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:223)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:217)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:103)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:89)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.context.SecurityContextPersistenceFilter.doFilter(SecurityContextPersistenceFilter.java:112)
+	at org.springframework.security.web.context.SecurityContextPersistenceFilter.doFilter(SecurityContextPersistenceFilter.java:82)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:55)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:211)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:183)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:354)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:267)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:197)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:97)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:541)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:135)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:92)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:78)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:360)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:399)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:65)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:890)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1743)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:49)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+17:11:45.390 [http-nio-8999-exec-3] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:11:45 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=23, exceptionMessage=null)
+17:11:56.685 [http-nio-8999-exec-4] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/edit, visitTime=Sun Mar 22 17:11:56 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=38, exceptionMessage=null)
+17:12:00.580 [http-nio-8999-exec-6] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:12:00 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=27, exceptionMessage=null)
+17:12:05.642 [http-nio-8999-exec-8] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:12:05 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=25, exceptionMessage=null)
+17:15:54.042 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+17:15:54.062 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+17:16:00.759 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 34276 (D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master\target\classes started by 96548 in D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master)
+17:16:00.761 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+17:16:03.214 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8999 (http)
+17:16:03.216 [main] INFO  org.apache.catalina.core.AprLifecycleListener - Loaded Apache Tomcat Native library [1.3.1] using APR version [1.7.4].
+17:16:03.216 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true], UDS [true].
+17:16:03.216 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+17:16:03.224 [main] INFO  org.apache.catalina.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+17:16:03.234 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8999"]
+17:16:03.235 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+17:16:03.235 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+17:16:03.427 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+17:16:03.428 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2620 ms
+17:16:06.312 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@6cd7f381, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@7df3da0b, org.springframework.security.web.context.SecurityContextPersistenceFilter@6068ebb2, org.springframework.security.web.header.HeaderWriterFilter@27db45f, org.springframework.web.filter.CorsFilter@4e5d5ac1, org.springframework.security.web.authentication.logout.LogoutFilter@14590fe2, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@5922cff3, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@1ed9d173, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@1760e594, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@70777a65, org.springframework.security.web.session.SessionManagementFilter@1aeff8ca, org.springframework.security.web.access.ExceptionTranslationFilter@6728370a, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@778113f2]
+17:16:06.845 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8999"]
+17:16:06.906 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8999 (http) with context path ''
+17:16:06.942 [main] INFO  com.FZGS.Relic.TravelApplication - Started TravelApplication in 6.556 seconds (JVM running for 7.727)
+17:16:09.206 [http-nio-8999-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+17:16:09.208 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+17:16:09.211 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 3 ms
+17:16:10.801 [http-nio-8999-exec-1] WARN  org.apache.catalina.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [1,501] milliseconds.
+17:16:16.910 [http-nio-8999-exec-6] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+17:16:18.091 [http-nio-8999-exec-6] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+17:16:21.381 [http-nio-8999-exec-4] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:16:21 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=157, exceptionMessage=null)
+17:16:38.781 [http-nio-8999-exec-7] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/type/all, visitTime=Sun Mar 22 17:16:38 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=30, exceptionMessage=null)
+17:16:45.232 [http-nio-8999-exec-7] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:16:45 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=22, exceptionMessage=null)
+17:16:46.643 [http-nio-8999-exec-6] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/edit, visitTime=Sun Mar 22 17:16:46 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=24, exceptionMessage=null)
+17:16:50.536 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/type/all, visitTime=Sun Mar 22 17:16:50 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=27, exceptionMessage=null)
+17:16:53.907 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/type/all, visitTime=Sun Mar 22 17:16:53 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=35, exceptionMessage=null)
+17:16:55.107 [http-nio-8999-exec-3] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:16:55 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=22, exceptionMessage=null)
+17:19:24.350 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+17:19:24.361 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+17:19:30.649 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 28224 (D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master\target\classes started by 96548 in D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master)
+17:19:30.651 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+17:19:32.103 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8999 (http)
+17:19:32.104 [main] INFO  org.apache.catalina.core.AprLifecycleListener - Loaded Apache Tomcat Native library [1.3.1] using APR version [1.7.4].
+17:19:32.104 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true], UDS [true].
+17:19:32.104 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+17:19:32.109 [main] INFO  org.apache.catalina.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+17:19:32.117 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8999"]
+17:19:32.118 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+17:19:32.118 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+17:19:32.319 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+17:19:32.319 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1627 ms
+17:19:35.726 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@246df37b, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@2abedbbd, org.springframework.security.web.context.SecurityContextPersistenceFilter@344f9467, org.springframework.security.web.header.HeaderWriterFilter@7417ef4f, org.springframework.web.filter.CorsFilter@2c56eba5, org.springframework.security.web.authentication.logout.LogoutFilter@101c15ad, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@6068ebb2, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@222d9d4f, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@18d610e1, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@6231f77a, org.springframework.security.web.session.SessionManagementFilter@4fa8bebb, org.springframework.security.web.access.ExceptionTranslationFilter@280484c7, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@6c830ebd]
+17:19:36.135 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8999"]
+17:19:36.150 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8999 (http) with context path ''
+17:19:36.163 [main] INFO  com.FZGS.Relic.TravelApplication - Started TravelApplication in 5.853 seconds (JVM running for 7.064)
+17:19:47.455 [http-nio-8999-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+17:19:47.456 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+17:19:47.460 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 3 ms
+17:19:48.853 [http-nio-8999-exec-1] WARN  org.apache.catalina.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [1,262] milliseconds.
+17:19:53.358 [http-nio-8999-exec-9] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+17:19:54.396 [http-nio-8999-exec-9] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+17:19:57.732 [http-nio-8999-exec-6] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:19:57 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=176, exceptionMessage=null)
+17:20:40.858 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/add, visitTime=Sun Mar 22 17:20:40 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=88, exceptionMessage=null)
+17:20:40.980 [http-nio-8999-exec-8] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:20:40 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=48, exceptionMessage=null)
+17:20:46.468 [http-nio-8999-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/edit, visitTime=Sun Mar 22 17:20:46 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=18, exceptionMessage=null)
+17:20:50.081 [http-nio-8999-exec-7] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:20:50 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=32, exceptionMessage=null)
+17:22:00.231 [http-nio-8999-exec-6] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/detail/53, visitTime=Sun Mar 22 17:22:00 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=24, exceptionMessage=null)
+17:22:04.852 [http-nio-8999-exec-2] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/edit, visitTime=Sun Mar 22 17:22:04 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=24, exceptionMessage=null)
+17:22:13.217 [http-nio-8999-exec-8] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/upload, visitTime=Sun Mar 22 17:22:13 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=14, exceptionMessage=null)
+17:22:18.966 [http-nio-8999-exec-6] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/update, visitTime=Sun Mar 22 17:22:18 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=35, exceptionMessage=null)
+17:22:19.017 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:22:18 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=32, exceptionMessage=null)
+17:22:21.174 [http-nio-8999-exec-4] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/updateStatus, visitTime=Sun Mar 22 17:22:21 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=19, exceptionMessage=null)
+17:22:21.211 [http-nio-8999-exec-9] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:22:21 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=30, exceptionMessage=null)
+17:22:29.059 [http-nio-8999-exec-7] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/detail/53, visitTime=Sun Mar 22 17:22:29 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=15, exceptionMessage=null)
+17:23:22.341 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+17:23:22.353 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+17:23:27.011 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 22472 (D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master\target\classes started by 96548 in D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master)
+17:23:27.013 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+17:23:28.589 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8999 (http)
+17:23:28.590 [main] INFO  org.apache.catalina.core.AprLifecycleListener - Loaded Apache Tomcat Native library [1.3.1] using APR version [1.7.4].
+17:23:28.591 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true], UDS [true].
+17:23:28.591 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+17:23:28.596 [main] INFO  org.apache.catalina.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+17:23:28.605 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8999"]
+17:23:28.605 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+17:23:28.605 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+17:23:28.735 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+17:23:28.736 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1687 ms
+17:23:32.448 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@30c8c6ab, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@bcfe29c, org.springframework.security.web.context.SecurityContextPersistenceFilter@2404abe2, org.springframework.security.web.header.HeaderWriterFilter@3b30eec5, org.springframework.web.filter.CorsFilter@37f71c05, org.springframework.security.web.authentication.logout.LogoutFilter@779228dc, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@1f7336b2, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@7bc2bb58, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@6a4a2090, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@5bd3ca3c, org.springframework.security.web.session.SessionManagementFilter@3d71e10b, org.springframework.security.web.access.ExceptionTranslationFilter@25fa6889, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@42211e04]
+17:23:32.866 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8999"]
+17:23:32.891 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8999 (http) with context path ''
+17:23:32.914 [main] INFO  com.FZGS.Relic.TravelApplication - Started TravelApplication in 6.241 seconds (JVM running for 7.671)
+17:24:05.663 [http-nio-8999-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+17:24:05.664 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+17:24:05.666 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+17:24:07.006 [http-nio-8999-exec-1] WARN  org.apache.catalina.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [1,259] milliseconds.
+17:24:11.310 [http-nio-8999-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+17:24:12.444 [http-nio-8999-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+17:24:20.447 [http-nio-8999-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:24:20 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=172, exceptionMessage=null)
+17:24:38.403 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+17:24:38.426 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+17:24:46.670 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 30156 (D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master\target\classes started by 96548 in D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master)
+17:24:46.674 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+17:24:48.787 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8999 (http)
+17:24:48.788 [main] INFO  org.apache.catalina.core.AprLifecycleListener - Loaded Apache Tomcat Native library [1.3.1] using APR version [1.7.4].
+17:24:48.788 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true], UDS [true].
+17:24:48.788 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+17:24:48.793 [main] INFO  org.apache.catalina.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+17:24:48.802 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8999"]
+17:24:48.803 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+17:24:48.803 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+17:24:48.977 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+17:24:48.978 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2207 ms
+17:24:52.608 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@15914bb5, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@7b332b23, org.springframework.security.web.context.SecurityContextPersistenceFilter@283baa39, org.springframework.security.web.header.HeaderWriterFilter@ac4e690, org.springframework.web.filter.CorsFilter@66a472b9, org.springframework.security.web.authentication.logout.LogoutFilter@7e50eeb9, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@34cb0e49, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@2830315f, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@338d47b, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@428eb3d5, org.springframework.security.web.session.SessionManagementFilter@365bfc5f, org.springframework.security.web.access.ExceptionTranslationFilter@4a4b288a, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@6ba0ee4a]
+17:24:53.100 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8999"]
+17:24:53.128 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8999 (http) with context path ''
+17:24:53.147 [main] INFO  com.FZGS.Relic.TravelApplication - Started TravelApplication in 7.006 seconds (JVM running for 8.898)
+17:25:23.657 [http-nio-8999-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+17:25:23.659 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+17:25:23.660 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+17:25:25.116 [http-nio-8999-exec-1] WARN  org.apache.catalina.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [1,368] milliseconds.
+17:25:29.705 [http-nio-8999-exec-7] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+17:25:30.403 [http-nio-8999-exec-7] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+17:25:33.299 [http-nio-8999-exec-4] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:25:33 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=208, exceptionMessage=null)
+17:25:37.426 [http-nio-8999-exec-3] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:25:37 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=28, exceptionMessage=null)
+17:25:39.244 [http-nio-8999-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/edit, visitTime=Sun Mar 22 17:25:39 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=30, exceptionMessage=null)
+17:27:27.961 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+17:27:27.984 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+17:27:32.326 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 9192 (D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master\target\classes started by 96548 in D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master)
+17:27:32.328 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+17:27:33.918 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8999 (http)
+17:27:33.919 [main] INFO  org.apache.catalina.core.AprLifecycleListener - Loaded Apache Tomcat Native library [1.3.1] using APR version [1.7.4].
+17:27:33.921 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true], UDS [true].
+17:27:33.921 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+17:27:33.927 [main] INFO  org.apache.catalina.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+17:27:33.943 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8999"]
+17:27:33.944 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+17:27:33.944 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+17:27:34.120 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+17:27:34.121 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1741 ms
+17:27:37.719 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@319aa9ee, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@1d806de6, org.springframework.security.web.context.SecurityContextPersistenceFilter@4b32465, org.springframework.security.web.header.HeaderWriterFilter@1179fc8c, org.springframework.web.filter.CorsFilter@2b9d4b0, org.springframework.security.web.authentication.logout.LogoutFilter@6b9a1205, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@3c6bd624, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@66b6873f, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@503556cb, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@4f541e67, org.springframework.security.web.session.SessionManagementFilter@1760e594, org.springframework.security.web.access.ExceptionTranslationFilter@1ed9d173, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@6253e59a]
+17:27:38.320 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8999"]
+17:27:38.355 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8999 (http) with context path ''
+17:27:38.370 [main] INFO  com.FZGS.Relic.TravelApplication - Started TravelApplication in 6.397 seconds (JVM running for 7.578)
+17:27:57.060 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 20088 (D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master\target\classes started by 96548 in D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master)
+17:27:57.062 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+17:27:58.869 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8999 (http)
+17:27:58.872 [main] INFO  org.apache.catalina.core.AprLifecycleListener - Loaded Apache Tomcat Native library [1.3.1] using APR version [1.7.4].
+17:27:58.873 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true], UDS [true].
+17:27:58.873 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+17:27:58.880 [main] INFO  org.apache.catalina.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+17:27:58.888 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8999"]
+17:27:58.888 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+17:27:58.888 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+17:27:59.075 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+17:27:59.075 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1967 ms
+17:28:02.517 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@7ba1cdbe, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@48d5ca17, org.springframework.security.web.context.SecurityContextPersistenceFilter@ba562e0, org.springframework.security.web.header.HeaderWriterFilter@5f6e2ad9, org.springframework.web.filter.CorsFilter@226e07e7, org.springframework.security.web.authentication.logout.LogoutFilter@3eec8583, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@66e1b2a, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@4d8056bf, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@2a667f44, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@7c31e410, org.springframework.security.web.session.SessionManagementFilter@1cc9bd9b, org.springframework.security.web.access.ExceptionTranslationFilter@2729bb71, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@146f3d22]
+17:28:03.028 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8999"]
+17:28:03.045 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8999 (http) with context path ''
+17:28:03.056 [main] INFO  com.FZGS.Relic.TravelApplication - Started TravelApplication in 6.32 seconds (JVM running for 7.454)
+17:28:11.854 [http-nio-8999-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+17:28:11.855 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+17:28:11.860 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 3 ms
+17:28:13.082 [http-nio-8999-exec-1] WARN  org.apache.catalina.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [1,135] milliseconds.
+17:28:20.592 [http-nio-8999-exec-7] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+17:28:21.351 [http-nio-8999-exec-7] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+17:28:30.435 [http-nio-8999-exec-9] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:28:30 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=194, exceptionMessage=null)
+17:34:37.893 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+17:34:37.910 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+17:34:45.224 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 31636 (D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master\target\classes started by 96548 in D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master)
+17:34:45.226 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+17:34:47.452 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8999 (http)
+17:34:47.455 [main] INFO  org.apache.catalina.core.AprLifecycleListener - Loaded Apache Tomcat Native library [1.3.1] using APR version [1.7.4].
+17:34:47.456 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true], UDS [true].
+17:34:47.457 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+17:34:47.477 [main] INFO  org.apache.catalina.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+17:34:47.492 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8999"]
+17:34:47.492 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+17:34:47.493 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+17:34:48.017 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+17:34:48.018 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2746 ms
+17:34:51.494 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@79b8ecb, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@3722f39d, org.springframework.security.web.context.SecurityContextPersistenceFilter@48b2dbc4, org.springframework.security.web.header.HeaderWriterFilter@42211e04, org.springframework.web.filter.CorsFilter@4ec8d9b2, org.springframework.security.web.authentication.logout.LogoutFilter@517fbf62, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@65db548, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@53ba7997, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@cae2a97, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@57b63253, org.springframework.security.web.session.SessionManagementFilter@312a738d, org.springframework.security.web.access.ExceptionTranslationFilter@2f471037, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@503556cb]
+17:34:51.914 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8999"]
+17:34:51.934 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8999 (http) with context path ''
+17:34:51.948 [main] INFO  com.FZGS.Relic.TravelApplication - Started TravelApplication in 7.102 seconds (JVM running for 8.392)
+17:35:06.809 [http-nio-8999-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+17:35:06.812 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+17:35:06.820 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 6 ms
+17:35:08.172 [http-nio-8999-exec-1] WARN  org.apache.catalina.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [1,194] milliseconds.
+17:35:23.069 [http-nio-8999-exec-9] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+17:35:24.044 [http-nio-8999-exec-9] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+17:35:33.551 [http-nio-8999-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:35:33 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=217, exceptionMessage=null)
+17:40:01.924 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+17:40:01.940 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+17:40:09.211 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 22288 (D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master\target\classes started by 96548 in D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master)
+17:40:09.213 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+17:40:10.893 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8999 (http)
+17:40:10.895 [main] INFO  org.apache.catalina.core.AprLifecycleListener - Loaded Apache Tomcat Native library [1.3.1] using APR version [1.7.4].
+17:40:10.895 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true], UDS [true].
+17:40:10.895 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+17:40:10.902 [main] INFO  org.apache.catalina.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+17:40:10.916 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8999"]
+17:40:10.917 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+17:40:10.917 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+17:40:11.086 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+17:40:11.086 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1833 ms
+17:40:14.451 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@5ddb302, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@4b7ab7ab, org.springframework.security.web.context.SecurityContextPersistenceFilter@4070ace9, org.springframework.security.web.header.HeaderWriterFilter@29d3d0fb, org.springframework.web.filter.CorsFilter@cf9bd1e, org.springframework.security.web.authentication.logout.LogoutFilter@54defd69, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@531a716c, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@740c4868, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@61957d9c, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@39acd1f1, org.springframework.security.web.session.SessionManagementFilter@70f85235, org.springframework.security.web.access.ExceptionTranslationFilter@71039ce1, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@779228dc]
+17:40:14.944 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8999"]
+17:40:14.966 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8999 (http) with context path ''
+17:40:14.986 [main] INFO  com.FZGS.Relic.TravelApplication - Started TravelApplication in 6.103 seconds (JVM running for 7.321)
+17:40:25.424 [http-nio-8999-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+17:40:25.426 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+17:40:25.429 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 3 ms
+17:40:26.834 [http-nio-8999-exec-1] WARN  org.apache.catalina.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [1,261] milliseconds.
+17:40:31.518 [http-nio-8999-exec-5] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+17:40:32.578 [http-nio-8999-exec-5] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+17:40:36.454 [http-nio-8999-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:40:36 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=224, exceptionMessage=null)
+17:40:45.454 [http-nio-8999-exec-2] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/type/all, visitTime=Sun Mar 22 17:40:45 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=30, exceptionMessage=null)
+17:40:49.076 [http-nio-8999-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/type/all, visitTime=Sun Mar 22 17:40:49 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=29, exceptionMessage=null)
+17:40:51.168 [http-nio-8999-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/type/all, visitTime=Sun Mar 22 17:40:51 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=21, exceptionMessage=null)
+17:40:53.833 [http-nio-8999-exec-3] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:40:53 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=46, exceptionMessage=null)
+17:41:15.264 [http-nio-8999-exec-2] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/upload, visitTime=Sun Mar 22 17:41:15 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=37, exceptionMessage=null)
+17:42:36.331 [http-nio-8999-exec-6] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/add, visitTime=Sun Mar 22 17:42:36 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=206, exceptionMessage=
+### Error updating database.  Cause: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+### The error may exist in com/FZGS/Relic/mapper/RelicsMapper.java (best guess)
+### The error may involve com.FZGS.Relic.mapper.RelicsMapper.insert-Inline
+### The error occurred while setting parameters
+### SQL: INSERT INTO relics  ( relicsName, year, productDesc, pImage, teid )  VALUES  ( ?, ?, ?, ?, ? )
+### Cause: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+; Data truncation: Data too long for column 'productDesc' at row 1; nested exception is com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1)
+17:42:36.332 [http-nio-8999-exec-6] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/add, visitTime=Sun Mar 22 17:42:36 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=207, exceptionMessage=null)
+17:42:36.362 [http-nio-8999-exec-6] ERROR o.a.c.c.C.[.[localhost].[/].[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed; nested exception is org.springframework.dao.DataIntegrityViolationException: 
+### Error updating database.  Cause: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+### The error may exist in com/FZGS/Relic/mapper/RelicsMapper.java (best guess)
+### The error may involve com.FZGS.Relic.mapper.RelicsMapper.insert-Inline
+### The error occurred while setting parameters
+### SQL: INSERT INTO relics  ( relicsName, year, productDesc, pImage, teid )  VALUES  ( ?, ?, ?, ?, ? )
+### Cause: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+; Data truncation: Data too long for column 'productDesc' at row 1; nested exception is com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1] with root cause
+com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:104)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:916)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:354)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+	at jdk.internal.reflect.GeneratedMethodAccessor113.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.ibatis.logging.jdbc.PreparedStatementLogger.invoke(PreparedStatementLogger.java:59)
+	at com.sun.proxy.$Proxy142.execute(Unknown Source)
+	at org.apache.ibatis.executor.statement.PreparedStatementHandler.update(PreparedStatementHandler.java:47)
+	at org.apache.ibatis.executor.statement.RoutingStatementHandler.update(RoutingStatementHandler.java:74)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.ibatis.plugin.Plugin.invoke(Plugin.java:64)
+	at com.sun.proxy.$Proxy140.update(Unknown Source)
+	at org.apache.ibatis.executor.SimpleExecutor.doUpdate(SimpleExecutor.java:50)
+	at org.apache.ibatis.executor.BaseExecutor.update(BaseExecutor.java:117)
+	at org.apache.ibatis.executor.CachingExecutor.update(CachingExecutor.java:76)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.ibatis.plugin.Invocation.proceed(Invocation.java:49)
+	at com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor.intercept(MybatisPlusInterceptor.java:106)
+	at org.apache.ibatis.plugin.Plugin.invoke(Plugin.java:62)
+	at com.sun.proxy.$Proxy138.update(Unknown Source)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.update(DefaultSqlSession.java:194)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.insert(DefaultSqlSession.java:181)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:427)
+	at com.sun.proxy.$Proxy74.insert(Unknown Source)
+	at org.mybatis.spring.SqlSessionTemplate.insert(SqlSessionTemplate.java:272)
+	at com.baomidou.mybatisplus.core.override.MybatisMapperMethod.execute(MybatisMapperMethod.java:59)
+	at com.baomidou.mybatisplus.core.override.MybatisMapperProxy$PlainMethodInvoker.invoke(MybatisMapperProxy.java:148)
+	at com.baomidou.mybatisplus.core.override.MybatisMapperProxy.invoke(MybatisMapperProxy.java:89)
+	at com.sun.proxy.$Proxy109.insert(Unknown Source)
+	at com.FZGS.Relic.service.RelicsService.add(RelicsService.java:38)
+	at com.FZGS.Relic.service.RelicsService$$FastClassBySpringCGLIB$$98fa5de0.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:218)
+	at org.springframework.aop.framework.CglibAopProxy.invokeMethod(CglibAopProxy.java:386)
+	at org.springframework.aop.framework.CglibAopProxy.access$000(CglibAopProxy.java:85)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:704)
+	at com.FZGS.Relic.service.RelicsService$$EnhancerBySpringCGLIB$$379862db.add(<generated>)
+	at com.FZGS.Relic.controller.backstage.RelicsController.add(RelicsController.java:105)
+	at com.FZGS.Relic.controller.backstage.RelicsController$$FastClassBySpringCGLIB$$562b9da9.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:218)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.invokeJoinpoint(CglibAopProxy.java:793)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:89)
+	at com.FZGS.Relic.aop.LogAspect.around(LogAspect.java:42)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethodWithGivenArgs(AbstractAspectJAdvice.java:634)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethod(AbstractAspectJAdvice.java:624)
+	at org.springframework.aop.aspectj.AspectJAroundAdvice.invoke(AspectJAroundAdvice.java:72)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.aspectj.AspectJAfterThrowingAdvice.invoke(AspectJAfterThrowingAdvice.java:64)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.aspectj.AspectJAfterAdvice.invoke(AspectJAfterAdvice.java:49)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.framework.adapter.MethodBeforeAdviceInterceptor.invoke(MethodBeforeAdviceInterceptor.java:58)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:708)
+	at com.FZGS.Relic.controller.backstage.RelicsController$$EnhancerBySpringCGLIB$$83cd7db2.add(<generated>)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:895)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:808)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1067)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1006)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:909)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:681)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:764)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:227)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:327)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.invoke(FilterSecurityInterceptor.java:115)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.doFilter(FilterSecurityInterceptor.java:81)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:122)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:126)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:81)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:109)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:149)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:223)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:217)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:103)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:89)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.context.SecurityContextPersistenceFilter.doFilter(SecurityContextPersistenceFilter.java:112)
+	at org.springframework.security.web.context.SecurityContextPersistenceFilter.doFilter(SecurityContextPersistenceFilter.java:82)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:55)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:211)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:183)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:354)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:267)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:197)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:97)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:541)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:135)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:92)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:78)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:360)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:399)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:65)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:890)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1743)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:49)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+17:43:37.009 [http-nio-8999-exec-8] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/add, visitTime=Sun Mar 22 17:43:36 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=23, exceptionMessage=
+### Error updating database.  Cause: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+### The error may exist in com/FZGS/Relic/mapper/RelicsMapper.java (best guess)
+### The error may involve com.FZGS.Relic.mapper.RelicsMapper.insert-Inline
+### The error occurred while setting parameters
+### SQL: INSERT INTO relics  ( relicsName, year, productDesc, pImage, teid )  VALUES  ( ?, ?, ?, ?, ? )
+### Cause: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+; Data truncation: Data too long for column 'productDesc' at row 1; nested exception is com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1)
+17:43:37.009 [http-nio-8999-exec-8] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/add, visitTime=Sun Mar 22 17:43:36 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=24, exceptionMessage=null)
+17:43:37.011 [http-nio-8999-exec-8] ERROR o.a.c.c.C.[.[localhost].[/].[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed; nested exception is org.springframework.dao.DataIntegrityViolationException: 
+### Error updating database.  Cause: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+### The error may exist in com/FZGS/Relic/mapper/RelicsMapper.java (best guess)
+### The error may involve com.FZGS.Relic.mapper.RelicsMapper.insert-Inline
+### The error occurred while setting parameters
+### SQL: INSERT INTO relics  ( relicsName, year, productDesc, pImage, teid )  VALUES  ( ?, ?, ?, ?, ? )
+### Cause: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+; Data truncation: Data too long for column 'productDesc' at row 1; nested exception is com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1] with root cause
+com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:104)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:916)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:354)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+	at jdk.internal.reflect.GeneratedMethodAccessor113.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.ibatis.logging.jdbc.PreparedStatementLogger.invoke(PreparedStatementLogger.java:59)
+	at com.sun.proxy.$Proxy142.execute(Unknown Source)
+	at org.apache.ibatis.executor.statement.PreparedStatementHandler.update(PreparedStatementHandler.java:47)
+	at org.apache.ibatis.executor.statement.RoutingStatementHandler.update(RoutingStatementHandler.java:74)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.ibatis.plugin.Plugin.invoke(Plugin.java:64)
+	at com.sun.proxy.$Proxy140.update(Unknown Source)
+	at org.apache.ibatis.executor.SimpleExecutor.doUpdate(SimpleExecutor.java:50)
+	at org.apache.ibatis.executor.BaseExecutor.update(BaseExecutor.java:117)
+	at org.apache.ibatis.executor.CachingExecutor.update(CachingExecutor.java:76)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.ibatis.plugin.Invocation.proceed(Invocation.java:49)
+	at com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor.intercept(MybatisPlusInterceptor.java:106)
+	at org.apache.ibatis.plugin.Plugin.invoke(Plugin.java:62)
+	at com.sun.proxy.$Proxy138.update(Unknown Source)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.update(DefaultSqlSession.java:194)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.insert(DefaultSqlSession.java:181)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:427)
+	at com.sun.proxy.$Proxy74.insert(Unknown Source)
+	at org.mybatis.spring.SqlSessionTemplate.insert(SqlSessionTemplate.java:272)
+	at com.baomidou.mybatisplus.core.override.MybatisMapperMethod.execute(MybatisMapperMethod.java:59)
+	at com.baomidou.mybatisplus.core.override.MybatisMapperProxy$PlainMethodInvoker.invoke(MybatisMapperProxy.java:148)
+	at com.baomidou.mybatisplus.core.override.MybatisMapperProxy.invoke(MybatisMapperProxy.java:89)
+	at com.sun.proxy.$Proxy109.insert(Unknown Source)
+	at com.FZGS.Relic.service.RelicsService.add(RelicsService.java:38)
+	at com.FZGS.Relic.service.RelicsService$$FastClassBySpringCGLIB$$98fa5de0.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:218)
+	at org.springframework.aop.framework.CglibAopProxy.invokeMethod(CglibAopProxy.java:386)
+	at org.springframework.aop.framework.CglibAopProxy.access$000(CglibAopProxy.java:85)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:704)
+	at com.FZGS.Relic.service.RelicsService$$EnhancerBySpringCGLIB$$379862db.add(<generated>)
+	at com.FZGS.Relic.controller.backstage.RelicsController.add(RelicsController.java:105)
+	at com.FZGS.Relic.controller.backstage.RelicsController$$FastClassBySpringCGLIB$$562b9da9.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:218)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.invokeJoinpoint(CglibAopProxy.java:793)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:89)
+	at com.FZGS.Relic.aop.LogAspect.around(LogAspect.java:42)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethodWithGivenArgs(AbstractAspectJAdvice.java:634)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethod(AbstractAspectJAdvice.java:624)
+	at org.springframework.aop.aspectj.AspectJAroundAdvice.invoke(AspectJAroundAdvice.java:72)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.aspectj.AspectJAfterThrowingAdvice.invoke(AspectJAfterThrowingAdvice.java:64)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.aspectj.AspectJAfterAdvice.invoke(AspectJAfterAdvice.java:49)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.framework.adapter.MethodBeforeAdviceInterceptor.invoke(MethodBeforeAdviceInterceptor.java:58)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:708)
+	at com.FZGS.Relic.controller.backstage.RelicsController$$EnhancerBySpringCGLIB$$83cd7db2.add(<generated>)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:895)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:808)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1067)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1006)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:909)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:681)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:764)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:227)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:327)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.invoke(FilterSecurityInterceptor.java:115)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.doFilter(FilterSecurityInterceptor.java:81)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:122)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:126)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:81)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:109)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:149)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:223)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:217)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:103)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:89)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.context.SecurityContextPersistenceFilter.doFilter(SecurityContextPersistenceFilter.java:112)
+	at org.springframework.security.web.context.SecurityContextPersistenceFilter.doFilter(SecurityContextPersistenceFilter.java:82)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:55)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:211)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:183)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:354)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:267)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:197)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:97)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:541)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:135)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:92)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:78)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:360)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:399)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:65)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:890)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1743)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:49)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+17:45:19.946 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/add, visitTime=Sun Mar 22 17:45:19 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=22, exceptionMessage=
+### Error updating database.  Cause: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+### The error may exist in com/FZGS/Relic/mapper/RelicsMapper.java (best guess)
+### The error may involve com.FZGS.Relic.mapper.RelicsMapper.insert-Inline
+### The error occurred while setting parameters
+### SQL: INSERT INTO relics  ( relicsName, year, productDesc, pImage, teid )  VALUES  ( ?, ?, ?, ?, ? )
+### Cause: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+; Data truncation: Data too long for column 'productDesc' at row 1; nested exception is com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1)
+17:45:19.947 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/add, visitTime=Sun Mar 22 17:45:19 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=23, exceptionMessage=null)
+17:45:19.949 [http-nio-8999-exec-10] ERROR o.a.c.c.C.[.[localhost].[/].[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed; nested exception is org.springframework.dao.DataIntegrityViolationException: 
+### Error updating database.  Cause: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+### The error may exist in com/FZGS/Relic/mapper/RelicsMapper.java (best guess)
+### The error may involve com.FZGS.Relic.mapper.RelicsMapper.insert-Inline
+### The error occurred while setting parameters
+### SQL: INSERT INTO relics  ( relicsName, year, productDesc, pImage, teid )  VALUES  ( ?, ?, ?, ?, ? )
+### Cause: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+; Data truncation: Data too long for column 'productDesc' at row 1; nested exception is com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1] with root cause
+com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'productDesc' at row 1
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:104)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:916)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:354)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+	at jdk.internal.reflect.GeneratedMethodAccessor113.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.ibatis.logging.jdbc.PreparedStatementLogger.invoke(PreparedStatementLogger.java:59)
+	at com.sun.proxy.$Proxy142.execute(Unknown Source)
+	at org.apache.ibatis.executor.statement.PreparedStatementHandler.update(PreparedStatementHandler.java:47)
+	at org.apache.ibatis.executor.statement.RoutingStatementHandler.update(RoutingStatementHandler.java:74)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.ibatis.plugin.Plugin.invoke(Plugin.java:64)
+	at com.sun.proxy.$Proxy140.update(Unknown Source)
+	at org.apache.ibatis.executor.SimpleExecutor.doUpdate(SimpleExecutor.java:50)
+	at org.apache.ibatis.executor.BaseExecutor.update(BaseExecutor.java:117)
+	at org.apache.ibatis.executor.CachingExecutor.update(CachingExecutor.java:76)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.apache.ibatis.plugin.Invocation.proceed(Invocation.java:49)
+	at com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor.intercept(MybatisPlusInterceptor.java:106)
+	at org.apache.ibatis.plugin.Plugin.invoke(Plugin.java:62)
+	at com.sun.proxy.$Proxy138.update(Unknown Source)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.update(DefaultSqlSession.java:194)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.insert(DefaultSqlSession.java:181)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:427)
+	at com.sun.proxy.$Proxy74.insert(Unknown Source)
+	at org.mybatis.spring.SqlSessionTemplate.insert(SqlSessionTemplate.java:272)
+	at com.baomidou.mybatisplus.core.override.MybatisMapperMethod.execute(MybatisMapperMethod.java:59)
+	at com.baomidou.mybatisplus.core.override.MybatisMapperProxy$PlainMethodInvoker.invoke(MybatisMapperProxy.java:148)
+	at com.baomidou.mybatisplus.core.override.MybatisMapperProxy.invoke(MybatisMapperProxy.java:89)
+	at com.sun.proxy.$Proxy109.insert(Unknown Source)
+	at com.FZGS.Relic.service.RelicsService.add(RelicsService.java:38)
+	at com.FZGS.Relic.service.RelicsService$$FastClassBySpringCGLIB$$98fa5de0.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:218)
+	at org.springframework.aop.framework.CglibAopProxy.invokeMethod(CglibAopProxy.java:386)
+	at org.springframework.aop.framework.CglibAopProxy.access$000(CglibAopProxy.java:85)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:704)
+	at com.FZGS.Relic.service.RelicsService$$EnhancerBySpringCGLIB$$379862db.add(<generated>)
+	at com.FZGS.Relic.controller.backstage.RelicsController.add(RelicsController.java:105)
+	at com.FZGS.Relic.controller.backstage.RelicsController$$FastClassBySpringCGLIB$$562b9da9.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:218)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.invokeJoinpoint(CglibAopProxy.java:793)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:89)
+	at com.FZGS.Relic.aop.LogAspect.around(LogAspect.java:42)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethodWithGivenArgs(AbstractAspectJAdvice.java:634)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethod(AbstractAspectJAdvice.java:624)
+	at org.springframework.aop.aspectj.AspectJAroundAdvice.invoke(AspectJAroundAdvice.java:72)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.aspectj.AspectJAfterThrowingAdvice.invoke(AspectJAfterThrowingAdvice.java:64)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.aspectj.AspectJAfterAdvice.invoke(AspectJAfterAdvice.java:49)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.framework.adapter.MethodBeforeAdviceInterceptor.invoke(MethodBeforeAdviceInterceptor.java:58)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:763)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:708)
+	at com.FZGS.Relic.controller.backstage.RelicsController$$EnhancerBySpringCGLIB$$83cd7db2.add(<generated>)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:895)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:808)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1067)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1006)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:909)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:681)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:764)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:227)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:327)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.invoke(FilterSecurityInterceptor.java:115)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.doFilter(FilterSecurityInterceptor.java:81)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:122)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:126)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:81)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:109)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:149)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:223)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:217)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:103)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:89)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.context.SecurityContextPersistenceFilter.doFilter(SecurityContextPersistenceFilter.java:112)
+	at org.springframework.security.web.context.SecurityContextPersistenceFilter.doFilter(SecurityContextPersistenceFilter.java:82)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:55)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:336)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:211)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:183)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:354)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:267)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:197)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:97)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:541)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:135)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:92)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:78)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:360)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:399)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:65)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:890)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1743)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:49)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+17:45:37.000 [http-nio-8999-exec-9] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:45:36 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=41, exceptionMessage=null)
+17:45:44.919 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/upload, visitTime=Sun Mar 22 17:45:44 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=30, exceptionMessage=null)
+17:47:30.681 [http-nio-8999-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/add, visitTime=Sun Mar 22 17:47:30 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=48, exceptionMessage=null)
+17:47:30.778 [http-nio-8999-exec-2] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:47:30 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=44, exceptionMessage=null)
+17:47:34.106 [http-nio-8999-exec-4] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/edit, visitTime=Sun Mar 22 17:47:34 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=14, exceptionMessage=null)
+17:47:37.122 [http-nio-8999-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:47:37 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=22, exceptionMessage=null)
+17:47:51.695 [http-nio-8999-exec-8] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Sun Mar 22 17:47:51 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=35, exceptionMessage=null)
+17:49:24.708 [http-nio-8999-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/exhibition/all, visitTime=Sun Mar 22 17:49:24 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=114, exceptionMessage=null)
+17:49:49.524 [http-nio-8999-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/exhibition/add, visitTime=Sun Mar 22 17:49:49 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=9, exceptionMessage=null)
+17:53:45.741 [http-nio-8999-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/exhibition/save, visitTime=Sun Mar 22 17:53:45 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=110, exceptionMessage=null)
+17:53:45.803 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/exhibition/all, visitTime=Sun Mar 22 17:53:45 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=26, exceptionMessage=null)
+17:54:16.234 [http-nio-8999-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/exhibition/publish/12, visitTime=Sun Mar 22 17:54:16 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=36, exceptionMessage=null)
+17:54:16.299 [http-nio-8999-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/exhibition/all, visitTime=Sun Mar 22 17:54:16 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=47, exceptionMessage=null)
+17:54:47.630 [http-nio-8999-exec-9] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/region/all, visitTime=Sun Mar 22 17:54:47 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=67, exceptionMessage=null)
+17:54:52.685 [http-nio-8999-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/region/add, visitTime=Sun Mar 22 17:54:52 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=8, exceptionMessage=null)
+17:56:07.879 [http-nio-8999-exec-2] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/region/save, visitTime=Sun Mar 22 17:56:07 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=109, exceptionMessage=null)
+17:56:07.950 [http-nio-8999-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/region/all, visitTime=Sun Mar 22 17:56:07 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=46, exceptionMessage=null)
+17:56:31.382 [http-nio-8999-exec-3] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/region/relics, visitTime=Sun Mar 22 17:56:31 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=17, exceptionMessage=null)
+17:56:31.722 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/region/relics/all, visitTime=Sun Mar 22 17:56:31 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=18, exceptionMessage=null)
+17:56:49.280 [http-nio-8999-exec-4] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/region/addrelic, visitTime=Sun Mar 22 17:56:49 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=15, exceptionMessage=null)
+17:57:01.189 [http-nio-8999-exec-2] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/region/relics, visitTime=Sun Mar 22 17:57:01 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=80, exceptionMessage=null)
+17:57:01.751 [http-nio-8999-exec-7] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/region/relics/all, visitTime=Sun Mar 22 17:57:01 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=28, exceptionMessage=null)
+17:57:15.705 [http-nio-8999-exec-8] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/list, visitTime=Sun Mar 22 17:57:15 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=53, exceptionMessage=null)
+17:57:50.976 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/list, visitTime=Sun Mar 22 17:57:50 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=84, exceptionMessage=null)
+17:57:55.365 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/add, visitTime=Sun Mar 22 17:57:55 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=58, exceptionMessage=null)
+17:58:01.379 [http-nio-8999-exec-7] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/getRelicName/53, visitTime=Sun Mar 22 17:58:01 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=42, exceptionMessage=null)
+17:58:18.800 [http-nio-8999-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/getRelicName/51, visitTime=Sun Mar 22 17:58:18 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=23, exceptionMessage=null)
+17:58:25.957 [http-nio-8999-exec-6] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/getRelicName/51, visitTime=Sun Mar 22 17:58:25 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=17, exceptionMessage=null)
+17:58:26.083 [http-nio-8999-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/list, visitTime=Sun Mar 22 17:58:26 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=23, exceptionMessage=null)
+17:58:32.586 [http-nio-8999-exec-4] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/list, visitTime=Sun Mar 22 17:58:32 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=52, exceptionMessage=null)
+17:58:33.532 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/list, visitTime=Sun Mar 22 17:58:33 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=24, exceptionMessage=null)
+17:58:38.465 [http-nio-8999-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/list, visitTime=Sun Mar 22 17:58:38 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=54, exceptionMessage=null)
+17:58:39.570 [http-nio-8999-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/add, visitTime=Sun Mar 22 17:58:39 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=15, exceptionMessage=null)
+17:58:45.936 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/getRelicName/54, visitTime=Sun Mar 22 17:58:45 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=19, exceptionMessage=null)
+17:58:48.803 [http-nio-8999-exec-7] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/getRelicName/53, visitTime=Sun Mar 22 17:58:48 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=20, exceptionMessage=null)
+17:58:52.827 [http-nio-8999-exec-6] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/getRelicName/54, visitTime=Sun Mar 22 17:58:52 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=19, exceptionMessage=null)
+18:00:01.767 [http-nio-8999-exec-9] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/save, visitTime=Sun Mar 22 18:00:01 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=35, exceptionMessage=null)
+18:00:29.225 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/list, visitTime=Sun Mar 22 18:00:29 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=55, exceptionMessage=null)
+18:00:55.449 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/add, visitTime=Sun Mar 22 18:00:55 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=15, exceptionMessage=null)
+18:01:00.895 [http-nio-8999-exec-6] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/getRelicName/5, visitTime=Sun Mar 22 18:01:00 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=18, exceptionMessage=null)
+18:01:04.809 [http-nio-8999-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/getRelicName/51, visitTime=Sun Mar 22 18:01:04 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=19, exceptionMessage=null)
+18:01:10.356 [http-nio-8999-exec-2] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/save, visitTime=Sun Mar 22 18:01:10 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=17, exceptionMessage=null)
+18:01:12.484 [http-nio-8999-exec-3] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/list, visitTime=Sun Mar 22 18:01:12 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=105, exceptionMessage=null)
+18:02:28.268 [http-nio-8999-exec-7] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/delete/10, visitTime=Sun Mar 22 18:02:28 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=18, exceptionMessage=null)
+18:02:29.488 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/list, visitTime=Sun Mar 22 18:02:29 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=112, exceptionMessage=null)
+18:02:36.906 [http-nio-8999-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/add, visitTime=Sun Mar 22 18:02:36 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=12, exceptionMessage=null)
+18:02:44.917 [http-nio-8999-exec-6] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/list, visitTime=Sun Mar 22 18:02:44 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=24, exceptionMessage=null)
+18:02:57.574 [http-nio-8999-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/add, visitTime=Sun Mar 22 18:02:57 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=13, exceptionMessage=null)
+18:03:02.977 [http-nio-8999-exec-3] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/getRelicName/90, visitTime=Sun Mar 22 18:03:02 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=19, exceptionMessage=null)
+18:03:11.095 [http-nio-8999-exec-6] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/storage/relic/getRelicName/90, visitTime=Sun Mar 22 18:03:11 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=18, exceptionMessage=null)
+18:06:00.973 [http-nio-8999-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/exhibition/list, visitTime=Sun Mar 22 18:06:00 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=32, exceptionMessage=null)
+18:06:02.495 [http-nio-8999-exec-3] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/index, visitTime=Sun Mar 22 18:06:02 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=75, exceptionMessage=null)
+18:06:03.867 [http-nio-8999-exec-2] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/exhibition/all, visitTime=Sun Mar 22 18:06:03 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=15, exceptionMessage=null)
+18:06:33.395 [http-nio-8999-exec-2] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/exhibition/publish/4, visitTime=Sun Mar 22 18:06:33 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=18, exceptionMessage=null)
+18:06:33.434 [http-nio-8999-exec-6] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/exhibition/all, visitTime=Sun Mar 22 18:06:33 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=24, exceptionMessage=null)
+18:06:35.863 [http-nio-8999-exec-3] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/exhibition/unpublish/4, visitTime=Sun Mar 22 18:06:35 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=19, exceptionMessage=null)
+18:06:35.922 [http-nio-8999-exec-7] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/exhibition/all, visitTime=Sun Mar 22 18:06:35 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=39, exceptionMessage=null)
+18:49:19.465 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+18:49:19.477 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

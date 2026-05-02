@@ -1,0 +1,88 @@
+16:41:29.321 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 87260 (D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master\target\classes started by 96548 in D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master)
+16:41:29.324 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+16:41:32.606 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8999 (http)
+16:41:32.606 [main] INFO  org.apache.catalina.core.AprLifecycleListener - Loaded Apache Tomcat Native library [1.3.1] using APR version [1.7.4].
+16:41:32.607 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true], UDS [true].
+16:41:32.607 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+16:41:32.621 [main] INFO  org.apache.catalina.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+16:41:32.629 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8999"]
+16:41:32.629 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+16:41:32.629 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+16:41:32.783 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+16:41:32.783 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3393 ms
+16:41:35.610 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@7c31e410, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@9880a15, org.springframework.security.web.context.SecurityContextPersistenceFilter@338d47b, org.springframework.security.web.header.HeaderWriterFilter@2830315f, org.springframework.web.filter.CorsFilter@6febec41, org.springframework.security.web.authentication.logout.LogoutFilter@3b65084e, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@32d0d7eb, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@2729bb71, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@1cc9bd9b, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@3de88f64, org.springframework.security.web.session.SessionManagementFilter@75452aea, org.springframework.security.web.access.ExceptionTranslationFilter@365bfc5f, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@5a466dd]
+16:41:36.019 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8999"]
+16:41:36.036 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8999 (http) with context path ''
+16:41:36.047 [main] INFO  com.FZGS.Relic.TravelApplication - Started TravelApplication in 7.293 seconds (JVM running for 17.202)
+16:44:42.777 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 97368 (D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master\target\classes started by 96548 in D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master)
+16:44:42.779 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+16:44:44.058 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8999 (http)
+16:44:44.060 [main] INFO  org.apache.catalina.core.AprLifecycleListener - Loaded Apache Tomcat Native library [1.3.1] using APR version [1.7.4].
+16:44:44.060 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true], UDS [true].
+16:44:44.060 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+16:44:44.068 [main] INFO  org.apache.catalina.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+16:44:44.080 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8999"]
+16:44:44.081 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+16:44:44.081 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+16:44:44.232 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+16:44:44.232 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1415 ms
+16:44:47.437 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@4e5d5ac1, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@70777a65, org.springframework.security.web.context.SecurityContextPersistenceFilter@4269aad7, org.springframework.security.web.header.HeaderWriterFilter@7d3c22a5, org.springframework.web.filter.CorsFilter@236fd411, org.springframework.security.web.authentication.logout.LogoutFilter@1ed9d173, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@6e981e78, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@71e7830a, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@621dc63d, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@402f61f5, org.springframework.security.web.session.SessionManagementFilter@344f9467, org.springframework.security.web.access.ExceptionTranslationFilter@59127611, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@65af05b2]
+16:44:47.901 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8999"]
+16:44:47.923 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8999 (http) with context path ''
+16:44:47.942 [main] INFO  com.FZGS.Relic.TravelApplication - Started TravelApplication in 5.485 seconds (JVM running for 6.548)
+16:45:09.722 [http-nio-8999-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+16:45:09.723 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+16:45:09.725 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+16:45:20.511 [http-nio-8999-exec-6] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+16:45:21.343 [http-nio-8999-exec-6] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+16:45:22.711 [http-nio-8999-exec-6] WARN  org.apache.catalina.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [833] milliseconds.
+16:45:28.382 [http-nio-8999-exec-9] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/repair/list, visitTime=Tue Feb 03 16:45:28 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=157, exceptionMessage=null)
+16:45:29.969 [http-nio-8999-exec-3] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/analysis/data, visitTime=Tue Feb 03 16:45:29 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=49, exceptionMessage=null)
+16:45:37.290 [http-nio-8999-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/repair/list, visitTime=Tue Feb 03 16:45:37 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=21, exceptionMessage=null)
+16:45:38.340 [http-nio-8999-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/analysis/data, visitTime=Tue Feb 03 16:45:38 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=18, exceptionMessage=null)
+16:45:41.023 [http-nio-8999-exec-2] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/exhibition/all, visitTime=Tue Feb 03 16:45:40 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=129, exceptionMessage=null)
+16:45:44.864 [http-nio-8999-exec-3] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/permission/all, visitTime=Tue Feb 03 16:45:44 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=55, exceptionMessage=null)
+16:45:46.254 [http-nio-8999-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/role/all, visitTime=Tue Feb 03 16:45:46 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=33, exceptionMessage=null)
+16:45:47.802 [http-nio-8999-exec-9] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/permission/all, visitTime=Tue Feb 03 16:45:47 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=21, exceptionMessage=null)
+16:45:48.598 [http-nio-8999-exec-9] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/role/all, visitTime=Tue Feb 03 16:45:48 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=20, exceptionMessage=null)
+16:46:13.395 [http-nio-8999-exec-7] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/region/all, visitTime=Tue Feb 03 16:46:13 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=51, exceptionMessage=null)
+16:46:34.782 [http-nio-8999-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/ai/chat, visitTime=Tue Feb 03 16:46:34 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=11, exceptionMessage=null)
+16:46:35.796 [http-nio-8999-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/index, visitTime=Tue Feb 03 16:46:35 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=33, exceptionMessage=null)
+16:46:41.955 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+16:46:41.969 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+19:31:37.956 [main] INFO  com.FZGS.Relic.TravelApplication - Starting TravelApplication using Java 11.0.24 on muyang with PID 124196 (D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master\target\classes started by 96548 in D:\wenbo-cloud-museum-master\wenbo-cloud-museum-master)
+19:31:37.970 [main] INFO  com.FZGS.Relic.TravelApplication - No active profile set, falling back to 1 default profile: "default"
+19:31:43.182 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8999 (http)
+19:31:43.184 [main] INFO  org.apache.catalina.core.AprLifecycleListener - Loaded Apache Tomcat Native library [1.3.1] using APR version [1.7.4].
+19:31:43.184 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true], UDS [true].
+19:31:43.184 [main] INFO  org.apache.catalina.core.AprLifecycleListener - APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+19:31:43.220 [main] INFO  org.apache.catalina.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+19:31:43.232 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8999"]
+19:31:43.232 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+19:31:43.232 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.63]
+19:31:43.886 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+19:31:43.887 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 5791 ms
+19:31:53.103 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@4fbe486c, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@dbc7e0a, org.springframework.security.web.context.SecurityContextPersistenceFilter@405d8a80, org.springframework.security.web.header.HeaderWriterFilter@6463da36, org.springframework.web.filter.CorsFilter@636fccb0, org.springframework.security.web.authentication.logout.LogoutFilter@ba562e0, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@5a51336a, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@6afeaf2d, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@da22aa, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@28519bfb, org.springframework.security.web.session.SessionManagementFilter@1c6ac73c, org.springframework.security.web.access.ExceptionTranslationFilter@4540c7, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@6abb7b7d]
+19:31:54.401 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8999"]
+19:31:54.449 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8999 (http) with context path ''
+19:31:54.470 [main] INFO  com.FZGS.Relic.TravelApplication - Started TravelApplication in 17.283 seconds (JVM running for 19.172)
+20:20:28.499 [http-nio-8999-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+20:20:28.514 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+20:20:28.680 [http-nio-8999-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 164 ms
+20:20:30.481 [http-nio-8999-exec-1] WARN  org.apache.catalina.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [1,448] milliseconds.
+20:20:42.879 [http-nio-8999-exec-7] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+20:20:44.509 [http-nio-8999-exec-7] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+20:20:49.148 [http-nio-8999-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/analysis/data, visitTime=Tue Feb 03 20:20:48 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=179, exceptionMessage=null)
+20:21:10.885 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/admin/all, visitTime=Tue Feb 03 20:21:10 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=730, exceptionMessage=null)
+20:21:12.096 [http-nio-8999-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/role/all, visitTime=Tue Feb 03 20:21:12 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=74, exceptionMessage=null)
+20:21:13.586 [http-nio-8999-exec-9] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/permission/all, visitTime=Tue Feb 03 20:21:13 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=55, exceptionMessage=null)
+20:21:14.387 [http-nio-8999-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/ai/chat, visitTime=Tue Feb 03 20:21:14 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=17, exceptionMessage=null)
+20:21:29.951 [http-nio-8999-exec-5] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/relics/all, visitTime=Tue Feb 03 20:21:29 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=81, exceptionMessage=null)
+20:21:30.967 [http-nio-8999-exec-1] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/repair/list, visitTime=Tue Feb 03 20:21:30 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=102, exceptionMessage=null)
+20:21:32.669 [http-nio-8999-exec-2] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/analysis/data, visitTime=Tue Feb 03 20:21:32 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=33, exceptionMessage=null)
+20:21:39.894 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/backup/list, visitTime=Tue Feb 03 20:21:39 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=135, exceptionMessage=null)
+20:21:41.273 [http-nio-8999-exec-2] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/log/list, visitTime=Tue Feb 03 20:21:41 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=38, exceptionMessage=null)
+20:21:46.357 [http-nio-8999-exec-7] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/log/deleteAll, visitTime=Tue Feb 03 20:21:46 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=21, exceptionMessage=null)
+20:21:47.591 [http-nio-8999-exec-10] INFO  com.FZGS.Relic.aop.LogAop - Log(url=/backstage/log/list, visitTime=Tue Feb 03 20:21:47 GMT+08:00 2026, username=null, ip=0:0:0:0:0:0:0:1, executionTime=21, exceptionMessage=null)
+21:03:23.320 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+21:03:23.370 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
